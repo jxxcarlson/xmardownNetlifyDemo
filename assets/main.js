@@ -12291,11 +12291,40 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$RBracket = {$: 'RBracket
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$RParen = {$: 'RParen'};
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$SBold = {$: 'SBold'};
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$SItalic = {$: 'SItalic'};
+var $jxxcarlson$xmarkdown_compiler$AST$Language$Text = F2(
+	function (a, b) {
+		return {$: 'Text', a: a, b: b};
+	});
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$advanceTokenIndex = function (state) {
 	return _Utils_update(
 		state,
 		{tokenIndex: state.tokenIndex + 1});
 };
+var $elm$core$List$all = F2(
+	function (isOkay, list) {
+		return !A2(
+			$elm$core$List$any,
+			A2($elm$core$Basics$composeL, $elm$core$Basics$not, isOkay),
+			list);
+	});
+var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Match$closesGroup = F3(
+	function (open, close, symbols) {
+		var count = function (s) {
+			return $elm$core$List$length(
+				A2(
+					$elm$core$List$filter,
+					$elm$core$Basics$eq(s),
+					symbols));
+		};
+		return _Utils_eq(
+			$elm$core$List$head(symbols),
+			$elm$core$Maybe$Just(open)) && (_Utils_eq(
+			$elm$core$List$head(
+				$elm$core$List$reverse(symbols)),
+			$elm$core$Maybe$Just(close)) && _Utils_eq(
+			count(open),
+			count(close)));
+	});
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$C = {$: 'C'};
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$M = {$: 'M'};
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$ML = {$: 'ML'};
@@ -12343,9 +12372,25 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$convertTokens = function
 	return $elmcraft$core_extra$Maybe$Extra$values(
 		A2($elm$core$List$map, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$toSymbol, tokens));
 };
-var $jxxcarlson$xmarkdown_compiler$AST$Language$Text = F2(
-	function (a, b) {
-		return {$: 'Text', a: a, b: b};
+var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$closesBracketedText = function (state) {
+	var nextIsLParen = function () {
+		var _v0 = A2($elmcraft$core_extra$List$Extra$getAt, state.tokenIndex, state.tokens);
+		if ((_v0.$ === 'Just') && (_v0.a.$ === 'LP')) {
+			return true;
+		} else {
+			return false;
+		}
+	}();
+	return (!nextIsLParen) && A3(
+		$jxxcarlson$xmarkdown_compiler$Parser$Inline$Match$closesGroup,
+		$jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$LBracket,
+		$jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$RBracket,
+		$jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$convertTokens(
+			$elm$core$List$reverse(state.stack)));
+};
+var $jxxcarlson$xmarkdown_compiler$AST$Language$VFun = F3(
+	function (a, b, c) {
+		return {$: 'VFun', a: a, b: b, c: c};
 	});
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Token$getMeta = function (token) {
 	switch (token.$) {
@@ -12435,73 +12480,6 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$stackSpan = function
 		index: state.tokenIndex
 	};
 };
-var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Token$stringValue = function (token) {
-	switch (token.$) {
-		case 'LB':
-			return '[';
-		case 'RB':
-			return ']';
-		case 'LP':
-			return '(';
-		case 'RP':
-			return ')';
-		case 'Bold':
-			return '**';
-		case 'Italic':
-			return '*';
-		case 'Image':
-			return 'image';
-		case 'S':
-			var str = token.a;
-			return str;
-		case 'W':
-			var str = token.a;
-			return str;
-		case 'MathToken':
-			return '$';
-		case 'MathTokenLeft':
-			return '\u005C(';
-		case 'MathTokenRight':
-			return '\u005C)';
-		case 'CodeToken':
-			return '`';
-		default:
-			return 'tokenError';
-	}
-};
-var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Token$toString = function (tokens) {
-	return A2(
-		$elm$core$String$join,
-		'',
-		A2($elm$core$List$map, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Token$stringValue, tokens));
-};
-var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleBracketedText = function (state) {
-	var str = function () {
-		var _v0 = state.stack;
-		if ((((((_v0.b && (_v0.a.$ === 'RP')) && _v0.b.b) && (_v0.b.a.$ === 'S')) && _v0.b.b.b) && (_v0.b.b.a.$ === 'LP')) && (!_v0.b.b.b.b)) {
-			var _v1 = _v0.b;
-			var _v2 = _v1.a;
-			var str_ = _v2.a;
-			var _v3 = _v1.b;
-			return '[' + (str_ + ']');
-		} else {
-			return $jxxcarlson$xmarkdown_compiler$Parser$Inline$Token$toString(
-				$elm$core$List$reverse(state.stack));
-		}
-	}();
-	var meta = $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$stackSpan(state);
-	var expr = A2($jxxcarlson$xmarkdown_compiler$AST$Language$Text, str, meta);
-	return _Utils_update(
-		state,
-		{
-			committed: A2($elm$core$List$cons, expr, state.committed),
-			stack: _List_Nil
-		});
-};
-var $jxxcarlson$xmarkdown_compiler$AST$Language$VFun = F3(
-	function (a, b, c) {
-		return {$: 'VFun', a: a, b: b, c: c};
-	});
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$takeMiddleReversed = function (list) {
 	return A2(
 		$elm$core$List$drop,
@@ -12750,29 +12728,6 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleMathTokenLeftS
 			return state;
 		}
 	});
-var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleParens = function (state) {
-	var str = function () {
-		var _v0 = state.stack;
-		if ((((((_v0.b && (_v0.a.$ === 'RP')) && _v0.b.b) && (_v0.b.a.$ === 'S')) && _v0.b.b.b) && (_v0.b.b.a.$ === 'LP')) && (!_v0.b.b.b.b)) {
-			var _v1 = _v0.b;
-			var _v2 = _v1.a;
-			var str_ = _v2.a;
-			var _v3 = _v1.b;
-			return '(' + (str_ + ')');
-		} else {
-			return $jxxcarlson$xmarkdown_compiler$Parser$Inline$Token$toString(
-				$elm$core$List$reverse(state.stack));
-		}
-	}();
-	var meta = $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$stackSpan(state);
-	var expr = A2($jxxcarlson$xmarkdown_compiler$AST$Language$Text, str, meta);
-	return _Utils_update(
-		state,
-		{
-			committed: A2($elm$core$List$cons, expr, state.committed),
-			stack: _List_Nil
-		});
-};
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Match$reducibleF = function (symbols) {
 	return _Utils_eq(
 		symbols,
@@ -12784,7 +12739,7 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Match$reducibleF = function (sy
 };
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Match$reducible = function (symbols) {
 	var _v0 = $elm$core$List$head(symbols);
-	_v0$7:
+	_v0$8:
 	while (true) {
 		if (_v0.$ === 'Just') {
 			switch (_v0.a.$) {
@@ -12835,11 +12790,14 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Match$reducible = function (sym
 						symbols,
 						_List_fromArray(
 							[$jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$LBracket, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$RBracket, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$LParen, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$RParen])) ? true : false;
+				case 'LParen':
+					var _v8 = _v0.a;
+					return A3($jxxcarlson$xmarkdown_compiler$Parser$Inline$Match$closesGroup, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$LParen, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$RParen, symbols);
 				default:
-					break _v0$7;
+					break _v0$8;
 			}
 		} else {
-			break _v0$7;
+			break _v0$8;
 		}
 	}
 	return $jxxcarlson$xmarkdown_compiler$Parser$Inline$Match$reducibleF(symbols);
@@ -13299,6 +13257,46 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$prependMessage = F3(
 			message + (' (line ' + ($elm$core$String$fromInt(lineNumber) + ')')),
 			A2($elm$core$List$take, 2, messages));
 	});
+var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Token$stringValue = function (token) {
+	switch (token.$) {
+		case 'LB':
+			return '[';
+		case 'RB':
+			return ']';
+		case 'LP':
+			return '(';
+		case 'RP':
+			return ')';
+		case 'Bold':
+			return '**';
+		case 'Italic':
+			return '*';
+		case 'Image':
+			return 'image';
+		case 'S':
+			var str = token.a;
+			return str;
+		case 'W':
+			var str = token.a;
+			return str;
+		case 'MathToken':
+			return '$';
+		case 'MathTokenLeft':
+			return '\u005C(';
+		case 'MathTokenRight':
+			return '\u005C)';
+		case 'CodeToken':
+			return '`';
+		default:
+			return 'tokenError';
+	}
+};
+var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Token$toString = function (tokens) {
+	return A2(
+		$elm$core$String$join,
+		'',
+		A2($elm$core$List$map, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Token$stringValue, tokens));
+};
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$recoverFromError = function (state) {
 	var _v0 = $elm$core$List$reverse(state.stack);
 	_v0$15:
@@ -13948,6 +13946,68 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleBoldSymbol = F
 			return state;
 		}
 	});
+var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleGroup = F5(
+	function (open, close, openSymbol, closeSymbol, state) {
+		var tokens = $elm$core$List$reverse(state.stack);
+		var meta = $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$stackSpan(state);
+		var isText = function (token) {
+			switch (token.$) {
+				case 'S':
+					return true;
+				case 'W':
+					return true;
+				default:
+					return false;
+			}
+		};
+		var closed = A3(
+			$jxxcarlson$xmarkdown_compiler$Parser$Inline$Match$closesGroup,
+			openSymbol,
+			closeSymbol,
+			$jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$convertTokens(tokens));
+		var inner = closed ? $elm$core$List$reverse(
+			A2(
+				$elm$core$List$drop,
+				1,
+				$elm$core$List$reverse(
+					A2($elm$core$List$drop, 1, tokens)))) : A2($elm$core$List$drop, 1, tokens);
+		if (A2($elm$core$List$all, isText, inner)) {
+			return _Utils_update(
+				state,
+				{
+					committed: A2(
+						$elm$core$List$cons,
+						A2(
+							$jxxcarlson$xmarkdown_compiler$AST$Language$Text,
+							$jxxcarlson$xmarkdown_compiler$Parser$Inline$Token$toString(tokens),
+							meta),
+						state.committed),
+					stack: _List_Nil
+				});
+		} else {
+			var exprs = A2(
+				$elm$core$List$cons,
+				A2($jxxcarlson$xmarkdown_compiler$AST$Language$Text, open, meta),
+				_Utils_ap(
+					A2(
+						$jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$parseTokens,
+						state.lineNumber,
+						$elm$core$List$reverse(
+							A2($elm$core$List$indexedMap, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Token$setIndex, inner))),
+					closed ? _List_fromArray(
+						[
+							A2($jxxcarlson$xmarkdown_compiler$AST$Language$Text, close, meta)
+						]) : _List_Nil));
+			return _Utils_update(
+				state,
+				{
+					committed: _Utils_ap(
+						$elm$core$List$reverse(exprs),
+						state.committed),
+					stack: _List_Nil
+				});
+		}
+	});
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleItalicSymbol = F2(
 	function (symbols, state) {
 		if (($elm$core$List$length(symbols) > 1) && (_Utils_eq(
@@ -13996,7 +14056,7 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$parseTokens = F2(
 			A2($jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$initWithTokens, lineNumber, tokens)).committed;
 	});
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$reduceState = function (state) {
-	var reducible1 = $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$isReducible(state.stack);
+	var reducible1 = $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$isReducible(state.stack) || $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$closesBracketedText(state);
 	if ((_Utils_cmp(state.tokenIndex, state.numberOfTokens) > -1) || reducible1) {
 		var symbols = $elm$core$List$reverse(
 			$jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$convertTokens(state.stack));
@@ -14040,13 +14100,13 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$reduceState = functi
 						return _Utils_eq(
 							symbols,
 							_List_fromArray(
-								[$jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$LBracket, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$RBracket, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$LParen, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$RParen])) ? $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleLink(state) : $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleBracketedText(state);
+								[$jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$LBracket, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$RBracket, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$LParen, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$RParen])) ? $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleLink(state) : $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$cyclic$handleBracketedText()(state);
 					case 'SImage':
 						var _v15 = _v0.a;
 						return $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleImage(state);
 					case 'LParen':
 						var _v16 = _v0.a;
-						return $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleParens(state);
+						return $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$cyclic$handleParens()(state);
 					default:
 						break _v0$8;
 				}
@@ -14069,6 +14129,23 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$run = function (stat
 	}(
 		A2($jxxcarlson$xmarkdown_compiler$Tools$Loop$loop, state, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$nextStep));
 };
+function $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$cyclic$handleBracketedText() {
+	return A4($jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleGroup, '[', ']', $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$LBracket, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$RBracket);
+}
+function $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$cyclic$handleParens() {
+	return A4($jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleGroup, '(', ')', $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$LParen, $jxxcarlson$xmarkdown_compiler$Parser$Inline$Symbol$RParen);
+}
+try {
+	var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleBracketedText = $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$cyclic$handleBracketedText();
+	$jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$cyclic$handleBracketedText = function () {
+		return $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleBracketedText;
+	};
+	var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleParens = $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$cyclic$handleParens();
+	$jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$cyclic$handleParens = function () {
+		return $jxxcarlson$xmarkdown_compiler$Parser$Inline$Expression$handleParens;
+	};
+} catch ($) {
+	throw 'Some top-level definitions from `Parser.Inline.Expression` are causing infinite recursion:\n\n  ┌─────┐\n  │    handleBoldItalic\n  │     ↓\n  │    handleBoldSymbol\n  │     ↓\n  │    handleBracketedText\n  │     ↓\n  │    handleParens\n  │     ↓\n  │    handleGroup\n  │     ↓\n  │    handleItalicSymbol\n  │     ↓\n  │    nextStep\n  │     ↓\n  │    parseTokens\n  │     ↓\n  │    reduceState\n  │     ↓\n  │    run\n  └─────┘\n\nThese errors are very tricky, so read https://elm-lang.org/0.19.2/bad-recursion to learn how to fix it!';}
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Token$Normal = {$: 'Normal'};
 var $jxxcarlson$xmarkdown_compiler$Parser$Inline$Token$init = function (str) {
 	return {
@@ -15056,13 +15133,6 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Block$Pipeline$fixItems = function (li
 	return $elm$core$List$reverse(
 		A2($jxxcarlson$xmarkdown_compiler$Parser$Block$Pipeline$fixItemsAux, _List_Nil, list));
 };
-var $elm$core$List$all = F2(
-	function (isOkay, list) {
-		return !A2(
-			$elm$core$List$any,
-			A2($elm$core$Basics$composeL, $elm$core$Basics$not, isOkay),
-			list);
-	});
 var $jxxcarlson$xmarkdown_compiler$Parser$Block$GFMTable$isSeparatorCell = function (c) {
 	var t = $elm$core$String$trim(c);
 	return (!$elm$core$String$isEmpty(t)) && (A2($elm$core$String$contains, '-', t) && A2(
@@ -19226,6 +19296,23 @@ var $author$project$Main$newDocument = F2(
 					model,
 					{editorOpen: true, fileName: name})));
 	});
+var $author$project$Normalize$FromChatGPT = {$: 'FromChatGPT'};
+var $author$project$Normalize$Handwritten = {$: 'Handwritten'};
+var $author$project$Normalize$chatGPTCitation = A2(
+	$elm$core$Maybe$withDefault,
+	$elm$regex$Regex$never,
+	$elm$regex$Regex$fromString('\u005C[\u005Cd+\u005C] +\u005C(https?://'));
+var $author$project$Normalize$origin = function (source) {
+	return (A2(
+		$elm$core$List$any,
+		function (l) {
+			return A2(
+				$elm$core$String$startsWith,
+				'•',
+				$elm$core$String$trimLeft(l));
+		},
+		$elm$core$String$lines(source)) || A2($elm$regex$Regex$contains, $author$project$Normalize$chatGPTCitation, source)) ? $author$project$Normalize$FromChatGPT : $author$project$Normalize$Handwritten;
+};
 var $author$project$Normalize$blankBefore = function (lines) {
 	if (lines.b) {
 		var previous = lines.a;
@@ -19237,9 +19324,80 @@ var $author$project$Normalize$blankBefore = function (lines) {
 var $author$project$Normalize$closesMath = function (trimmed) {
 	return A2($elm$core$String$endsWith, '\u005C]', trimmed);
 };
+var $author$project$Normalize$fixBullet = function (line) {
+	var trimmed = $elm$core$String$trimLeft(line);
+	return A2($elm$core$String$startsWith, '•', trimmed) ? (A2(
+		$elm$core$String$left,
+		$elm$core$String$length(line) - $elm$core$String$length(trimmed),
+		line) + ('- ' + $elm$core$String$trimLeft(
+		A2($elm$core$String$dropLeft, 1, trimmed)))) : line;
+};
+var $author$project$Normalize$fixInlineMath = A2(
+	$elm$core$Basics$composeR,
+	A2($elm$core$String$replace, '\u005C\u005C(', '\u005C('),
+	A2($elm$core$String$replace, '\u005C\u005C)', '\u005C)'));
+var $author$project$Normalize$link = A2(
+	$elm$core$Maybe$withDefault,
+	$elm$regex$Regex$never,
+	$elm$regex$Regex$fromString('\u005C[([^\u005C]\u005Cn]+)\u005C] *\u005C((https?://(?:[^()\u005Cs]|\u005C([^()\u005Cs]*\u005C))+)\u005C)'));
+var $author$project$Normalize$fixLinks = A2(
+	$elm$regex$Regex$replace,
+	$author$project$Normalize$link,
+	function (m) {
+		var _v0 = m.submatches;
+		if ((((_v0.b && (_v0.a.$ === 'Just')) && _v0.b.b) && (_v0.b.a.$ === 'Just')) && (!_v0.b.b.b)) {
+			var label = _v0.a.a;
+			var _v1 = _v0.b;
+			var url = _v1.a.a;
+			return '[' + (label + ('](' + (A3(
+				$elm$core$String$replace,
+				')',
+				'%29',
+				A3($elm$core$String$replace, '(', '%28', url)) + ')')));
+		} else {
+			return m.match;
+		}
+	});
 var $author$project$Normalize$isFence = function (trimmed) {
 	return A2($elm$core$String$startsWith, '```', trimmed) || A2($elm$core$String$startsWith, '~~~', trimmed);
 };
+var $author$project$Normalize$listItem = A2(
+	$elm$core$Maybe$withDefault,
+	$elm$regex$Regex$never,
+	$elm$regex$Regex$fromString('^\u005Cs*([-*+]|\u005Cd+[.)])\u005Cs'));
+var $author$project$Normalize$isListItem = $elm$regex$Regex$contains($author$project$Normalize$listItem);
+var $author$project$Normalize$separate = F3(
+	function (org, line, lines) {
+		if (lines.b) {
+			var previous = lines.a;
+			var trimmedPrevious = $elm$core$String$trim(previous);
+			var startsTogether = function (prefix) {
+				return A2(
+					$elm$core$String$startsWith,
+					prefix,
+					$elm$core$String$trimLeft(line)) && A2(
+					$elm$core$String$startsWith,
+					prefix,
+					$elm$core$String$trimLeft(previous));
+			};
+			var keepTogether = ($elm$core$String$trim(line) === '') || ((trimmedPrevious === '') || (A2($elm$core$String$startsWith, ' ', line) || (A2($elm$core$String$startsWith, '\u0009', line) || ($author$project$Normalize$isListItem(line) || ($author$project$Normalize$isFence(trimmedPrevious) || ($author$project$Normalize$closesMath(trimmedPrevious) || (startsTogether('|') || startsTogether('>'))))))));
+			if (keepTogether) {
+				return lines;
+			} else {
+				if ($author$project$Normalize$isListItem(previous)) {
+					return A2($elm$core$List$cons, '', lines);
+				} else {
+					if (org.$ === 'FromChatGPT') {
+						return A2($elm$core$List$cons, '', lines);
+					} else {
+						return lines;
+					}
+				}
+			}
+		} else {
+			return lines;
+		}
+	});
 var $author$project$Normalize$numberedHeading = A2(
 	$elm$core$Maybe$withDefault,
 	$elm$regex$Regex$never,
@@ -19248,6 +19406,23 @@ var $author$project$Normalize$stripNumber = function (line) {
 	return A3(
 		$elm$regex$Regex$replace,
 		$author$project$Normalize$numberedHeading,
+		function (m) {
+			return $elm$core$String$concat(
+				A2(
+					$elm$core$List$map,
+					$elm$core$Maybe$withDefault(''),
+					m.submatches));
+		},
+		line);
+};
+var $author$project$Normalize$boldHeading = A2(
+	$elm$core$Maybe$withDefault,
+	$elm$regex$Regex$never,
+	$elm$regex$Regex$fromString('^(#{1,6} +)\u005C*\u005C*((?:(?!\u005C*\u005C*).)+)\u005C*\u005C* *$'));
+var $author$project$Normalize$unboldHeading = function (line) {
+	return A3(
+		$elm$regex$Regex$replace,
+		$author$project$Normalize$boldHeading,
 		function (m) {
 			return $elm$core$String$concat(
 				A2(
@@ -19307,13 +19482,18 @@ var $author$project$Normalize$step = F2(
 								mathJustEnded: closed
 							});
 					} else {
+						var _new = $author$project$Normalize$fixLinks(
+							$author$project$Normalize$fixBullet(
+								$author$project$Normalize$fixInlineMath(
+									$author$project$Normalize$stripNumber(
+										$author$project$Normalize$unboldHeading(line)))));
 						return _Utils_update(
 							st,
 							{
 								lines: A2(
 									$elm$core$List$cons,
-									$author$project$Normalize$stripNumber(line),
-									st.lines)
+									_new,
+									A3($author$project$Normalize$separate, st.origin, _new, st.lines))
 							});
 					}
 				}
@@ -19328,7 +19508,13 @@ var $author$project$Normalize$normalize = function (source) {
 			A3(
 				$elm$core$List$foldl,
 				$author$project$Normalize$step,
-				{inFence: false, inMath: false, lines: _List_Nil, mathJustEnded: false},
+				{
+					inFence: false,
+					inMath: false,
+					lines: _List_Nil,
+					mathJustEnded: false,
+					origin: $author$project$Normalize$origin(source)
+				},
 				$elm$core$String$lines(source)).lines));
 };
 var $author$project$Main$dialogInputId = 'dialog-file-name';

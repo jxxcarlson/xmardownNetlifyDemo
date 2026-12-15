@@ -22253,7 +22253,8 @@ var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Text$quotation = F6(
 					A2(
 					$elm$html$Html$Attributes$attribute,
 					'data-line-number',
-					$elm$core$String$fromInt(block.meta.lineNumber))
+					$elm$core$String$fromInt(block.meta.lineNumber)),
+					A2($elm$html$Html$Attributes$style, 'margin-bottom', '18px')
 				]),
 			_List_fromArray(
 				[
@@ -22268,7 +22269,8 @@ var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Text$quotation = F6(
 					$elm$html$Html$p,
 					_List_fromArray(
 						[
-							A2($elm$html$Html$Attributes$style, 'font-style', 'italic')
+							A2($elm$html$Html$Attributes$style, 'font-style', 'italic'),
+							A2($elm$html$Html$Attributes$style, 'margin', '0')
 						]),
 					content)
 				]));
@@ -22704,7 +22706,8 @@ var $jxxcarlson$xmarkdown_compiler$Render$VerbatimBlock$render = F4(
 						$elm$html$Html$div,
 						_List_fromArray(
 							[
-								A2($elm$html$Html$Attributes$style, 'margin-left', indentPx)
+								A2($elm$html$Html$Attributes$style, 'margin-left', indentPx),
+								A2($elm$html$Html$Attributes$style, 'margin-bottom', '18px')
 							]),
 						_List_fromArray(
 							[
@@ -22719,6 +22722,7 @@ var $jxxcarlson$xmarkdown_compiler$Render$VerbatimBlock$render = F4(
 											'data-line-number',
 											$elm$core$String$fromInt(block.meta.lineNumber)),
 											A2($elm$html$Html$Attributes$style, 'padding-left', '0'),
+											A2($elm$html$Html$Attributes$style, 'margin', '0'),
 											A2($elm$html$Html$Attributes$style, 'overflow-x', 'auto'),
 											A2($elm$html$Html$Attributes$style, 'font-size', '0.9em'),
 											$jxxcarlson$xmarkdown_compiler$Render$Helper$codeFont

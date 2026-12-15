@@ -22431,7 +22431,8 @@ var $jxxcarlson$xmarkdown_compiler$Render$GHTable$render = F6(
 				$elm$html$Html$div,
 				_List_fromArray(
 					[
-						A2($elm$html$Html$Attributes$style, 'margin-left', indentPx)
+						A2($elm$html$Html$Attributes$style, 'margin-left', indentPx),
+						A2($elm$html$Html$Attributes$style, 'margin-bottom', '18px')
 					]),
 				_List_fromArray(
 					[
@@ -23080,6 +23081,39 @@ var $jxxcarlson$xmarkdown_compiler$AST$ASTTools$title = function (ast) {
 var $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$SelectId = function (a) {
 	return {$: 'SelectId', a: a};
 };
+var $jxxcarlson$xmarkdown_compiler$Render$TOCTree$plainText = function (expr) {
+	switch (expr.$) {
+		case 'Text':
+			var text = expr.a;
+			return text;
+		case 'VFun':
+			var content = expr.b;
+			return content;
+		case 'Fun':
+			if (expr.a === 'link') {
+				var args = expr.b;
+				return A2(
+					$elm$core$String$join,
+					' ',
+					$elm$core$List$reverse(
+						A2(
+							$elm$core$List$drop,
+							1,
+							$elm$core$List$reverse(
+								$elm$core$String$words(
+									$elm$core$String$concat(
+										A2($elm$core$List$map, $jxxcarlson$xmarkdown_compiler$Render$TOCTree$plainText, args)))))));
+			} else {
+				var args = expr.b;
+				return $elm$core$String$concat(
+					A2($elm$core$List$map, $jxxcarlson$xmarkdown_compiler$Render$TOCTree$plainText, args));
+			}
+		default:
+			var args = expr.b;
+			return $elm$core$String$concat(
+				A2($elm$core$List$map, $jxxcarlson$xmarkdown_compiler$Render$TOCTree$plainText, args));
+	}
+};
 var $elm$virtual_dom$VirtualDom$MayPreventDefault = function (a) {
 	return {$: 'MayPreventDefault', a: a};
 };
@@ -23089,6 +23123,29 @@ var $elm$html$Html$Events$preventDefaultOn = F2(
 			$elm$virtual_dom$VirtualDom$on,
 			event,
 			$elm$virtual_dom$VirtualDom$MayPreventDefault(decoder));
+	});
+var $jxxcarlson$xmarkdown_compiler$Render$TOCTree$isMath = function (name) {
+	return A2(
+		$elm$core$List$member,
+		name,
+		_List_fromArray(
+			['math', 'm', 'chem']));
+};
+var $jxxcarlson$xmarkdown_compiler$Render$TOCTree$renderHeadingExpr = F2(
+	function (theme, expr) {
+		switch (expr.$) {
+			case 'VFun':
+				var name = expr.a;
+				return $jxxcarlson$xmarkdown_compiler$Render$TOCTree$isMath(name) ? A4($jxxcarlson$xmarkdown_compiler$Render$Expression$render, theme, 0, _List_Nil, expr) : $elm$html$Html$text(
+					$jxxcarlson$xmarkdown_compiler$Render$TOCTree$plainText(expr));
+			case 'Fun':
+				var name = expr.a;
+				return $jxxcarlson$xmarkdown_compiler$Render$TOCTree$isMath(name) ? A4($jxxcarlson$xmarkdown_compiler$Render$Expression$render, theme, 0, _List_Nil, expr) : $elm$html$Html$text(
+					$jxxcarlson$xmarkdown_compiler$Render$TOCTree$plainText(expr));
+			default:
+				return $elm$html$Html$text(
+					$jxxcarlson$xmarkdown_compiler$Render$TOCTree$plainText(expr));
+		}
 	});
 var $jxxcarlson$xmarkdown_compiler$Render$TOCTree$renderTocItem = F4(
 	function (theme, editCount, numberToLevel, block) {
@@ -23113,25 +23170,29 @@ var $jxxcarlson$xmarkdown_compiler$Render$TOCTree$renderTocItem = F4(
 				A2($elm$html$Html$Attributes$style, 'margin-bottom', '8px'),
 				A2($elm$html$Html$Attributes$style, 'list-style-type', 'none')
 			]);
-		var extractText = function (expr) {
-			if (expr.$ === 'Text') {
-				var text = expr.a;
-				return text;
-			} else {
-				return '';
-			}
-		};
-		var headingText = function () {
+		var headingExprs = function () {
 			var _v0 = block.body;
 			if (_v0.$ === 'Right') {
 				var exprs = _v0.a;
-				return $elm$core$String$concat(
-					A2($elm$core$List$map, extractText, exprs));
+				return exprs;
 			} else {
-				return '';
+				return _List_Nil;
 			}
 		}();
-		var displayText = $elm$core$String$isEmpty(sectionNumber) ? ($elm$core$String$isEmpty(headingText) ? 'Untitled' : headingText) : (sectionNumber + (' ' + headingText));
+		var headingText = $elm$core$String$concat(
+			A2($elm$core$List$map, $jxxcarlson$xmarkdown_compiler$Render$TOCTree$plainText, headingExprs));
+		var title = $elm$core$String$isEmpty(
+			$elm$core$String$trim(headingText)) ? _List_fromArray(
+			[
+				$elm$html$Html$text('Untitled')
+			]) : A2(
+			$elm$core$List$map,
+			$jxxcarlson$xmarkdown_compiler$Render$TOCTree$renderHeadingExpr(theme),
+			headingExprs);
+		var display = $elm$core$String$isEmpty(sectionNumber) ? title : A2(
+			$elm$core$List$cons,
+			$elm$html$Html$text(sectionNumber + ' '),
+			title);
 		var elementId = 'e-' + ($elm$core$String$fromInt(block.meta.lineNumber) + ('.' + $elm$core$String$fromInt(editCount)));
 		return A2(
 			$elm$html$Html$li,
@@ -23160,10 +23221,7 @@ var $jxxcarlson$xmarkdown_compiler$Render$TOCTree$renderTocItem = F4(
 									$jxxcarlson$xmarkdown_compiler$XMarkdown$Types$SelectId(elementId),
 									true)))
 						]),
-					_List_fromArray(
-						[
-							$elm$html$Html$text(displayText)
-						]))
+					display)
 				]));
 	});
 var $elm$html$Html$ul = _VirtualDom_node('ul');

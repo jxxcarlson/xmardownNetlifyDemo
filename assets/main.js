@@ -9367,6 +9367,6906 @@ var $jxxcarlson$xmarkdown_compiler$LaTeX$Block$compactList = F2(
 			return $jxxcarlson$xmarkdown_compiler$LaTeX$Escape$text(str);
 		}
 	});
+var $elm$core$Maybe$andThen = F2(
+	function (callback, maybeValue) {
+		if (maybeValue.$ === 'Just') {
+			var value = maybeValue.a;
+			return callback(value);
+		} else {
+			return $elm$core$Maybe$Nothing;
+		}
+	});
+var $elm$core$List$filter = F2(
+	function (isGood, list) {
+		return A3(
+			$elm$core$List$foldr,
+			F2(
+				function (x, xs) {
+					return isGood(x) ? A2($elm$core$List$cons, x, xs) : xs;
+				}),
+			_List_Nil,
+			list);
+	});
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$Comment = {$: 'Comment'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$Definition = {$: 'Definition'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$Keyword = {$: 'Keyword'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$Number = {$: 'Number'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$Parameter = {$: 'Parameter'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$Plain = {$: 'Plain'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$Str = {$: 'Str'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$fromLean = function (kind) {
+	switch (kind.$) {
+		case 'Plain':
+			return $jxxcarlson$xmarkdown_compiler$Highlight$Code$Plain;
+		case 'Comment':
+			return $jxxcarlson$xmarkdown_compiler$Highlight$Code$Comment;
+		case 'Keyword':
+			return $jxxcarlson$xmarkdown_compiler$Highlight$Code$Keyword;
+		case 'Definition':
+			return $jxxcarlson$xmarkdown_compiler$Highlight$Code$Definition;
+		case 'Parameter':
+			return $jxxcarlson$xmarkdown_compiler$Highlight$Code$Parameter;
+		case 'Str':
+			return $jxxcarlson$xmarkdown_compiler$Highlight$Code$Str;
+		default:
+			return $jxxcarlson$xmarkdown_compiler$Highlight$Code$Number;
+	}
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$HCode = function (a) {
+	return {$: 'HCode', a: a};
+};
+var $elm$core$Result$map = F2(
+	function (func, ra) {
+		if (ra.$ === 'Ok') {
+			var a = ra.a;
+			return $elm$core$Result$Ok(
+				func(a));
+		} else {
+			var e = ra.a;
+			return $elm$core$Result$Err(e);
+		}
+	});
+var $elm$parser$Parser$DeadEnd = F3(
+	function (row, col, problem) {
+		return {col: col, problem: problem, row: row};
+	});
+var $elm$parser$Parser$problemToDeadEnd = function (p) {
+	return A3($elm$parser$Parser$DeadEnd, p.row, p.col, p.problem);
+};
+var $elm$parser$Parser$run = F2(
+	function (parser, source) {
+		var _v0 = A2($elm$parser$Parser$Advanced$run, parser, source);
+		if (_v0.$ === 'Ok') {
+			var a = _v0.a;
+			return $elm$core$Result$Ok(a);
+		} else {
+			var problems = _v0.a;
+			return $elm$core$Result$Err(
+				A2($elm$core$List$map, $elm$parser$Parser$problemToDeadEnd, problems));
+		}
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style1 = {$: 'Style1'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style2 = {$: 'Style2'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3 = {$: 'Style3'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style4 = {$: 'Style4'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style5 = {$: 'Style5'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$atRuleToFragment = function (a) {
+	switch (a.$) {
+		case 'Identifier':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'css-ar-i');
+		case 'Prefix':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style5, 'css-ar-p');
+		case 'Keyword':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'css-ar-k');
+		default:
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style4, 'css-ar-v');
+	}
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Default = {$: 'Default'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style7 = {$: 'Style7'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attributeSelectorToFragment = function (att) {
+	switch (att.$) {
+		case 'AttributeName':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style5, 'css-s-a-an');
+		case 'AttributeValue':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style2, 'css-s-a-av');
+		default:
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'css-s-a-o');
+	}
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$selectorToFragment = function (s) {
+	switch (s.$) {
+		case 'Element':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'css-s-e');
+		case 'Id':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style5, 'css-s-i');
+		case 'Class':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style5, 'css-s-cl');
+		case 'Combinator':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style7, 'css-s-c');
+		case 'Universal':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'css-s-u');
+		case 'AttributeSelector':
+			var att = s.a;
+			return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attributeSelectorToFragment(att);
+		case 'PseudoElement':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Default, 'css-s-pe');
+		default:
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Default, 'css-s-pc');
+	}
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$syntaxToStyle = function (syntax) {
+	switch (syntax.$) {
+		case 'String':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style2, 'css-s');
+		case 'AtRule':
+			var a = syntax.a;
+			return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$atRuleToFragment(a);
+		case 'Selector':
+			var s = syntax.a;
+			return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$selectorToFragment(s);
+		case 'Property':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style4, 'css-p');
+		case 'PropertyValue':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style4, 'css-pv');
+		case 'Number':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style1, 'css-n');
+		default:
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'css-u');
+	}
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$newLine = function (fragments) {
+	return {fragments: fragments, highlight: $elm$core$Maybe$Nothing};
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak = {$: 'LineBreak'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Comment = {$: 'Comment'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toFragment = F2(
+	function (toStyle, _v0) {
+		var syntax = _v0.a;
+		var text = _v0.b;
+		switch (syntax.$) {
+			case 'Normal':
+				return {additionalClass: '', requiredStyle: $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Default, text: text};
+			case 'Comment':
+				return {additionalClass: '', requiredStyle: $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Comment, text: text};
+			case 'LineBreak':
+				return {additionalClass: '', requiredStyle: $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Default, text: text};
+			default:
+				var c = syntax.a;
+				var _v2 = toStyle(c);
+				var requiredStyle = _v2.a;
+				var additionalClass = _v2.b;
+				return {additionalClass: additionalClass, requiredStyle: requiredStyle, text: text};
+		}
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toLinesHelp = F3(
+	function (toStyle, _v0, _v1) {
+		var syntax = _v0.a;
+		var text = _v0.b;
+		var lines = _v1.a;
+		var fragments = _v1.b;
+		var maybeLastSyntax = _v1.c;
+		if (_Utils_eq(syntax, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak)) {
+			return _Utils_Tuple3(
+				A2(
+					$elm$core$List$cons,
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$newLine(fragments),
+					lines),
+				_List_fromArray(
+					[
+						A2(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toFragment,
+						toStyle,
+						_Utils_Tuple2(syntax, text))
+					]),
+				$elm$core$Maybe$Nothing);
+		} else {
+			if (_Utils_eq(
+				$elm$core$Maybe$Just(syntax),
+				maybeLastSyntax)) {
+				if (fragments.b) {
+					var headFrag = fragments.a;
+					var tailFrags = fragments.b;
+					return _Utils_Tuple3(
+						lines,
+						A2(
+							$elm$core$List$cons,
+							_Utils_update(
+								headFrag,
+								{
+									text: _Utils_ap(text, headFrag.text)
+								}),
+							tailFrags),
+						maybeLastSyntax);
+				} else {
+					return _Utils_Tuple3(
+						lines,
+						A2(
+							$elm$core$List$cons,
+							A2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toFragment,
+								toStyle,
+								_Utils_Tuple2(syntax, text)),
+							fragments),
+						maybeLastSyntax);
+				}
+			} else {
+				return _Utils_Tuple3(
+					lines,
+					A2(
+						$elm$core$List$cons,
+						A2(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toFragment,
+							toStyle,
+							_Utils_Tuple2(syntax, text)),
+						fragments),
+					$elm$core$Maybe$Just(syntax));
+			}
+		}
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toLines = F2(
+	function (toStyle, revTokens) {
+		return function (_v0) {
+			var lines = _v0.a;
+			var frags = _v0.b;
+			return A2(
+				$elm$core$List$cons,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$newLine(frags),
+				lines);
+		}(
+			A3(
+				$elm$core$List$foldl,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toLinesHelp(toStyle),
+				_Utils_Tuple3(_List_Nil, _List_Nil, $elm$core$Maybe$Nothing),
+				revTokens));
+	});
+var $elm$parser$Parser$map = $elm$parser$Parser$Advanced$map;
+var $elm$parser$Parser$toAdvancedStep = function (step) {
+	if (step.$ === 'Loop') {
+		var s = step.a;
+		return $elm$parser$Parser$Advanced$Loop(s);
+	} else {
+		var a = step.a;
+		return $elm$parser$Parser$Advanced$Done(a);
+	}
+};
+var $elm$parser$Parser$loop = F2(
+	function (state, callback) {
+		return A2(
+			$elm$parser$Parser$Advanced$loop,
+			state,
+			function (s) {
+				return A2(
+					$elm$parser$Parser$map,
+					$elm$parser$Parser$toAdvancedStep,
+					callback(s));
+			});
+	});
+var $elm$parser$Parser$Done = function (a) {
+	return {$: 'Done', a: a};
+};
+var $elm$parser$Parser$Loop = function (a) {
+	return {$: 'Loop', a: a};
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal = {$: 'Normal'};
+var $elm$parser$Parser$andThen = $elm$parser$Parser$Advanced$andThen;
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AtRule = function (a) {
+	return {$: 'AtRule', a: a};
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C = function (a) {
+	return {$: 'C', a: a};
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Identifier = {$: 'Identifier'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Prefix = {$: 'Prefix'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$String = {$: 'String'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AtRuleValue = {$: 'AtRuleValue'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Keyword = {$: 'Keyword'};
+var $elm$parser$Parser$UnexpectedChar = {$: 'UnexpectedChar'};
+var $elm$parser$Parser$chompIf = function (isGood) {
+	return A2($elm$parser$Parser$Advanced$chompIf, isGood, $elm$parser$Parser$UnexpectedChar);
+};
+var $elm$parser$Parser$chompWhile = $elm$parser$Parser$Advanced$chompWhile;
+var $elm$parser$Parser$ignorer = $elm$parser$Parser$Advanced$ignorer;
+var $elm$parser$Parser$succeed = $elm$parser$Parser$Advanced$succeed;
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile = function (isNotRelevant) {
+	return A2(
+		$elm$parser$Parser$ignorer,
+		A2(
+			$elm$parser$Parser$ignorer,
+			$elm$parser$Parser$succeed(_Utils_Tuple0),
+			$elm$parser$Parser$chompIf(isNotRelevant)),
+		$elm$parser$Parser$chompWhile(isNotRelevant));
+};
+var $elm$parser$Parser$getChompedString = $elm$parser$Parser$Advanced$getChompedString;
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$atRuleKeywordSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		['and', 'or', 'not', 'only']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isAtRuleKeyword = function (n) {
+	return A2($elm$core$Set$member, n, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$atRuleKeywordSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isCommentChar = function (c) {
+	return _Utils_eq(
+		c,
+		_Utils_chr('/'));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak = function (c) {
+	return _Utils_eq(
+		c,
+		_Utils_chr('\n'));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isSpace = function (c) {
+	return _Utils_eq(
+		c,
+		_Utils_chr(' ')) || _Utils_eq(
+		c,
+		_Utils_chr('\t'));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace = function (c) {
+	return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isSpace(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$selectorNameInvalidCharSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr(':'),
+			_Utils_chr('{'),
+			_Utils_chr('}'),
+			_Utils_chr(','),
+			_Utils_chr('.'),
+			_Utils_chr('#'),
+			_Utils_chr('>'),
+			_Utils_chr('+'),
+			_Utils_chr('~'),
+			_Utils_chr('*'),
+			_Utils_chr('['),
+			_Utils_chr(']'),
+			_Utils_chr('|'),
+			_Utils_chr(';'),
+			_Utils_chr('('),
+			_Utils_chr(')')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isSelectorNameChar = function (c) {
+	return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isCommentChar(c) || A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$selectorNameInvalidCharSet)));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$atRuleKeywordOrValue = function (revTokens) {
+	return A2(
+		$elm$parser$Parser$map,
+		function (n) {
+			return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isAtRuleKeyword(n) ? A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AtRule($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Keyword)),
+					n),
+				revTokens) : A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AtRule($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AtRuleValue)),
+					n),
+				revTokens);
+		},
+		$elm$parser$Parser$getChompedString(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isSelectorNameChar)));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$atRuleSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		['@page', '@font-face', '@swash', '@annotation', '@ornaments', '@stylistic', '@styleset', '@character-variant']));
+var $elm$parser$Parser$oneOf = $elm$parser$Parser$Advanced$oneOf;
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment = {$: 'Comment'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$addThen = F3(
+	function (f, list, plist) {
+		return A2(
+			$elm$parser$Parser$andThen,
+			function (n) {
+				return f(
+					_Utils_ap(n, list));
+			},
+			plist);
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$consThen = F3(
+	function (f, list, pn) {
+		return A2(
+			$elm$parser$Parser$andThen,
+			function (n) {
+				return f(
+					A2($elm$core$List$cons, n, list));
+			},
+			pn);
+	});
+var $elm$parser$Parser$ExpectingEnd = {$: 'ExpectingEnd'};
+var $elm$parser$Parser$end = $elm$parser$Parser$Advanced$end($elm$parser$Parser$ExpectingEnd);
+var $elm$parser$Parser$ExpectingSymbol = function (a) {
+	return {$: 'ExpectingSymbol', a: a};
+};
+var $elm$parser$Parser$symbol = function (str) {
+	return $elm$parser$Parser$Advanced$symbol(
+		A2(
+			$elm$parser$Parser$Advanced$Token,
+			str,
+			$elm$parser$Parser$ExpectingSymbol(str)));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile = F2(
+	function (isNotRelevant, previousParser) {
+		return A2(
+			$elm$parser$Parser$ignorer,
+			previousParser,
+			$elm$parser$Parser$chompWhile(isNotRelevant));
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimitedUnnestable = F2(
+	function (options, revAList) {
+		var innerParsers = options.innerParsers;
+		var end = options.end;
+		var isNotRelevant = options.isNotRelevant;
+		var defaultMap = options.defaultMap;
+		return $elm$parser$Parser$oneOf(
+			_List_fromArray(
+				[
+					A2(
+					$elm$parser$Parser$map,
+					$elm$core$Basics$always(
+						A2(
+							$elm$core$List$cons,
+							defaultMap(end),
+							revAList)),
+					$elm$parser$Parser$symbol(end)),
+					A2(
+					$elm$parser$Parser$map,
+					$elm$core$Basics$always(revAList),
+					$elm$parser$Parser$end),
+					A3(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$addThen,
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimitedUnnestable(options),
+					revAList,
+					$elm$parser$Parser$oneOf(innerParsers)),
+					A3(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$consThen,
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimitedUnnestable(options),
+					revAList,
+					A2(
+						$elm$parser$Parser$map,
+						defaultMap,
+						$elm$parser$Parser$getChompedString(
+							A2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+								isNotRelevant,
+								$elm$parser$Parser$chompIf(
+									$elm$core$Basics$always(true))))))
+				]));
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimitedNestable = F3(
+	function (nestLevel, options, revAList) {
+		var innerParsers = options.innerParsers;
+		var end = options.end;
+		var start = options.start;
+		var isNotRelevant = options.isNotRelevant;
+		var defaultMap = options.defaultMap;
+		return $elm$parser$Parser$oneOf(
+			_List_fromArray(
+				[
+					A2(
+					$elm$parser$Parser$andThen,
+					function (n) {
+						return (nestLevel === 1) ? $elm$parser$Parser$succeed(n) : A3($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimitedNestable, nestLevel - 1, options, n);
+					},
+					A2(
+						$elm$parser$Parser$map,
+						$elm$core$Basics$always(
+							A2(
+								$elm$core$List$cons,
+								defaultMap(end),
+								revAList)),
+						$elm$parser$Parser$symbol(end))),
+					A3(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$consThen,
+					A2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimitedNestable, nestLevel + 1, options),
+					revAList,
+					A2(
+						$elm$parser$Parser$map,
+						defaultMap,
+						$elm$parser$Parser$getChompedString(
+							A2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+								isNotRelevant,
+								$elm$parser$Parser$symbol(start))))),
+					A3(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$addThen,
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimitedUnnestable(options),
+					revAList,
+					$elm$parser$Parser$oneOf(innerParsers)),
+					A2(
+					$elm$parser$Parser$map,
+					$elm$core$Basics$always(revAList),
+					$elm$parser$Parser$end),
+					A3(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$consThen,
+					A2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimitedNestable, nestLevel, options),
+					revAList,
+					A2(
+						$elm$parser$Parser$map,
+						defaultMap,
+						$elm$parser$Parser$getChompedString(
+							A2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+								isNotRelevant,
+								$elm$parser$Parser$chompIf(
+									$elm$core$Basics$always(true))))))
+				]));
+	});
+var $elm$parser$Parser$Problem = function (a) {
+	return {$: 'Problem', a: a};
+};
+var $elm$parser$Parser$problem = function (msg) {
+	return $elm$parser$Parser$Advanced$problem(
+		$elm$parser$Parser$Problem(msg));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimitedHelp = F2(
+	function (options, revAList) {
+		var isNotRelevant = options.isNotRelevant;
+		var end = options.end;
+		var start = options.start;
+		var _v0 = _Utils_Tuple2(
+			$elm$core$String$uncons(options.start),
+			$elm$core$String$uncons(options.end));
+		if (_v0.a.$ === 'Nothing') {
+			var _v1 = _v0.a;
+			return $elm$parser$Parser$problem('Trying to parse a delimited helper, but the start token cannot be an empty string!');
+		} else {
+			if (_v0.b.$ === 'Nothing') {
+				var _v2 = _v0.b;
+				return $elm$parser$Parser$problem('Trying to parse a delimited helper, but the end token cannot be an empty string!');
+			} else {
+				var _v3 = _v0.a.a;
+				var startChar = _v3.a;
+				var _v4 = _v0.b.a;
+				var endChar = _v4.a;
+				return options.isNestable ? A3(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimitedNestable,
+					1,
+					_Utils_update(
+						options,
+						{
+							isNotRelevant: function (c) {
+								return isNotRelevant(c) && ((!_Utils_eq(c, startChar)) && (!_Utils_eq(c, endChar)));
+							}
+						}),
+					revAList) : A2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimitedUnnestable,
+					_Utils_update(
+						options,
+						{
+							isNotRelevant: function (c) {
+								return isNotRelevant(c) && (!_Utils_eq(c, endChar));
+							}
+						}),
+					revAList);
+			}
+		}
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited = function (options) {
+	var defaultMap = options.defaultMap;
+	var isNotRelevant = options.isNotRelevant;
+	var start = options.start;
+	return A2(
+		$elm$parser$Parser$andThen,
+		function (n) {
+			return A2(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimitedHelp,
+				options,
+				_List_fromArray(
+					[n]));
+		},
+		A2(
+			$elm$parser$Parser$map,
+			$elm$core$Basics$always(
+				defaultMap(start)),
+			$elm$parser$Parser$symbol(start)));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$lineBreak = A2(
+	$elm$parser$Parser$map,
+	function (_v0) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak, '\u000A')
+			]);
+	},
+	$elm$parser$Parser$symbol('\u000A'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$comment = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	{
+		defaultMap: function (b) {
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b);
+		},
+		end: '*/',
+		innerParsers: _List_fromArray(
+			[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$lineBreak]),
+		isNestable: false,
+		isNotRelevant: function (c) {
+			return !$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c);
+		},
+		start: '/*'
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$whitespaceOrCommentStep = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isSpace))),
+				A2(
+				$elm$parser$Parser$map,
+				function (ns) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(ns, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$lineBreak),
+				A2(
+				$elm$parser$Parser$map,
+				function (ns) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(ns, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$comment)
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$keyframesOrCounterStyle = function (a) {
+	return A2(
+		$elm$parser$Parser$loop,
+		_List_fromArray(
+			[
+				_Utils_Tuple2(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AtRule($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Identifier)),
+				a)
+			]),
+		function (ns) {
+			return $elm$parser$Parser$oneOf(
+				_List_fromArray(
+					[
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$whitespaceOrCommentStep(ns),
+						A2(
+						$elm$parser$Parser$map,
+						function (b) {
+							return $elm$parser$Parser$Loop(
+								A2(
+									$elm$core$List$cons,
+									_Utils_Tuple2(
+										$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+											$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AtRule($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Prefix)),
+										b),
+									ns));
+						},
+						$elm$parser$Parser$getChompedString(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isSelectorNameChar))),
+						A2(
+						$elm$parser$Parser$map,
+						function (b) {
+							return $elm$parser$Parser$Loop(
+								A2(
+									$elm$core$List$cons,
+									_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+									ns));
+						},
+						$elm$parser$Parser$getChompedString(
+							$elm$parser$Parser$chompIf(
+								function (c) {
+									return !_Utils_eq(
+										c,
+										_Utils_chr('{'));
+								}))),
+						$elm$parser$Parser$succeed(
+						$elm$parser$Parser$Done(ns))
+					]));
+		});
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$nestableAtRuleOpener = function (ns) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				$elm$core$Basics$always(
+					A2(
+						$elm$core$List$cons,
+						_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, '{'),
+						ns)),
+				$elm$parser$Parser$symbol('{')),
+				$elm$parser$Parser$succeed(ns)
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Number = {$: 'Number'};
+var $elm$parser$Parser$backtrackable = $elm$parser$Parser$Advanced$backtrackable;
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$escapableSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr('\''),
+			_Utils_chr('"'),
+			_Utils_chr('\\'),
+			_Utils_chr('n'),
+			_Utils_chr('r'),
+			_Utils_chr('t'),
+			_Utils_chr('b'),
+			_Utils_chr('f'),
+			_Utils_chr('v')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isEscapableChar = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$escapableSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$escapable = A2(
+	$elm$parser$Parser$ignorer,
+	A2(
+		$elm$parser$Parser$ignorer,
+		$elm$parser$Parser$succeed(_Utils_Tuple0),
+		$elm$parser$Parser$backtrackable(
+			$elm$parser$Parser$symbol('\u005C'))),
+	$elm$parser$Parser$chompIf($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isEscapableChar));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$cssEscapable = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Number),
+				b)
+			]);
+	},
+	$elm$parser$Parser$getChompedString($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$escapable));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isEscapable = function (c) {
+	return _Utils_eq(
+		c,
+		_Utils_chr('\\'));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$quoteDelimiter = {
+	defaultMap: function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$String),
+			b);
+	},
+	end: '\u0027',
+	innerParsers: _List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$lineBreak, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$cssEscapable]),
+	isNestable: false,
+	isNotRelevant: function (c) {
+		return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isEscapable(c));
+	},
+	start: '\u0027'
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$doubleQuote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	_Utils_update(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$quoteDelimiter,
+		{end: '\u0022', start: '\u0022'}));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$quote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$quoteDelimiter);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$stringLiteral = function (revTokens) {
+	return A2(
+		$elm$parser$Parser$map,
+		function (n) {
+			return _Utils_ap(n, revTokens);
+		},
+		$elm$parser$Parser$oneOf(
+			_List_fromArray(
+				[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$quote, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$doubleQuote])));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$mediaOrSupports = function (a) {
+	return A2(
+		$elm$parser$Parser$andThen,
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$nestableAtRuleOpener,
+		A2(
+			$elm$parser$Parser$loop,
+			_List_fromArray(
+				[
+					_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AtRule($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Identifier)),
+					a)
+				]),
+			function (ns) {
+				return $elm$parser$Parser$oneOf(
+					_List_fromArray(
+						[
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$whitespaceOrCommentStep(ns),
+							A2(
+							$elm$parser$Parser$map,
+							$elm$parser$Parser$Loop,
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$stringLiteral(ns)),
+							A2(
+							$elm$parser$Parser$map,
+							$elm$parser$Parser$Loop,
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$atRuleKeywordOrValue(ns)),
+							A2(
+							$elm$parser$Parser$map,
+							function (b) {
+								return $elm$parser$Parser$Loop(
+									A2(
+										$elm$core$List$cons,
+										_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+										ns));
+							},
+							$elm$parser$Parser$getChompedString(
+								$elm$parser$Parser$chompIf(
+									function (c) {
+										return !_Utils_eq(
+											c,
+											_Utils_chr('{'));
+									}))),
+							$elm$parser$Parser$succeed(
+							$elm$parser$Parser$Done(ns))
+						]));
+			}));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$PropertyValue = {$: 'PropertyValue'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$stringArg = F2(
+	function (fnStr, revTokens) {
+		return A2(
+			$elm$parser$Parser$andThen,
+			function (revT_) {
+				return $elm$parser$Parser$oneOf(
+					_List_fromArray(
+						[
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$stringLiteral(revT_),
+							A2(
+							$elm$parser$Parser$map,
+							function (n) {
+								return A2(
+									$elm$core$List$cons,
+									_Utils_Tuple2(
+										$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$String),
+										n),
+									revT_);
+							},
+							$elm$parser$Parser$getChompedString(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+									function (c) {
+										return !_Utils_eq(
+											c,
+											_Utils_chr(')'));
+									}))),
+							$elm$parser$Parser$succeed(revT_)
+						]));
+			},
+			A2(
+				$elm$parser$Parser$map,
+				$elm$core$Basics$always(
+					A2(
+						$elm$core$List$cons,
+						_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, '('),
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$PropertyValue),
+								fnStr),
+							revTokens))),
+				$elm$parser$Parser$symbol(fnStr + '(')));
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$atRuleHelper = function (a) {
+	switch (a) {
+		case '@import':
+			return A2(
+				$elm$parser$Parser$loop,
+				_List_fromArray(
+					[
+						_Utils_Tuple2(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AtRule($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Identifier)),
+						a)
+					]),
+				function (ns) {
+					return $elm$parser$Parser$oneOf(
+						_List_fromArray(
+							[
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$whitespaceOrCommentStep(ns),
+								A2(
+								$elm$parser$Parser$map,
+								$elm$parser$Parser$Loop,
+								A2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$stringArg, 'url', ns)),
+								A2(
+								$elm$parser$Parser$map,
+								$elm$parser$Parser$Loop,
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$stringLiteral(ns)),
+								A2(
+								$elm$parser$Parser$map,
+								$elm$parser$Parser$Loop,
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$atRuleKeywordOrValue(ns)),
+								A2(
+								$elm$parser$Parser$map,
+								function (b) {
+									return $elm$parser$Parser$Loop(
+										A2(
+											$elm$core$List$cons,
+											_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+											ns));
+								},
+								$elm$parser$Parser$getChompedString(
+									$elm$parser$Parser$chompIf(
+										function (c) {
+											return !_Utils_eq(
+												c,
+												_Utils_chr(';'));
+										}))),
+								$elm$parser$Parser$succeed(
+								$elm$parser$Parser$Done(ns))
+							]));
+				});
+		case '@namespace':
+			return A2(
+				$elm$parser$Parser$loop,
+				_List_fromArray(
+					[
+						_Utils_Tuple2(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AtRule($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Identifier)),
+						a)
+					]),
+				function (ns) {
+					return $elm$parser$Parser$oneOf(
+						_List_fromArray(
+							[
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$whitespaceOrCommentStep(ns),
+								A2(
+								$elm$parser$Parser$map,
+								$elm$parser$Parser$Loop,
+								A2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$stringArg, 'url', ns)),
+								A2(
+								$elm$parser$Parser$map,
+								$elm$parser$Parser$Loop,
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$stringLiteral(ns)),
+								A2(
+								$elm$parser$Parser$map,
+								function (b) {
+									return $elm$parser$Parser$Loop(
+										A2(
+											$elm$core$List$cons,
+											_Utils_Tuple2(
+												$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+													$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AtRule($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Prefix)),
+												b),
+											ns));
+								},
+								$elm$parser$Parser$getChompedString(
+									$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isSelectorNameChar))),
+								A2(
+								$elm$parser$Parser$map,
+								function (b) {
+									return $elm$parser$Parser$Loop(
+										A2(
+											$elm$core$List$cons,
+											_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+											ns));
+								},
+								$elm$parser$Parser$getChompedString(
+									$elm$parser$Parser$chompIf(
+										function (c) {
+											return !_Utils_eq(
+												c,
+												_Utils_chr(';'));
+										}))),
+								$elm$parser$Parser$succeed(
+								$elm$parser$Parser$Done(ns))
+							]));
+				});
+		case '@charset':
+			return A2(
+				$elm$parser$Parser$loop,
+				_List_fromArray(
+					[
+						_Utils_Tuple2(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AtRule($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Identifier)),
+						a)
+					]),
+				function (ns) {
+					return $elm$parser$Parser$oneOf(
+						_List_fromArray(
+							[
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$whitespaceOrCommentStep(ns),
+								A2(
+								$elm$parser$Parser$map,
+								$elm$parser$Parser$Loop,
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$stringLiteral(ns)),
+								A2(
+								$elm$parser$Parser$map,
+								function (b) {
+									return $elm$parser$Parser$Loop(
+										A2(
+											$elm$core$List$cons,
+											_Utils_Tuple2(
+												$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$String),
+												b),
+											ns));
+								},
+								$elm$parser$Parser$getChompedString(
+									$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isSelectorNameChar))),
+								A2(
+								$elm$parser$Parser$map,
+								function (b) {
+									return $elm$parser$Parser$Loop(
+										A2(
+											$elm$core$List$cons,
+											_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+											ns));
+								},
+								$elm$parser$Parser$getChompedString(
+									$elm$parser$Parser$chompIf(
+										function (c) {
+											return !_Utils_eq(
+												c,
+												_Utils_chr(';'));
+										}))),
+								$elm$parser$Parser$succeed(
+								$elm$parser$Parser$Done(ns))
+							]));
+				});
+		case '@media':
+			return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$mediaOrSupports(a);
+		case '@supports':
+			return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$mediaOrSupports(a);
+		case '@keyframes':
+			return A2(
+				$elm$parser$Parser$andThen,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$nestableAtRuleOpener,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$keyframesOrCounterStyle(a));
+		case '@counter-style':
+			return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$keyframesOrCounterStyle(a);
+		case '@font-feature-values':
+			return A2(
+				$elm$parser$Parser$andThen,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$nestableAtRuleOpener,
+				A2(
+					$elm$parser$Parser$loop,
+					_List_fromArray(
+						[
+							_Utils_Tuple2(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AtRule($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Identifier)),
+							a)
+						]),
+					function (ns) {
+						return $elm$parser$Parser$oneOf(
+							_List_fromArray(
+								[
+									$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$whitespaceOrCommentStep(ns),
+									A2(
+									$elm$parser$Parser$map,
+									function (b) {
+										return $elm$parser$Parser$Loop(
+											A2(
+												$elm$core$List$cons,
+												_Utils_Tuple2(
+													$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+														$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AtRule($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Prefix)),
+													b),
+												ns));
+									},
+									$elm$parser$Parser$getChompedString(
+										$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isSelectorNameChar))),
+									A2(
+									$elm$parser$Parser$map,
+									function (b) {
+										return $elm$parser$Parser$Loop(
+											A2(
+												$elm$core$List$cons,
+												_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+												ns));
+									},
+									$elm$parser$Parser$getChompedString(
+										$elm$parser$Parser$chompIf(
+											function (c) {
+												return !_Utils_eq(
+													c,
+													_Utils_chr('{'));
+											}))),
+									$elm$parser$Parser$succeed(
+									$elm$parser$Parser$Done(ns))
+								]));
+					}));
+		default:
+			return A2($elm$core$Set$member, a, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$atRuleSet) ? $elm$parser$Parser$succeed(
+				_List_fromArray(
+					[
+						_Utils_Tuple2(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AtRule($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Identifier)),
+						a)
+					])) : $elm$parser$Parser$succeed(
+				_List_fromArray(
+					[
+						_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, a)
+					]));
+	}
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$atRule = A2(
+	$elm$parser$Parser$andThen,
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$atRuleHelper,
+	$elm$parser$Parser$getChompedString(
+		A2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isSelectorNameChar,
+			$elm$parser$Parser$symbol('@'))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Property = {$: 'Property'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isPropertyChar = function (c) {
+	return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isCommentChar(c) || (_Utils_eq(
+		c,
+		_Utils_chr(':')) || (_Utils_eq(
+		c,
+		_Utils_chr(';')) || _Utils_eq(
+		c,
+		_Utils_chr('}'))))));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Unit = {$: 'Unit'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$operatorCharSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr('+'),
+			_Utils_chr('-'),
+			_Utils_chr('%'),
+			_Utils_chr('*'),
+			_Utils_chr('/')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isOperatorChar = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$operatorCharSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isPropertyValueChar = function (c) {
+	return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isPropertyChar(c) && (!(_Utils_eq(
+		c,
+		_Utils_chr('(')) || (_Utils_eq(
+		c,
+		_Utils_chr(')')) || (_Utils_eq(
+		c,
+		_Utils_chr(',')) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isOperatorChar(c)))));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$hexColor = function (revTokens) {
+	return A2(
+		$elm$parser$Parser$map,
+		function (n) {
+			return A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Number),
+					n),
+				revTokens);
+		},
+		$elm$parser$Parser$getChompedString(
+			A2(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isPropertyValueChar,
+				$elm$parser$Parser$symbol('#'))));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isNotPropertyValueChar = function (c) {
+	return _Utils_eq(
+		c,
+		_Utils_chr('(')) || (_Utils_eq(
+		c,
+		_Utils_chr(')')) || (_Utils_eq(
+		c,
+		_Utils_chr(':')) || (_Utils_eq(
+		c,
+		_Utils_chr(',')) || _Utils_eq(
+		c,
+		_Utils_chr('/')))));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$unitSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		['em', 'ex', 'ch', 'rem', 'vw', 'vh', 'vmin', 'vmax', 'cm', 'mm', 'q', 'in', 'pt', 'pc', 'px', 'deg', 'grad', 'rad', 'turn', 's', 'ms', 'Hz', 'kHz', 'dpi', 'dpcm', 'dppx']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isUnit = function (n) {
+	return A2($elm$core$Set$member, n, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$unitSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isNumber = function (c) {
+	return $elm$core$Char$isDigit(c) || _Utils_eq(
+		c,
+		_Utils_chr('.'));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$positiveNumber = A2(
+	$elm$parser$Parser$ignorer,
+	A2(
+		$elm$parser$Parser$ignorer,
+		$elm$parser$Parser$succeed(_Utils_Tuple0),
+		$elm$parser$Parser$chompIf($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isNumber)),
+	$elm$parser$Parser$chompWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isNumber));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$negativeNumber = A2(
+	$elm$parser$Parser$ignorer,
+	A2(
+		$elm$parser$Parser$ignorer,
+		$elm$parser$Parser$succeed(_Utils_Tuple0),
+		$elm$parser$Parser$backtrackable(
+			$elm$parser$Parser$symbol('-'))),
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$positiveNumber);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$number = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$positiveNumber, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$negativeNumber]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$number = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Number),
+			b);
+	},
+	$elm$parser$Parser$getChompedString($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$number));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$valueLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$stringLiteral(revTokens)),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$number),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$hexColor(revTokens)),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$stringArg, 'url', revTokens)),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$stringArg, 'format', revTokens)),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$stringArg, 'local', revTokens)),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isUnit(n) ? $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Unit),
+								n),
+							revTokens)) : $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$PropertyValue),
+								n),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isPropertyValueChar))),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isNotPropertyValueChar))),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Unit),
+								b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isOperatorChar))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$valueHelper = function (opener) {
+	return A2(
+		$elm$parser$Parser$loop,
+		_List_fromArray(
+			[opener]),
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$valueLoop);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$value = A2(
+	$elm$parser$Parser$andThen,
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$valueHelper,
+	A2(
+		$elm$parser$Parser$map,
+		function (b) {
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+		},
+		$elm$parser$Parser$getChompedString(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+				$elm$core$Basics$eq(
+					_Utils_chr(':'))))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$declarationLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Property),
+								b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isPropertyChar))),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+						function (c) {
+							return _Utils_eq(
+								c,
+								_Utils_chr(';')) || _Utils_eq(
+								c,
+								_Utils_chr('/'));
+						}))),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$value),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$declarationBlockHelper = function (opener) {
+	return A2(
+		$elm$parser$Parser$loop,
+		_List_fromArray(
+			[opener]),
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$declarationLoop);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$declarationBlock = A2(
+	$elm$parser$Parser$andThen,
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$declarationBlockHelper,
+	A2(
+		$elm$parser$Parser$map,
+		function (b) {
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+		},
+		$elm$parser$Parser$getChompedString(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+				function (c) {
+					return _Utils_eq(
+						c,
+						_Utils_chr('{'));
+				}))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Selector = function (a) {
+	return {$: 'Selector', a: a};
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AttributeName = {$: 'AttributeName'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AttributeSelector = function (a) {
+	return {$: 'AttributeSelector', a: a};
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attSelOperatorCharSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr('='),
+			_Utils_chr('~'),
+			_Utils_chr('|'),
+			_Utils_chr('^'),
+			_Utils_chr('$'),
+			_Utils_chr('*')
+		]));
+var $elm$core$Set$union = F2(
+	function (_v0, _v1) {
+		var dict1 = _v0.a;
+		var dict2 = _v1.a;
+		return $elm$core$Set$Set_elm_builtin(
+			A2($elm$core$Dict$union, dict1, dict2));
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$whitespaceCharSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr(' '),
+			_Utils_chr('\t'),
+			_Utils_chr('\n')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attSelNameInvalidCharSet = A2(
+	$elm$core$Set$insert,
+	_Utils_chr(']'),
+	A2($elm$core$Set$union, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attSelOperatorCharSet, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$whitespaceCharSet));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attributeName = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Selector(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AttributeSelector($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AttributeName))),
+			b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+			function (c) {
+				return !A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attSelNameInvalidCharSet);
+			})));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AttributeOperator = {$: 'AttributeOperator'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attributeOperator = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Selector(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AttributeSelector($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AttributeOperator))),
+			b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$elm$parser$Parser$oneOf(
+			_List_fromArray(
+				[
+					$elm$parser$Parser$symbol('~='),
+					$elm$parser$Parser$symbol('|='),
+					$elm$parser$Parser$symbol('^='),
+					$elm$parser$Parser$symbol('$='),
+					$elm$parser$Parser$symbol('*='),
+					$elm$parser$Parser$symbol('=')
+				]))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AttributeValue = {$: 'AttributeValue'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attributeValue = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Done,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$stringLiteral(revTokens)),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Done,
+				A2(
+					$elm$parser$Parser$map,
+					function (b) {
+						return A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+									$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Selector(
+										$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AttributeSelector($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$AttributeValue))),
+								b),
+							revTokens);
+					},
+					$elm$parser$Parser$getChompedString(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+							function (c) {
+								return (!_Utils_eq(
+									c,
+									_Utils_chr(']'))) && (!$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c));
+							})))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attributeSelectorLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attributeName),
+				A2(
+				$elm$parser$Parser$andThen,
+				function (operator) {
+					return A2(
+						$elm$parser$Parser$map,
+						function (n) {
+							return $elm$parser$Parser$Loop(
+								_Utils_ap(n, revTokens));
+						},
+						A2(
+							$elm$parser$Parser$loop,
+							_List_fromArray(
+								[operator]),
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attributeValue));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attributeOperator),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attributeSelector = A2(
+	$elm$parser$Parser$andThen,
+	function (opener) {
+		return A2(
+			$elm$parser$Parser$loop,
+			_List_fromArray(
+				[opener]),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attributeSelectorLoop);
+	},
+	A2(
+		$elm$parser$Parser$map,
+		$elm$core$Basics$always(
+			_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, '[')),
+		$elm$parser$Parser$symbol('[')));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Class = {$: 'Class'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$class = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Class, b);
+	},
+	$elm$parser$Parser$getChompedString(
+		A2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isSelectorNameChar,
+			$elm$parser$Parser$symbol('.'))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Combinator = {$: 'Combinator'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$combinator = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Combinator, b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$elm$parser$Parser$oneOf(
+			_List_fromArray(
+				[
+					$elm$parser$Parser$symbol('+'),
+					$elm$parser$Parser$symbol('~'),
+					$elm$parser$Parser$symbol('>')
+				]))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Element = {$: 'Element'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$element = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Element, b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isSelectorNameChar)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Id = {$: 'Id'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$id = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Id, b);
+	},
+	$elm$parser$Parser$getChompedString(
+		A2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isSelectorNameChar,
+			$elm$parser$Parser$symbol('#'))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$PseudoClass = {$: 'PseudoClass'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$pseudoClass = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$PseudoClass, b);
+	},
+	$elm$parser$Parser$getChompedString(
+		A2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isSelectorNameChar,
+			$elm$parser$Parser$symbol(':'))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$PseudoElement = {$: 'PseudoElement'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$pseudoElement = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$PseudoElement, b);
+	},
+	$elm$parser$Parser$getChompedString(
+		A2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$isSelectorNameChar,
+			$elm$parser$Parser$symbol('::'))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Universal = {$: 'Universal'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$universal = A2(
+	$elm$parser$Parser$map,
+	$elm$core$Basics$always(
+		_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Universal, '*')),
+	$elm$parser$Parser$symbol('*'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$selector = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[
+			A2(
+			$elm$parser$Parser$map,
+			function (_v0) {
+				var n = _v0.a;
+				var s = _v0.b;
+				return _List_fromArray(
+					[
+						_Utils_Tuple2(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$Selector(n)),
+						s)
+					]);
+			},
+			$elm$parser$Parser$oneOf(
+				_List_fromArray(
+					[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$id, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$class, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$element, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$universal, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$combinator, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$pseudoElement, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$pseudoClass]))),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$attributeSelector
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$mainLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$atRule),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$selector),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$declarationBlock),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$elm$parser$Parser$chompIf(
+						$elm$core$Basics$always(true)))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$toRevTokens = A2($elm$parser$Parser$loop, _List_Nil, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$mainLoop);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$toLines = A2(
+	$elm$core$Basics$composeR,
+	$elm$parser$Parser$run($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$toRevTokens),
+	$elm$core$Result$map(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toLines($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$syntaxToStyle)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$css = A2(
+	$elm$core$Basics$composeR,
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Css$toLines,
+	$elm$core$Result$map($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$HCode));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style6 = {$: 'Style6'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$syntaxToStyle = function (syntax) {
+	switch (syntax.$) {
+		case 'String':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style2, 'elm-s');
+		case 'BasicSymbol':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'elm-bs');
+		case 'GroupSymbol':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style4, 'elm-gs');
+		case 'Capitalized':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style6, 'elm-c');
+		case 'Keyword':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'elm-k');
+		case 'Function':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style5, 'elm-f');
+		case 'TypeSignature':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style4, 'elm-ts');
+		default:
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style1, 'elm-n');
+	}
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$inlineComment = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b)
+			]);
+	},
+	$elm$parser$Parser$getChompedString(
+		A2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+			A2($elm$core$Basics$composeL, $elm$core$Basics$not, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak),
+			$elm$parser$Parser$symbol('--'))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$lineBreakList = A2(
+	$elm$parser$Parser$map,
+	function (_v0) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak, '\u000A')
+			]);
+	},
+	$elm$parser$Parser$symbol('\u000A'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$multilineComment = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	{
+		defaultMap: function (b) {
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b);
+		},
+		end: '-}',
+		innerParsers: _List_fromArray(
+			[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$lineBreakList]),
+		isNestable: true,
+		isNotRelevant: function (c) {
+			return !$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c);
+		},
+		start: '{-'
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$comment = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$inlineComment, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$multilineComment]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$BasicSymbol = {$: 'BasicSymbol'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Capitalized = {$: 'Capitalized'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$GroupSymbol = {$: 'GroupSymbol'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Keyword = {$: 'Keyword'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Number = {$: 'Number'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$basicSymbols = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr('|'),
+			_Utils_chr('.'),
+			_Utils_chr('='),
+			_Utils_chr('\\'),
+			_Utils_chr('/'),
+			_Utils_chr('('),
+			_Utils_chr(')'),
+			_Utils_chr('-'),
+			_Utils_chr('>'),
+			_Utils_chr('<'),
+			_Utils_chr(':'),
+			_Utils_chr('+'),
+			_Utils_chr('!'),
+			_Utils_chr('$'),
+			_Utils_chr('%'),
+			_Utils_chr('&'),
+			_Utils_chr('*')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isBasicSymbol = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$basicSymbols);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$basicSymbol = $elm$parser$Parser$getChompedString(
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isBasicSymbol));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$groupSymbols = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr(','),
+			_Utils_chr('['),
+			_Utils_chr(']'),
+			_Utils_chr('{'),
+			_Utils_chr('}')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isGroupSymbol = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$groupSymbols);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isStringLiteralChar = function (c) {
+	return _Utils_eq(
+		c,
+		_Utils_chr('"')) || _Utils_eq(
+		c,
+		_Utils_chr('\''));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isVariableChar = function (c) {
+	return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isBasicSymbol(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isGroupSymbol(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isStringLiteralChar(c))));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$capitalized = $elm$parser$Parser$getChompedString(
+	A2(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isVariableChar,
+		$elm$parser$Parser$chompIf($elm$core$Char$isUpper)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$groupSymbol = $elm$parser$Parser$getChompedString(
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isGroupSymbol));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Function = {$: 'Function'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$infixSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr('+'),
+			_Utils_chr('-'),
+			_Utils_chr('/'),
+			_Utils_chr('*'),
+			_Utils_chr('='),
+			_Utils_chr('.'),
+			_Utils_chr('$'),
+			_Utils_chr('<'),
+			_Utils_chr('>'),
+			_Utils_chr(':'),
+			_Utils_chr('&'),
+			_Utils_chr('|'),
+			_Utils_chr('^'),
+			_Utils_chr('?'),
+			_Utils_chr('%'),
+			_Utils_chr('#'),
+			_Utils_chr('@'),
+			_Utils_chr('~'),
+			_Utils_chr('!'),
+			_Utils_chr(',')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isInfixChar = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$infixSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$infixParser = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Function),
+			b);
+	},
+	$elm$parser$Parser$getChompedString(
+		A2(
+			$elm$parser$Parser$ignorer,
+			A2(
+				$elm$parser$Parser$ignorer,
+				A2(
+					$elm$parser$Parser$ignorer,
+					$elm$parser$Parser$succeed(_Utils_Tuple0),
+					$elm$parser$Parser$backtrackable(
+						$elm$parser$Parser$symbol('('))),
+				$elm$parser$Parser$backtrackable(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isInfixChar))),
+			$elm$parser$Parser$backtrackable(
+				$elm$parser$Parser$symbol(')')))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$keywordSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		['as', 'where', 'let', 'in', 'if', 'else', 'then', 'case', 'of', 'type', 'alias']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isKeyword = function (str) {
+	return A2($elm$core$Set$member, str, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$keywordSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$variable = $elm$parser$Parser$getChompedString(
+	A2(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isVariableChar,
+		$elm$parser$Parser$chompIf($elm$core$Char$isLower)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$weirdText = $elm$parser$Parser$getChompedString(
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isVariableChar));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$functionBodyContent = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[
+			A2(
+			$elm$parser$Parser$map,
+			function (b) {
+				return _Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Number),
+					b);
+			},
+			$elm$parser$Parser$getChompedString($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$number)),
+			A2(
+			$elm$parser$Parser$map,
+			$elm$core$Basics$always(
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Capitalized),
+					'()')),
+			$elm$parser$Parser$symbol('()')),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$infixParser,
+			A2(
+			$elm$parser$Parser$map,
+			function (b) {
+				return _Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$BasicSymbol),
+					b);
+			},
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$basicSymbol),
+			A2(
+			$elm$parser$Parser$map,
+			function (b) {
+				return _Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$GroupSymbol),
+					b);
+			},
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$groupSymbol),
+			A2(
+			$elm$parser$Parser$map,
+			function (b) {
+				return _Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Capitalized),
+					b);
+			},
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$capitalized),
+			A2(
+			$elm$parser$Parser$map,
+			function (n) {
+				return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isKeyword(n) ? _Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Keyword),
+					n) : _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, n);
+			},
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$variable),
+			A2(
+			$elm$parser$Parser$map,
+			function (b) {
+				return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+			},
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$weirdText)
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$String = {$: 'String'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$elmEscapable = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Capitalized),
+				b)
+			]);
+	},
+	$elm$parser$Parser$getChompedString($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$escapable));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$stringDelimiter = {
+	defaultMap: function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$String),
+			b);
+	},
+	end: '\u0022',
+	innerParsers: _List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$lineBreakList, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$elmEscapable]),
+	isNestable: false,
+	isNotRelevant: function (c) {
+		return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isEscapable(c));
+	},
+	start: '\u0022'
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$doubleQuote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$stringDelimiter);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$quote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	_Utils_update(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$stringDelimiter,
+		{end: '\u0027', start: '\u0027'}));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$tripleDoubleQuote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	_Utils_update(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$stringDelimiter,
+		{end: '\u0022\u0022\u0022', start: '\u0022\u0022\u0022'}));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$stringLiteral = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$tripleDoubleQuote, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$doubleQuote, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$quote]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$lineBreak = A2(
+	$elm$parser$Parser$map,
+	function (_v0) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak, '\u000A');
+	},
+	$elm$parser$Parser$symbol('\u000A'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$space = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isSpace)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$checkContext = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$whitespaceOrCommentStep(revTokens),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$whitespaceOrCommentStep = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$space),
+				A2(
+				$elm$parser$Parser$andThen,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$checkContext,
+				A2(
+					$elm$parser$Parser$map,
+					function (n) {
+						return A2($elm$core$List$cons, n, revTokens);
+					},
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$lineBreak)),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$comment)
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$functionBody = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (ns) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(ns, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$stringLiteral),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$functionBodyContent),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$TypeSignature = {$: 'TypeSignature'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$fnSigIsNotRelevant = function (c) {
+	return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c) || (_Utils_eq(
+		c,
+		_Utils_chr('(')) || (_Utils_eq(
+		c,
+		_Utils_chr(')')) || (_Utils_eq(
+		c,
+		_Utils_chr('-')) || _Utils_eq(
+		c,
+		_Utils_chr(','))))));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$fnSigContentHelp = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[
+			A2(
+			$elm$parser$Parser$map,
+			$elm$core$Basics$always(
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$TypeSignature),
+					'()')),
+			$elm$parser$Parser$symbol('()')),
+			A2(
+			$elm$parser$Parser$map,
+			$elm$core$Basics$always(
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$BasicSymbol),
+					'->')),
+			$elm$parser$Parser$symbol('->')),
+			A2(
+			$elm$parser$Parser$map,
+			function (b) {
+				return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+			},
+			$elm$parser$Parser$getChompedString(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+					function (c) {
+						return _Utils_eq(
+							c,
+							_Utils_chr('(')) || (_Utils_eq(
+							c,
+							_Utils_chr(')')) || (_Utils_eq(
+							c,
+							_Utils_chr('-')) || _Utils_eq(
+							c,
+							_Utils_chr(','))));
+					}))),
+			A2(
+			$elm$parser$Parser$map,
+			function (b) {
+				return _Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$TypeSignature),
+					b);
+			},
+			$elm$parser$Parser$getChompedString(
+				A2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$fnSigIsNotRelevant,
+					$elm$parser$Parser$chompIf($elm$core$Char$isUpper)))),
+			A2(
+			$elm$parser$Parser$map,
+			function (b) {
+				return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+			},
+			$elm$parser$Parser$getChompedString(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$fnSigIsNotRelevant)))
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$fnSigContent = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$fnSigContentHelp),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$functionSignature = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Done,
+				A2(
+					$elm$parser$Parser$andThen,
+					function (ns) {
+						return A2($elm$parser$Parser$loop, ns, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$fnSigContent);
+					},
+					A2(
+						$elm$parser$Parser$map,
+						$elm$core$Basics$always(
+							A2(
+								$elm$core$List$cons,
+								_Utils_Tuple2(
+									$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$BasicSymbol),
+									':'),
+								revTokens)),
+						$elm$parser$Parser$symbol(':')))),
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Done,
+				A2($elm$parser$Parser$loop, revTokens, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$functionBody)),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isCommentChar = function (c) {
+	return _Utils_eq(
+		c,
+		_Utils_chr('-')) || _Utils_eq(
+		c,
+		_Utils_chr('{'));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$commentChar = $elm$parser$Parser$getChompedString(
+	$elm$parser$Parser$chompIf($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isCommentChar));
+var $elm$parser$Parser$ExpectingKeyword = function (a) {
+	return {$: 'ExpectingKeyword', a: a};
+};
+var $elm$parser$Parser$Advanced$keyword = function (_v0) {
+	var kwd = _v0.a;
+	var expecting = _v0.b;
+	var progress = !$elm$core$String$isEmpty(kwd);
+	return $elm$parser$Parser$Advanced$Parser(
+		function (s) {
+			var _v1 = A5($elm$parser$Parser$Advanced$isSubString, kwd, s.offset, s.row, s.col, s.src);
+			var newOffset = _v1.a;
+			var newRow = _v1.b;
+			var newCol = _v1.c;
+			return (_Utils_eq(newOffset, -1) || (0 <= A3(
+				$elm$parser$Parser$Advanced$isSubChar,
+				function (c) {
+					return $elm$core$Char$isAlphaNum(c) || _Utils_eq(
+						c,
+						_Utils_chr('_'));
+				},
+				newOffset,
+				s.src))) ? A2(
+				$elm$parser$Parser$Advanced$Bad,
+				false,
+				A2($elm$parser$Parser$Advanced$fromState, s, expecting)) : A3(
+				$elm$parser$Parser$Advanced$Good,
+				progress,
+				_Utils_Tuple0,
+				{col: newCol, context: s.context, indent: s.indent, offset: newOffset, row: newRow, src: s.src});
+		});
+};
+var $elm$parser$Parser$keyword = function (kwd) {
+	return $elm$parser$Parser$Advanced$keyword(
+		A2(
+			$elm$parser$Parser$Advanced$Token,
+			kwd,
+			$elm$parser$Parser$ExpectingKeyword(kwd)));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$modDecIsNotRelevant = function (c) {
+	return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isCommentChar(c) || _Utils_eq(
+		c,
+		_Utils_chr('('))));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$mdpIsNotRelevant = function (c) {
+	return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isCommentChar(c) || (_Utils_eq(
+		c,
+		_Utils_chr('(')) || (_Utils_eq(
+		c,
+		_Utils_chr(')')) || (_Utils_eq(
+		c,
+		_Utils_chr(',')) || _Utils_eq(
+		c,
+		_Utils_chr('.')))))));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$mdpnIsSpecialChar = function (c) {
+	return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isCommentChar(c) || (_Utils_eq(
+		c,
+		_Utils_chr('(')) || _Utils_eq(
+		c,
+		_Utils_chr(')'))));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$checkContextNested = function (_v1) {
+	var nestLevel = _v1.a;
+	var revTokens = _v1.b;
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$whitespaceOrCommentStepNested(
+				_Utils_Tuple2(nestLevel, revTokens)),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$whitespaceOrCommentStepNested = function (_v0) {
+	var nestLevel = _v0.a;
+	var revTokens = _v0.b;
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						_Utils_Tuple2(
+							nestLevel,
+							A2($elm$core$List$cons, n, revTokens)));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$space),
+				A2(
+				$elm$parser$Parser$andThen,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$checkContextNested,
+				A2(
+					$elm$parser$Parser$map,
+					function (n) {
+						return _Utils_Tuple2(
+							nestLevel,
+							A2($elm$core$List$cons, n, revTokens));
+					},
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$lineBreak)),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						_Utils_Tuple2(
+							nestLevel,
+							_Utils_ap(n, revTokens)));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$comment)
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$modDecParNest = function (_v0) {
+	var nestLevel = _v0.a;
+	var revTokens = _v0.b;
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$whitespaceOrCommentStepNested(
+				_Utils_Tuple2(nestLevel, revTokens)),
+				A2(
+				$elm$parser$Parser$map,
+				function (ns) {
+					return $elm$parser$Parser$Loop(
+						_Utils_Tuple2(nestLevel + 1, ns));
+				},
+				A2(
+					$elm$parser$Parser$map,
+					$elm$core$Basics$always(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, '('),
+							revTokens)),
+					$elm$parser$Parser$symbol('('))),
+				A2(
+				$elm$parser$Parser$map,
+				function (ns) {
+					return (!nestLevel) ? $elm$parser$Parser$Done(ns) : $elm$parser$Parser$Loop(
+						_Utils_Tuple2(nestLevel - 1, ns));
+				},
+				A2(
+					$elm$parser$Parser$map,
+					$elm$core$Basics$always(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, ')'),
+							revTokens)),
+					$elm$parser$Parser$symbol(')'))),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						_Utils_Tuple2(
+							nestLevel,
+							A2($elm$core$List$cons, n, revTokens)));
+				},
+				$elm$parser$Parser$oneOf(
+					_List_fromArray(
+						[
+							A2(
+							$elm$parser$Parser$map,
+							function (b) {
+								return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+							},
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$commentChar),
+							A2(
+							$elm$parser$Parser$map,
+							function (s) {
+								return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, s);
+							},
+							$elm$parser$Parser$getChompedString(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+									A2($elm$core$Basics$composeL, $elm$core$Basics$not, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$mdpnIsSpecialChar))))
+						]))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$modDecParentheses = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Done,
+				A2(
+					$elm$parser$Parser$map,
+					$elm$core$Basics$always(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, ')'),
+							revTokens)),
+					$elm$parser$Parser$symbol(')'))),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$elm$parser$Parser$oneOf(
+					_List_fromArray(
+						[
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$infixParser,
+							A2(
+							$elm$parser$Parser$map,
+							function (b) {
+								return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+							},
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$commentChar),
+							A2(
+							$elm$parser$Parser$map,
+							function (b) {
+								return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+							},
+							$elm$parser$Parser$getChompedString(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+									function (c) {
+										return _Utils_eq(
+											c,
+											_Utils_chr(',')) || _Utils_eq(
+											c,
+											_Utils_chr('.'));
+									}))),
+							A2(
+							$elm$parser$Parser$map,
+							function (b) {
+								return _Utils_Tuple2(
+									$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$TypeSignature),
+									b);
+							},
+							$elm$parser$Parser$getChompedString(
+								A2(
+									$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+									$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$mdpIsNotRelevant,
+									$elm$parser$Parser$chompIf($elm$core$Char$isUpper)))),
+							A2(
+							$elm$parser$Parser$map,
+							function (b) {
+								return _Utils_Tuple2(
+									$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Function),
+									b);
+							},
+							$elm$parser$Parser$getChompedString(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$mdpIsNotRelevant)))
+						]))),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					function (n) {
+						return A2(
+							$elm$parser$Parser$loop,
+							_Utils_Tuple2(0, n),
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$modDecParNest);
+					},
+					A2(
+						$elm$parser$Parser$map,
+						$elm$core$Basics$always(
+							A2(
+								$elm$core$List$cons,
+								_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, '('),
+								revTokens)),
+						$elm$parser$Parser$symbol('(')))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$moduleDeclaration = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					function (n) {
+						return A2($elm$parser$Parser$loop, n, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$modDecParentheses);
+					},
+					A2(
+						$elm$parser$Parser$map,
+						$elm$core$Basics$always(
+							A2(
+								$elm$core$List$cons,
+								_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, '('),
+								revTokens)),
+						$elm$parser$Parser$symbol('(')))),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$elm$parser$Parser$oneOf(
+					_List_fromArray(
+						[
+							A2(
+							$elm$parser$Parser$map,
+							function (b) {
+								return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+							},
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$commentChar),
+							A2(
+							$elm$parser$Parser$map,
+							$elm$core$Basics$always(
+								_Utils_Tuple2(
+									$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Keyword),
+									'exposing')),
+							$elm$parser$Parser$keyword('exposing')),
+							A2(
+							$elm$parser$Parser$map,
+							$elm$core$Basics$always(
+								_Utils_Tuple2(
+									$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Keyword),
+									'as')),
+							$elm$parser$Parser$keyword('as')),
+							A2(
+							$elm$parser$Parser$map,
+							function (b) {
+								return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+							},
+							$elm$parser$Parser$getChompedString(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$modDecIsNotRelevant)))
+						]))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$portDeclarationHelp = F2(
+	function (revTokens, str) {
+		return (str === 'module') ? A2(
+			$elm$parser$Parser$loop,
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Keyword),
+					str),
+				revTokens),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$moduleDeclaration) : A2(
+			$elm$parser$Parser$loop,
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Function),
+					str),
+				revTokens),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$functionSignature);
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$portDeclaration = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Done,
+				A2(
+					$elm$parser$Parser$andThen,
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$portDeclarationHelp(revTokens),
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$variable)),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Done,
+				A2($elm$parser$Parser$loop, revTokens, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$functionBody)),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$lineStartVariable = F2(
+	function (revTokens, n) {
+		return ((n === 'module') || (n === 'import')) ? A2(
+			$elm$parser$Parser$loop,
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Keyword),
+					n),
+				revTokens),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$moduleDeclaration) : ((n === 'port') ? A2(
+			$elm$parser$Parser$loop,
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Keyword),
+					n),
+				revTokens),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$portDeclaration) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$isKeyword(n) ? A2(
+			$elm$parser$Parser$loop,
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Keyword),
+					n),
+				revTokens),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$functionBody) : A2(
+			$elm$parser$Parser$loop,
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$Function),
+					n),
+				revTokens),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$functionSignature)));
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$mainLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$space),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$lineBreak),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$comment),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$lineStartVariable(revTokens),
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$variable)),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					function (s) {
+						return A2(
+							$elm$parser$Parser$loop,
+							_Utils_ap(s, revTokens),
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$functionBody);
+					},
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$stringLiteral)),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					function (s) {
+						return A2(
+							$elm$parser$Parser$loop,
+							A2($elm$core$List$cons, s, revTokens),
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$functionBody);
+					},
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$functionBodyContent)),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$toRevTokens = A2($elm$parser$Parser$loop, _List_Nil, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$mainLoop);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$toLines = A2(
+	$elm$core$Basics$composeR,
+	$elm$parser$Parser$run($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$toRevTokens),
+	$elm$core$Result$map(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toLines($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$syntaxToStyle)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$elm = A2(
+	$elm$core$Basics$composeR,
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Elm$toLines,
+	$elm$core$Result$map($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$HCode));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$syntaxToStyle = function (syntax) {
+	switch (syntax.$) {
+		case 'Number':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style1, 'go-n');
+		case 'String':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style2, 'go-s');
+		case 'Keyword':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'go-k');
+		case 'DeclarationKeyword':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'go-dk');
+		case 'Type':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style4, 'go-t');
+		case 'Function':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style5, 'go-f');
+		case 'LiteralKeyword':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style6, 'go-lk');
+		case 'Package':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'go-p');
+		case 'Operator':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'go-o');
+		default:
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style7, 'go-param');
+	}
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$groupCharSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr('('),
+			_Utils_chr(')'),
+			_Utils_chr('['),
+			_Utils_chr(']'),
+			_Utils_chr('{'),
+			_Utils_chr('}'),
+			_Utils_chr(','),
+			_Utils_chr(';')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isGroupChar = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$groupCharSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$groupChar = A2(
+	$elm$parser$Parser$map,
+	function (s) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, s);
+	},
+	$elm$parser$Parser$getChompedString(
+		$elm$parser$Parser$chompIf($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isGroupChar)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isIdentifierNameChar = function (c) {
+	return $elm$core$Char$isAlphaNum(c) || (_Utils_eq(
+		c,
+		_Utils_chr('_')) || ($elm$core$Char$toCode(c) > 127));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$DeclarationKeyword = {$: 'DeclarationKeyword'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$Keyword = {$: 'Keyword'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$LiteralKeyword = {$: 'LiteralKeyword'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$Package = {$: 'Package'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$Type = {$: 'Type'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$Function = {$: 'Function'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$Param = {$: 'Param'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$types = $elm$core$Set$fromList(
+	_List_fromArray(
+		['bool', 'byte', 'complex64', 'complex128', 'error', 'float32', 'float64', 'int', 'int8', 'int16', 'int32', 'int64', 'rune', 'string', 'uint', 'uint8', 'uint16', 'uint32', 'uint64', 'uintptr']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isType = function (str) {
+	return A2($elm$core$Set$member, str, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$types);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$argParser = F2(
+	function (revTokens, n) {
+		return ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isType(n) || A2($elm$core$String$startsWith, '[]', n)) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$Type),
+					n),
+				revTokens)) : $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$Param),
+					n),
+				revTokens));
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isCommentChar = function (c) {
+	return _Utils_eq(
+		c,
+		_Utils_chr('/'));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$inlineComment = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b)
+			]);
+	},
+	$elm$parser$Parser$getChompedString(
+		A2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+			A2($elm$core$Basics$composeL, $elm$core$Basics$not, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak),
+			$elm$parser$Parser$symbol('//'))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$lineBreakList = A2(
+	$elm$parser$Parser$map,
+	function (_v0) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak, '\u000A')
+			]);
+	},
+	$elm$parser$Parser$symbol('\u000A'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$multilineComment = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	{
+		defaultMap: function (b) {
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b);
+		},
+		end: '*/',
+		innerParsers: _List_fromArray(
+			[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$lineBreakList]),
+		isNestable: false,
+		isNotRelevant: function (c) {
+			return !$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c);
+		},
+		start: '/*'
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$comment = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$inlineComment, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$multilineComment]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$whitespaceOrCommentStep = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isSpace))),
+				A2(
+				$elm$parser$Parser$map,
+				function (ns) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(ns, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$lineBreakList),
+				A2(
+				$elm$parser$Parser$map,
+				function (ns) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(ns, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$comment)
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$argLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$argParser(revTokens),
+					$elm$parser$Parser$getChompedString(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+							function (c) {
+								return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isCommentChar(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c) || (_Utils_eq(
+									c,
+									_Utils_chr(',')) || _Utils_eq(
+									c,
+									_Utils_chr(')')))));
+							})))),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+						function (c) {
+							return _Utils_eq(
+								c,
+								_Utils_chr('/')) || _Utils_eq(
+								c,
+								_Utils_chr(','));
+						}))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$functionDeclarationLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$Function),
+								b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isIdentifierNameChar))),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					function (_v0) {
+						return A2(
+							$elm$parser$Parser$loop,
+							A2(
+								$elm$core$List$cons,
+								_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, '('),
+								revTokens),
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$argLoop);
+					},
+					$elm$parser$Parser$symbol('('))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$declarationKeywords = $elm$core$Set$fromList(
+	_List_fromArray(
+		['func', 'type', 'var', 'const', 'import']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isDeclarationKeyword = function (str) {
+	return A2($elm$core$Set$member, str, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$declarationKeywords);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$keywords = $elm$core$Set$fromList(
+	_List_fromArray(
+		['break', 'case', 'chan', 'continue', 'default', 'defer', 'else', 'fallthrough', 'for', 'go', 'goto', 'if', 'interface', 'map', 'range', 'return', 'select', 'struct', 'switch']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isKeyword = function (str) {
+	return A2($elm$core$Set$member, str, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$keywords);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$literalKeywordSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		['true', 'false', 'nil']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isLiteralKeyword = function (str) {
+	return A2($elm$core$Set$member, str, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$literalKeywordSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isPackage = function (str) {
+	return str === 'package';
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$keywordParser = F2(
+	function (revTokens, n) {
+		return (n === 'func') ? A2(
+			$elm$parser$Parser$loop,
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$DeclarationKeyword),
+					n),
+				revTokens),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$functionDeclarationLoop) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isType(n) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$Type),
+					n),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isPackage(n) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$Package),
+					n),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isKeyword(n) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$Keyword),
+					n),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isDeclarationKeyword(n) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$DeclarationKeyword),
+					n),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isLiteralKeyword(n) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$LiteralKeyword),
+					n),
+				revTokens)) : $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, n),
+				revTokens)))))));
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$Number = {$: 'Number'};
+var $elm$core$Char$isHexDigit = function (_char) {
+	var code = $elm$core$Char$toCode(_char);
+	return ((48 <= code) && (code <= 57)) || (((65 <= code) && (code <= 70)) || ((97 <= code) && (code <= 102)));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$hexNumber = A2(
+	$elm$parser$Parser$ignorer,
+	A2(
+		$elm$parser$Parser$ignorer,
+		$elm$parser$Parser$succeed(_Utils_Tuple0),
+		$elm$parser$Parser$backtrackable(
+			$elm$parser$Parser$symbol('0x'))),
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($elm$core$Char$isHexDigit));
+var $elm$parser$Parser$ExpectingFloat = {$: 'ExpectingFloat'};
+var $elm$parser$Parser$Advanced$float = F2(
+	function (expecting, invalid) {
+		return $elm$parser$Parser$Advanced$number(
+			{
+				binary: $elm$core$Result$Err(invalid),
+				expecting: expecting,
+				_float: $elm$core$Result$Ok($elm$core$Basics$identity),
+				hex: $elm$core$Result$Err(invalid),
+				_int: $elm$core$Result$Ok($elm$core$Basics$toFloat),
+				invalid: invalid,
+				octal: $elm$core$Result$Err(invalid)
+			});
+	});
+var $elm$parser$Parser$float = A2($elm$parser$Parser$Advanced$float, $elm$parser$Parser$ExpectingFloat, $elm$parser$Parser$ExpectingFloat);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$positiveNumberExponentialNotation = A2(
+	$elm$parser$Parser$ignorer,
+	$elm$parser$Parser$succeed(_Utils_Tuple0),
+	$elm$parser$Parser$backtrackable($elm$parser$Parser$float));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$negativeNumberExponentialNotation = A2(
+	$elm$parser$Parser$ignorer,
+	A2(
+		$elm$parser$Parser$ignorer,
+		$elm$parser$Parser$succeed(_Utils_Tuple0),
+		$elm$parser$Parser$backtrackable(
+			$elm$parser$Parser$symbol('-'))),
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$positiveNumberExponentialNotation);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$numberExponentialNotation = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$positiveNumberExponentialNotation, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$negativeNumberExponentialNotation, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$number]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$number = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$Number),
+			b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$elm$parser$Parser$oneOf(
+			_List_fromArray(
+				[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$hexNumber, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$number, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$numberExponentialNotation]))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$Operator = {$: 'Operator'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$operatorSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr('+'),
+			_Utils_chr('-'),
+			_Utils_chr('*'),
+			_Utils_chr('/'),
+			_Utils_chr('%'),
+			_Utils_chr('&'),
+			_Utils_chr('|'),
+			_Utils_chr('^'),
+			_Utils_chr('<'),
+			_Utils_chr('>'),
+			_Utils_chr('='),
+			_Utils_chr('!'),
+			_Utils_chr(':'),
+			_Utils_chr('.')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isOperator = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$operatorSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$operatorChar = A2(
+	$elm$parser$Parser$map,
+	function (s) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$Operator),
+			s);
+	},
+	$elm$parser$Parser$getChompedString(
+		$elm$parser$Parser$chompIf($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isOperator)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$String = {$: 'String'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$doubleQuoteString = function () {
+	var delimiter = {
+		defaultMap: function (b) {
+			return _Utils_Tuple2(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$String),
+				b);
+		},
+		end: '\u0022',
+		innerParsers: _List_Nil,
+		isNestable: false,
+		isNotRelevant: function (c) {
+			return !_Utils_eq(
+				c,
+				_Utils_chr('"'));
+		},
+		start: '\u0022'
+	};
+	return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(delimiter);
+}();
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$rawString = function () {
+	var delimiter = {
+		defaultMap: function (b) {
+			return _Utils_Tuple2(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$String),
+				b);
+		},
+		end: '`',
+		innerParsers: _List_Nil,
+		isNestable: false,
+		isNotRelevant: function (_v0) {
+			return true;
+		},
+		start: '`'
+	};
+	return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(delimiter);
+}();
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$singleQuoteString = function () {
+	var delimiter = {
+		defaultMap: function (b) {
+			return _Utils_Tuple2(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$String),
+				b);
+		},
+		end: '\u0027',
+		innerParsers: _List_Nil,
+		isNestable: false,
+		isNotRelevant: function (c) {
+			return !_Utils_eq(
+				c,
+				_Utils_chr('"'));
+		},
+		start: '\u0027'
+	};
+	return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(delimiter);
+}();
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$stringLiteral = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$rawString, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$doubleQuoteString, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$singleQuoteString]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$mainLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(s, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$stringLiteral),
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, s, revTokens));
+				},
+				$elm$parser$Parser$oneOf(
+					_List_fromArray(
+						[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$operatorChar, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$groupChar, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$number]))),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$keywordParser(revTokens),
+					$elm$parser$Parser$getChompedString(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$isIdentifierNameChar)))),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					function (str) {
+						return $elm$parser$Parser$succeed(
+							A2(
+								$elm$core$List$cons,
+								_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, str),
+								revTokens));
+					},
+					$elm$parser$Parser$getChompedString(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+							A2($elm$core$Basics$composeR, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak, $elm$core$Basics$not))))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$toRevTokens = A2($elm$parser$Parser$loop, _List_Nil, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$mainLoop);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$toLines = A2(
+	$elm$core$Basics$composeR,
+	$elm$parser$Parser$run($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$toRevTokens),
+	$elm$core$Result$map(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toLines($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$syntaxToStyle)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$go = A2(
+	$elm$core$Basics$composeR,
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Go$toLines,
+	$elm$core$Result$map($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$HCode));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$syntaxToStyle = function (syntax) {
+	switch (syntax.$) {
+		case 'Number':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style1, 'js-n');
+		case 'String':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style2, 'js-s');
+		case 'Keyword':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'js-k');
+		case 'DeclarationKeyword':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style4, 'js-dk');
+		case 'FunctionEval':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style4, 'js-fe');
+		case 'Function':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style5, 'js-f');
+		case 'LiteralKeyword':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style6, 'js-lk');
+		case 'Param':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style7, 'js-p');
+		default:
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style5, 'js-ce');
+	}
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$groupSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr('{'),
+			_Utils_chr('}'),
+			_Utils_chr('('),
+			_Utils_chr(')'),
+			_Utils_chr('['),
+			_Utils_chr(']'),
+			_Utils_chr(','),
+			_Utils_chr(';')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isGroupChar = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$groupSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$groupChar = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isGroupChar)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isCommentChar = function (c) {
+	return _Utils_eq(
+		c,
+		_Utils_chr('/'));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$operatorSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr('+'),
+			_Utils_chr('-'),
+			_Utils_chr('*'),
+			_Utils_chr('/'),
+			_Utils_chr('='),
+			_Utils_chr('!'),
+			_Utils_chr('<'),
+			_Utils_chr('>'),
+			_Utils_chr('&'),
+			_Utils_chr('|'),
+			_Utils_chr('?'),
+			_Utils_chr('^'),
+			_Utils_chr(':'),
+			_Utils_chr('~'),
+			_Utils_chr('%'),
+			_Utils_chr('.')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$punctuactorSet = A2($elm$core$Set$union, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$operatorSet, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$groupSet);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isPunctuaction = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$punctuactorSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isStringLiteralChar = function (c) {
+	return _Utils_eq(
+		c,
+		_Utils_chr('"')) || (_Utils_eq(
+		c,
+		_Utils_chr('\'')) || _Utils_eq(
+		c,
+		_Utils_chr('`')));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isIdentifierNameChar = function (c) {
+	return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isPunctuaction(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isStringLiteralChar(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isCommentChar(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c))));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$DeclarationKeyword = {$: 'DeclarationKeyword'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$Function = {$: 'Function'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$Keyword = {$: 'Keyword'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$LiteralKeyword = {$: 'LiteralKeyword'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$Param = {$: 'Param'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$ClassExtends = {$: 'ClassExtends'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$inlineComment = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b)
+			]);
+	},
+	$elm$parser$Parser$getChompedString(
+		A2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+			A2($elm$core$Basics$composeL, $elm$core$Basics$not, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak),
+			$elm$parser$Parser$symbol('//'))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$lineBreakList = A2(
+	$elm$parser$Parser$map,
+	function (_v0) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak, '\u000A')
+			]);
+	},
+	$elm$parser$Parser$symbol('\u000A'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$multilineComment = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	{
+		defaultMap: function (b) {
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b);
+		},
+		end: '*/',
+		innerParsers: _List_fromArray(
+			[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$lineBreakList]),
+		isNestable: false,
+		isNotRelevant: function (c) {
+			return !$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c);
+		},
+		start: '/*'
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$comment = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$inlineComment, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$multilineComment]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$whitespaceOrCommentStep = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isSpace))),
+				A2(
+				$elm$parser$Parser$map,
+				function (ns) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(ns, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$lineBreakList),
+				A2(
+				$elm$parser$Parser$map,
+				function (ns) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(ns, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$comment)
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$classExtendsLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$ClassExtends),
+								b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isIdentifierNameChar))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$classDeclarationLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$andThen,
+				function (n) {
+					return (n === 'extends') ? A2(
+						$elm$parser$Parser$map,
+						$elm$parser$Parser$Loop,
+						A2(
+							$elm$parser$Parser$loop,
+							A2(
+								$elm$core$List$cons,
+								_Utils_Tuple2(
+									$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$Keyword),
+									n),
+								revTokens),
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$classExtendsLoop)) : $elm$parser$Parser$succeed(
+						$elm$parser$Parser$Loop(
+							A2(
+								$elm$core$List$cons,
+								_Utils_Tuple2(
+									$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$Function),
+									n),
+								revTokens)));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isIdentifierNameChar))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$argLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$Param),
+								b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+						function (c) {
+							return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isCommentChar(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c) || (_Utils_eq(
+								c,
+								_Utils_chr(',')) || _Utils_eq(
+								c,
+								_Utils_chr(')')))));
+						}))),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+						function (c) {
+							return _Utils_eq(
+								c,
+								_Utils_chr('/')) || _Utils_eq(
+								c,
+								_Utils_chr(','));
+						}))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$functionDeclarationLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$Function),
+								b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isIdentifierNameChar))),
+				A2(
+				$elm$parser$Parser$map,
+				function (_v0) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$Keyword),
+								'*'),
+							revTokens));
+				},
+				$elm$parser$Parser$symbol('*')),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					function (_v1) {
+						return A2(
+							$elm$parser$Parser$loop,
+							A2(
+								$elm$core$List$cons,
+								_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, '('),
+								revTokens),
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$argLoop);
+					},
+					$elm$parser$Parser$symbol('('))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$FunctionEval = {$: 'FunctionEval'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$functionEvalLoop = F3(
+	function (identifier, revTokens, thisRevToken) {
+		return $elm$parser$Parser$oneOf(
+			_List_fromArray(
+				[
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$whitespaceOrCommentStep(thisRevToken),
+					A2(
+					$elm$parser$Parser$map,
+					function (_v0) {
+						return $elm$parser$Parser$Done(
+							_Utils_ap(
+								A2(
+									$elm$core$List$cons,
+									_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, '('),
+									thisRevToken),
+								A2(
+									$elm$core$List$cons,
+									_Utils_Tuple2(
+										$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$FunctionEval),
+										identifier),
+									revTokens)));
+					},
+					$elm$parser$Parser$symbol('(')),
+					$elm$parser$Parser$succeed(
+					$elm$parser$Parser$Done(
+						_Utils_ap(
+							thisRevToken,
+							A2(
+								$elm$core$List$cons,
+								_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, identifier),
+								revTokens))))
+				]));
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$declarationKeywordSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		['var', 'const', 'let']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isDeclarationKeyword = function (str) {
+	return A2($elm$core$Set$member, str, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$declarationKeywordSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$keywordSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		['break', 'do', 'instanceof', 'typeof', 'case', 'else', 'new', 'catch', 'finally', 'return', 'void', 'continue', 'for', 'switch', 'while', 'debugger', 'this', 'with', 'default', 'if', 'throw', 'delete', 'in', 'try', 'enum', 'extends', 'export', 'import', 'implements', 'private', 'public', 'yield', 'interface', 'package', 'protected']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isKeyword = function (str) {
+	return A2($elm$core$Set$member, str, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$keywordSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$literalKeywordSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		['true', 'false', 'null', 'undefined', 'NaN', 'Infinity']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isLiteralKeyword = function (str) {
+	return A2($elm$core$Set$member, str, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$literalKeywordSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$keywordParser = F2(
+	function (revTokens, n) {
+		return ((n === 'function') || (n === 'static')) ? A2(
+			$elm$parser$Parser$loop,
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$DeclarationKeyword),
+					n),
+				revTokens),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$functionDeclarationLoop) : ((n === 'class') ? A2(
+			$elm$parser$Parser$loop,
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$DeclarationKeyword),
+					n),
+				revTokens),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$classDeclarationLoop) : (((n === 'this') || (n === 'super')) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$Param),
+					n),
+				revTokens)) : ((n === 'constructor') ? A2(
+			$elm$parser$Parser$loop,
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$Function),
+					n),
+				revTokens),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$functionDeclarationLoop) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isKeyword(n) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$Keyword),
+					n),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isDeclarationKeyword(n) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$DeclarationKeyword),
+					n),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isLiteralKeyword(n) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$LiteralKeyword),
+					n),
+				revTokens)) : A2(
+			$elm$parser$Parser$loop,
+			_List_Nil,
+			A2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$functionEvalLoop, n, revTokens))))))));
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$Number = {$: 'Number'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$number = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$Number),
+			b);
+	},
+	$elm$parser$Parser$getChompedString($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$number));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isOperatorChar = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$operatorSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$operatorChar = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$Keyword),
+			b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isOperatorChar)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$String = {$: 'String'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$jsEscapable = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$LiteralKeyword),
+				b)
+			]);
+	},
+	$elm$parser$Parser$getChompedString($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$escapable));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$quoteDelimiter = {
+	defaultMap: function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$String),
+			b);
+	},
+	end: '\u0027',
+	innerParsers: _List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$lineBreakList, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$jsEscapable]),
+	isNestable: false,
+	isNotRelevant: function (c) {
+		return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isEscapable(c));
+	},
+	start: '\u0027'
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$doubleQuote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	_Utils_update(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$quoteDelimiter,
+		{end: '\u0022', start: '\u0022'}));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$quote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$quoteDelimiter);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$templateString = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	_Utils_update(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$quoteDelimiter,
+		{
+			end: '`',
+			innerParsers: _List_fromArray(
+				[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$lineBreakList, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$jsEscapable]),
+			isNotRelevant: function (c) {
+				return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isEscapable(c));
+			},
+			start: '`'
+		}));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$stringLiteral = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$quote, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$doubleQuote, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$templateString]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$mainLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(s, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$stringLiteral),
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, s, revTokens));
+				},
+				$elm$parser$Parser$oneOf(
+					_List_fromArray(
+						[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$operatorChar, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$groupChar, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$number]))),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$keywordParser(revTokens),
+					$elm$parser$Parser$getChompedString(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$isIdentifierNameChar)))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$toRevTokens = A2($elm$parser$Parser$loop, _List_Nil, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$mainLoop);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$toLines = A2(
+	$elm$core$Basics$composeR,
+	$elm$parser$Parser$run($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$toRevTokens),
+	$elm$core$Result$map(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toLines($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$syntaxToStyle)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$javascript = A2(
+	$elm$core$Basics$composeR,
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Javascript$toLines,
+	$elm$core$Result$map($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$HCode));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$syntaxToStyle = function (syntax) {
+	switch (syntax.$) {
+		case 'String':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style2, 'json-s');
+		case 'Escapable':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style1, 'json-e');
+		case 'Number':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style1, 'json-n');
+		case 'Boolean':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'json-b');
+		case 'Null':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'json-null');
+		case 'ObjectKey':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style4, 'json-k');
+		case 'Object':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Default, 'json-o');
+		default:
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Default, 'json-a');
+	}
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Array = {$: 'Array'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Boolean = {$: 'Boolean'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Null = {$: 'Null'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Object = {$: 'Object'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$ObjectKey = {$: 'ObjectKey'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$String = {$: 'String'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Number = {$: 'Number'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$number = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Number),
+			b);
+	},
+	$elm$parser$Parser$getChompedString($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$numberExponentialNotation));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$lineBreak = A2(
+	$elm$parser$Parser$map,
+	function (_v0) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak, '\u000A');
+	},
+	$elm$parser$Parser$symbol('\u000A'));
+var $elm$core$List$singleton = function (value) {
+	return _List_fromArray(
+		[value]);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Escapable = {$: 'Escapable'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$escapableSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr('"'),
+			_Utils_chr('\\'),
+			_Utils_chr('/'),
+			_Utils_chr('b'),
+			_Utils_chr('f'),
+			_Utils_chr('n'),
+			_Utils_chr('r'),
+			_Utils_chr('t'),
+			_Utils_chr('u')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$isEscapableChar = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$escapableSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$escapable = A2(
+	$elm$parser$Parser$ignorer,
+	A2(
+		$elm$parser$Parser$ignorer,
+		$elm$parser$Parser$succeed(_Utils_Tuple0),
+		$elm$parser$Parser$backtrackable(
+			$elm$parser$Parser$symbol('\u005C'))),
+	$elm$parser$Parser$chompIf($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$isEscapableChar));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$stringEscapable = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Escapable),
+				b)
+			]);
+	},
+	$elm$parser$Parser$getChompedString($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$escapable));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$doubleQuoteDelimiter = function (syntax_) {
+	return {
+		defaultMap: function (b) {
+			return _Utils_Tuple2(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C(syntax_),
+				b);
+		},
+		end: '\u0022',
+		innerParsers: _List_fromArray(
+			[
+				A2($elm$parser$Parser$map, $elm$core$List$singleton, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$lineBreak),
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$stringEscapable
+			]),
+		isNestable: false,
+		isNotRelevant: function (c) {
+			return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isEscapable(c));
+		},
+		start: '\u0022'
+	};
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$stringLiteral = F2(
+	function (syntax_, revTokens) {
+		return A2(
+			$elm$parser$Parser$map,
+			function (n) {
+				return _Utils_ap(n, revTokens);
+			},
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$doubleQuoteDelimiter(syntax_)));
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$space = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isSpace)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$whitespace = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$space, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$lineBreak]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$arrayLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$whitespace),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				A2(
+					$elm$parser$Parser$map,
+					function (_v4) {
+						return _Utils_Tuple2(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Array),
+							',');
+					},
+					$elm$parser$Parser$symbol(','))),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Done(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				A2(
+					$elm$parser$Parser$map,
+					function (_v5) {
+						return _Utils_Tuple2(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Array),
+							']');
+					},
+					$elm$parser$Parser$symbol(']'))),
+				A2(
+				$elm$parser$Parser$map,
+				function (ns) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(ns, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$cyclic$value()),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$objectLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$whitespace),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$stringLiteral, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$ObjectKey, revTokens)),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					function (_v0) {
+						var revTokens_ = A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Object),
+								':'),
+							revTokens);
+						return A2(
+							$elm$parser$Parser$map,
+							function (ns) {
+								return _Utils_ap(ns, revTokens_);
+							},
+							$elm$parser$Parser$oneOf(
+								_List_fromArray(
+									[
+										A2(
+										$elm$parser$Parser$andThen,
+										function (ws) {
+											return $elm$parser$Parser$oneOf(
+												_List_fromArray(
+													[
+														A2(
+														$elm$parser$Parser$map,
+														function (v) {
+															return _Utils_ap(
+																v,
+																_List_fromArray(
+																	[ws]));
+														},
+														$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$cyclic$value()),
+														$elm$parser$Parser$succeed(
+														_List_fromArray(
+															[ws]))
+													]));
+										},
+										$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$whitespace),
+										$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$cyclic$value(),
+										$elm$parser$Parser$succeed(_List_Nil)
+									])));
+					},
+					$elm$parser$Parser$symbol(':'))),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				A2(
+					$elm$parser$Parser$map,
+					function (_v1) {
+						return _Utils_Tuple2(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Object),
+							',');
+					},
+					$elm$parser$Parser$symbol(','))),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Done(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				A2(
+					$elm$parser$Parser$map,
+					function (_v2) {
+						return _Utils_Tuple2(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Object),
+							'}');
+					},
+					$elm$parser$Parser$symbol('}'))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+function $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$cyclic$value() {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$stringLiteral, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$String, _List_Nil),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return _List_fromArray(
+						[n]);
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$number),
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$cyclic$object(),
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$cyclic$array(),
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return _List_fromArray(
+						[
+							_Utils_Tuple2(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Null),
+							s)
+						]);
+				},
+				$elm$parser$Parser$getChompedString(
+					$elm$parser$Parser$keyword('null'))),
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return _List_fromArray(
+						[
+							_Utils_Tuple2(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Boolean),
+							s)
+						]);
+				},
+				$elm$parser$Parser$getChompedString(
+					$elm$parser$Parser$oneOf(
+						_List_fromArray(
+							[
+								$elm$parser$Parser$keyword('true'),
+								$elm$parser$Parser$keyword('false')
+							]))))
+			]));
+}
+function $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$cyclic$array() {
+	return A2(
+		$elm$parser$Parser$andThen,
+		function (_v6) {
+			return A2(
+				$elm$parser$Parser$loop,
+				_List_fromArray(
+					[
+						_Utils_Tuple2(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Array),
+						'[')
+					]),
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$arrayLoop);
+		},
+		$elm$parser$Parser$symbol('['));
+}
+function $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$cyclic$object() {
+	return A2(
+		$elm$parser$Parser$andThen,
+		function (_v3) {
+			return A2(
+				$elm$parser$Parser$loop,
+				_List_fromArray(
+					[
+						_Utils_Tuple2(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$Object),
+						'{')
+					]),
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$objectLoop);
+		},
+		$elm$parser$Parser$symbol('{'));
+}
+try {
+	var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$value = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$cyclic$value();
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$cyclic$value = function () {
+		return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$value;
+	};
+	var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$array = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$cyclic$array();
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$cyclic$array = function () {
+		return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$array;
+	};
+	var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$object = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$cyclic$object();
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$cyclic$object = function () {
+		return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$object;
+	};
+} catch ($) {
+	throw 'Some top-level definitions from `SyntaxHighlight.Language.Json` are causing infinite recursion:\n\n  ┌─────┐\n  │    value\n  │     ↓\n  │    array\n  │     ↓\n  │    arrayLoop\n  │     ↓\n  │    object\n  │     ↓\n  │    objectLoop\n  └─────┘\n\nThese errors are very tricky, so read https://elm-lang.org/0.19.2/bad-recursion to learn how to fix it!';}
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$mainLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$whitespace),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$object),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$elm$parser$Parser$chompIf(
+						$elm$core$Basics$always(true)))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$toRevTokens = A2($elm$parser$Parser$loop, _List_Nil, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$mainLoop);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$toLines = A2(
+	$elm$core$Basics$composeR,
+	$elm$parser$Parser$run($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$toRevTokens),
+	$elm$core$Result$map(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toLines($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$syntaxToStyle)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$json = A2(
+	$elm$core$Basics$composeR,
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Json$toLines,
+	$elm$core$Result$map($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$HCode));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$syntaxToStyle = function (syntax) {
+	switch (syntax.$) {
+		case 'Number':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style1, 'kt-n');
+		case 'String':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style2, 'kt-s');
+		case 'DeclarationKeyword':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'kt-dk');
+		case 'Keyword':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'kt-k');
+		case 'Operator':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style4, 'kt-o');
+		case 'Function':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style5, 'kt-f');
+		case 'Punctuation':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style6, 'kt-pu');
+		case 'Literal':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style7, 'kt-l');
+		default:
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style7, 'kt-pa');
+	}
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$inlineComment = $elm$parser$Parser$oneOf(
+	A2(
+		$elm$core$List$map,
+		A2(
+			$elm$core$Basics$composeR,
+			$elm$parser$Parser$symbol,
+			A2(
+				$elm$core$Basics$composeR,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile(
+					A2($elm$core$Basics$composeL, $elm$core$Basics$not, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak)),
+				A2(
+					$elm$core$Basics$composeR,
+					$elm$parser$Parser$getChompedString,
+					$elm$parser$Parser$map(
+						function (b) {
+							return _List_fromArray(
+								[
+									_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b)
+								]);
+						})))),
+		_List_fromArray(
+			['//'])));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$lineBreakList = A2(
+	$elm$parser$Parser$map,
+	function (_v0) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak, '\u000A')
+			]);
+	},
+	$elm$parser$Parser$symbol('\u000A'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$multilineComment = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	{
+		defaultMap: function (b) {
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b);
+		},
+		end: '*/',
+		innerParsers: _List_fromArray(
+			[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$lineBreakList]),
+		isNestable: false,
+		isNotRelevant: A2($elm$core$Basics$composeL, $elm$core$Basics$not, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak),
+		start: '/*'
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$comment = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$inlineComment, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$multilineComment]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$punctuatorSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr('{'),
+			_Utils_chr('}'),
+			_Utils_chr('('),
+			_Utils_chr(')'),
+			_Utils_chr('['),
+			_Utils_chr(']'),
+			_Utils_chr('.'),
+			_Utils_chr(','),
+			_Utils_chr(':'),
+			_Utils_chr(';')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isPunctuationChar = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$punctuatorSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isIdentifierChar = function (c) {
+	return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isPunctuationChar(c));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$DeclarationKeyword = {$: 'DeclarationKeyword'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$Keyword = {$: 'Keyword'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$Literal = {$: 'Literal'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$Operator = {$: 'Operator'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$Function = {$: 'Function'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isCommentChar = function (c) {
+	return _Utils_eq(
+		c,
+		_Utils_chr('/'));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isStringLiteralChar = function (c) {
+	return _Utils_eq(
+		c,
+		_Utils_chr('\'')) || _Utils_eq(
+		c,
+		_Utils_chr('"'));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isIdentifierNameChar = function (c) {
+	return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isPunctuationChar(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isStringLiteralChar(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isCommentChar(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c))));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$lineBreak = A2(
+	$elm$parser$Parser$map,
+	function (_v0) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak, '\u000A');
+	},
+	$elm$parser$Parser$symbol('\u000A'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$space = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isSpace)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$checkContext = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$whitespaceOrCommentStep(revTokens),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$whitespaceOrCommentStep = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, s, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$space),
+				A2(
+				$elm$parser$Parser$andThen,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$checkContext,
+				A2(
+					$elm$parser$Parser$map,
+					function (s) {
+						return A2($elm$core$List$cons, s, revTokens);
+					},
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$lineBreak)),
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(s, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$comment)
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$functionDeclarationLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$Function),
+								b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isIdentifierNameChar))),
+				A2(
+				$elm$parser$Parser$map,
+				function (_v0) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$Keyword),
+								'*'),
+							revTokens));
+				},
+				$elm$parser$Parser$symbol('*')),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$declarationKeywordSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		['var', 'val', 'vararg']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isDeclarationKeyword = function (str) {
+	return A2($elm$core$Set$member, str, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$declarationKeywordSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isFunction = $elm$core$Basics$eq('fun');
+var $elm$regex$Regex$Match = F4(
+	function (match, index, number, submatches) {
+		return {index: index, match: match, number: number, submatches: submatches};
+	});
+var $elm$regex$Regex$contains = _Regex_contains;
+var $elm$regex$Regex$fromStringWith = _Regex_fromStringWith;
+var $elm$regex$Regex$never = _Regex_never;
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$keywordPattern = A2(
+	$elm$core$Maybe$withDefault,
+	$elm$regex$Regex$never,
+	A2(
+		$elm$regex$Regex$fromStringWith,
+		{caseInsensitive: false, multiline: false},
+		'^(actual|abstract|annotation|break|by|catch|class|companion|const|constructor|continue|coroutine|crossinline|data|delegate|dynamic|do|else|enum|expect|external|final|finally|for|fun|get|if|import|infix|inline|interface|internal|lazy|lateinit|native|object|open|operator|out|override|package|private|protected|public|reified|return|sealed|set|super|suspend|tailrec|this|throw|try|typealias|typeof|when|while|yield)$'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isKeyword = $elm$regex$Regex$contains($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$keywordPattern);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$literalSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		['false', 'true', 'null']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isLiteral = function (str) {
+	return A2($elm$core$Set$member, str, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$literalSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$operatorPattern = A2(
+	$elm$core$Maybe$withDefault,
+	$elm$regex$Regex$never,
+	A2(
+		$elm$regex$Regex$fromStringWith,
+		{caseInsensitive: false, multiline: false},
+		'^([=!<>\u005C+]=?|\u005C+|\u005C|\u005C||&&|as\u005C??|!?in|!?is)$'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isOperator = $elm$regex$Regex$contains($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$operatorPattern);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$keywordParser = F2(
+	function (revTokens, s) {
+		return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isOperator(s) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$Operator),
+					s),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isFunction(s) ? A2(
+			$elm$parser$Parser$loop,
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$DeclarationKeyword),
+					s),
+				revTokens),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$functionDeclarationLoop) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isKeyword(s) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$Keyword),
+					s),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isLiteral(s) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$Literal),
+					s),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isDeclarationKeyword(s) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$DeclarationKeyword),
+					s),
+				revTokens)) : $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, s),
+				revTokens))))));
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$Number = {$: 'Number'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$hexNumber = A2(
+	$elm$parser$Parser$ignorer,
+	A2(
+		$elm$parser$Parser$ignorer,
+		$elm$parser$Parser$succeed(_Utils_Tuple0),
+		$elm$parser$Parser$backtrackable(
+			$elm$parser$Parser$symbol('0x'))),
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($elm$core$Char$isHexDigit));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$number = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$Number),
+			b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$elm$parser$Parser$oneOf(
+			_List_fromArray(
+				[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$hexNumber, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$number]))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$Punctuation = {$: 'Punctuation'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$punctuationChar = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$Punctuation),
+			b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isPunctuationChar)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$String = {$: 'String'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$ktEscapable = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$Function),
+				b)
+			]);
+	},
+	$elm$parser$Parser$getChompedString($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$escapable));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$quoteDelimiter = {
+	defaultMap: function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$String),
+			b);
+	},
+	end: '\u0027',
+	innerParsers: _List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$lineBreakList, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$ktEscapable]),
+	isNestable: false,
+	isNotRelevant: function (c) {
+		return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isEscapable(c));
+	},
+	start: '\u0027'
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$doubleQuote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	_Utils_update(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$quoteDelimiter,
+		{end: '\u0022', start: '\u0022'}));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$multilineString = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	_Utils_update(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$quoteDelimiter,
+		{end: '\u0022\u0022\u0022', start: '\u0022\u0022\u0022'}));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$quote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$quoteDelimiter);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$stringLiteral = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$multilineString, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$quote, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$doubleQuote]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$stringBody = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(s, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$stringLiteral),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$mainLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$space),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$lineBreak),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$punctuationChar),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$number),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$comment),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					function (n) {
+						return A2(
+							$elm$parser$Parser$loop,
+							_Utils_ap(n, revTokens),
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$stringBody);
+					},
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$stringLiteral)),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$keywordParser(revTokens),
+					$elm$parser$Parser$getChompedString(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$isIdentifierChar)))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$toRevTokens = A2($elm$parser$Parser$loop, _List_Nil, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$mainLoop);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$toLines = A2(
+	$elm$core$Basics$composeR,
+	$elm$parser$Parser$run($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$toRevTokens),
+	$elm$core$Result$map(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toLines($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$syntaxToStyle)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$kotlin = A2(
+	$elm$core$Basics$composeR,
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Kotlin$toLines,
+	$elm$core$Result$map($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$HCode));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$syntaxToStyle = function (syntax) {
+	switch (syntax.$) {
+		case 'Number':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style1, 'nix-n');
+		case 'String':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style2, 'nix-s');
+		case 'Keyword':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'nix-k');
+		case 'Operator':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style4, 'nix-o');
+		case 'Function':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style5, 'nix-f');
+		case 'Punctuation':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style6, 'nix-p');
+		default:
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style7, 'nix-l');
+	}
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$inlineComment = $elm$parser$Parser$oneOf(
+	A2(
+		$elm$core$List$map,
+		A2(
+			$elm$core$Basics$composeR,
+			$elm$parser$Parser$symbol,
+			A2(
+				$elm$core$Basics$composeR,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile(
+					A2($elm$core$Basics$composeL, $elm$core$Basics$not, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak)),
+				A2(
+					$elm$core$Basics$composeR,
+					$elm$parser$Parser$getChompedString,
+					$elm$parser$Parser$map(
+						function (b) {
+							return _List_fromArray(
+								[
+									_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b)
+								]);
+						})))),
+		_List_fromArray(
+			['#'])));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$lineBreakList = A2(
+	$elm$parser$Parser$map,
+	function (_v0) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak, '\u000A')
+			]);
+	},
+	$elm$parser$Parser$symbol('\u000A'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$multilineComment = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	{
+		defaultMap: function (b) {
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b);
+		},
+		end: '*/',
+		innerParsers: _List_fromArray(
+			[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$lineBreakList]),
+		isNestable: false,
+		isNotRelevant: A2($elm$core$Basics$composeL, $elm$core$Basics$not, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak),
+		start: '/*'
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$comment = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$inlineComment, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$multilineComment]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$punctuatorSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr('{'),
+			_Utils_chr('}'),
+			_Utils_chr('('),
+			_Utils_chr(')'),
+			_Utils_chr('['),
+			_Utils_chr(']'),
+			_Utils_chr('.'),
+			_Utils_chr(','),
+			_Utils_chr(':'),
+			_Utils_chr(';')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$isPunctuationChar = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$punctuatorSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$isIdentifierChar = function (c) {
+	return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$isPunctuationChar(c));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$Function = {$: 'Function'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$Keyword = {$: 'Keyword'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$Literal = {$: 'Literal'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$Operator = {$: 'Operator'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$functionPattern = A2(
+	$elm$core$Maybe$withDefault,
+	$elm$regex$Regex$never,
+	A2(
+		$elm$regex$Regex$fromStringWith,
+		{caseInsensitive: false, multiline: false},
+		'^(?:abort|add|all|any|attrNames|attrValues|baseNameOf|compareVersions|concatLists|currentSystem|deepSeq|derivation|dirOf|div|elem(?:At)?|fetch(?:Tarball|url)|filter(?:Source)?|fromJSON|genList|getAttr|getEnv|hasAttr|hashString|head|import|intersectAttrs|is(?:Attrs|Bool|Function|Int|List|Null|String)|length|lessThan|listToAttrs|map|mul|parseDrvName|pathExists|read(?:Dir|File)|removeAttrs|replaceStrings|seq|sort|stringLength|sub(?:string)?|tail|throw|to(?:File|JSON|Path|String|XML)|trace|typeOf)|foldl\u0027$'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$isFunction = $elm$regex$Regex$contains($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$functionPattern);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$keywordPattern = A2(
+	$elm$core$Maybe$withDefault,
+	$elm$regex$Regex$never,
+	A2(
+		$elm$regex$Regex$fromStringWith,
+		{caseInsensitive: false, multiline: false},
+		'^(assert|builtins|else|if|in|inherit|let|null|or|then|with)$'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$isKeyword = $elm$regex$Regex$contains($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$keywordPattern);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$literalSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		['false', 'true']));
+var $elm$core$String$toUpper = _String_toUpper;
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$isLiteral = function (str) {
+	return A2(
+		$elm$core$Set$member,
+		$elm$core$String$toUpper(str),
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$literalSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$operatorPattern = A2(
+	$elm$core$Maybe$withDefault,
+	$elm$regex$Regex$never,
+	A2(
+		$elm$regex$Regex$fromStringWith,
+		{caseInsensitive: false, multiline: false},
+		'^([=!<>]=?|\u005C+\u005C+?|\u005C|\u005C||&&|\u005C/\u005C/|->?|[?@])$'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$isOperator = $elm$regex$Regex$contains($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$operatorPattern);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$keywordParser = F2(
+	function (revTokens, s) {
+		return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$isOperator(s) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$Operator),
+					s),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$isFunction(s) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$Function),
+					s),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$isKeyword(s) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$Keyword),
+					s),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$isLiteral(s) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$Literal),
+					s),
+				revTokens)) : $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, s),
+				revTokens)))));
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$lineBreak = A2(
+	$elm$parser$Parser$map,
+	function (_v0) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak, '\u000A');
+	},
+	$elm$parser$Parser$symbol('\u000A'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$Number = {$: 'Number'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$hexNumber = A2(
+	$elm$parser$Parser$ignorer,
+	A2(
+		$elm$parser$Parser$ignorer,
+		$elm$parser$Parser$succeed(_Utils_Tuple0),
+		$elm$parser$Parser$backtrackable(
+			$elm$parser$Parser$symbol('0x'))),
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($elm$core$Char$isHexDigit));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$number = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$Number),
+			b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$elm$parser$Parser$oneOf(
+			_List_fromArray(
+				[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$hexNumber, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$number]))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$Punctuation = {$: 'Punctuation'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$punctuationChar = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$Punctuation),
+			b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$isPunctuationChar)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$space = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isSpace)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$String = {$: 'String'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$nixEscapable = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$Function),
+				b)
+			]);
+	},
+	$elm$parser$Parser$getChompedString($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$escapable));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$quoteDelimiter = {
+	defaultMap: function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$String),
+			b);
+	},
+	end: '\u0027',
+	innerParsers: _List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$lineBreakList, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$nixEscapable]),
+	isNestable: false,
+	isNotRelevant: function (c) {
+		return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isEscapable(c));
+	},
+	start: '\u0027'
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$doubleQuote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	_Utils_update(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$quoteDelimiter,
+		{end: '\u0022', start: '\u0022'}));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$multilineString = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	_Utils_update(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$quoteDelimiter,
+		{end: '\u0027\u0027', start: '\u0027\u0027'}));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$quote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$quoteDelimiter);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$stringLiteral = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$multilineString, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$quote, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$doubleQuote]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$checkContext = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$whitespaceOrCommentStep(revTokens),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$whitespaceOrCommentStep = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, s, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$space),
+				A2(
+				$elm$parser$Parser$andThen,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$checkContext,
+				A2(
+					$elm$parser$Parser$map,
+					function (s) {
+						return A2($elm$core$List$cons, s, revTokens);
+					},
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$lineBreak)),
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(s, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$comment)
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$stringBody = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(s, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$stringLiteral),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$mainLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$space),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$lineBreak),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$punctuationChar),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$number),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$comment),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					function (n) {
+						return A2(
+							$elm$parser$Parser$loop,
+							_Utils_ap(n, revTokens),
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$stringBody);
+					},
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$stringLiteral)),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$keywordParser(revTokens),
+					$elm$parser$Parser$getChompedString(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$isIdentifierChar)))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$toRevTokens = A2($elm$parser$Parser$loop, _List_Nil, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$mainLoop);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$toLines = A2(
+	$elm$core$Basics$composeR,
+	$elm$parser$Parser$run($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$toRevTokens),
+	$elm$core$Result$map(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toLines($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$syntaxToStyle)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$nix = A2(
+	$elm$core$Basics$composeR,
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Nix$toLines,
+	$elm$core$Result$map($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$HCode));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$syntaxToStyle = function (syntax) {
+	switch (syntax.$) {
+		case 'Number':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style1, 'py-n');
+		case 'String':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style2, 'py-s');
+		case 'Keyword':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'py-k');
+		case 'DeclarationKeyword':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style4, 'py-dk');
+		case 'Function':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style5, 'py-f');
+		case 'LiteralKeyword':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style6, 'py-lk');
+		case 'Param':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style7, 'py-p');
+		default:
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Default, 'py-fe');
+	}
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$groupSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr('{'),
+			_Utils_chr('}'),
+			_Utils_chr('('),
+			_Utils_chr(')'),
+			_Utils_chr('['),
+			_Utils_chr(']'),
+			_Utils_chr(','),
+			_Utils_chr(';')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isGroupChar = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$groupSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$groupChar = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isGroupChar)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isCommentChar = function (c) {
+	return _Utils_eq(
+		c,
+		_Utils_chr('#'));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$operatorSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr('+'),
+			_Utils_chr('-'),
+			_Utils_chr('*'),
+			_Utils_chr('/'),
+			_Utils_chr('='),
+			_Utils_chr('!'),
+			_Utils_chr('<'),
+			_Utils_chr('>'),
+			_Utils_chr('&'),
+			_Utils_chr('|'),
+			_Utils_chr('?'),
+			_Utils_chr('^'),
+			_Utils_chr(':'),
+			_Utils_chr('~'),
+			_Utils_chr('%'),
+			_Utils_chr('.')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$punctuationSet = A2($elm$core$Set$union, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$operatorSet, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$groupSet);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isPunctuation = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$punctuationSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isStringLiteralChar = function (c) {
+	return _Utils_eq(
+		c,
+		_Utils_chr('"')) || _Utils_eq(
+		c,
+		_Utils_chr('\''));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isIdentifierNameChar = function (c) {
+	return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isPunctuation(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isStringLiteralChar(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isCommentChar(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c))));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$DeclarationKeyword = {$: 'DeclarationKeyword'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$FunctionEval = {$: 'FunctionEval'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$Keyword = {$: 'Keyword'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$LiteralKeyword = {$: 'LiteralKeyword'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$Function = {$: 'Function'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$inlineComment = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b)
+			]);
+	},
+	$elm$parser$Parser$getChompedString(
+		A2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+			A2($elm$core$Basics$composeL, $elm$core$Basics$not, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak),
+			$elm$parser$Parser$symbol('#'))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$lineBreak = A2(
+	$elm$parser$Parser$map,
+	function (_v0) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak, '\u000A')
+			]);
+	},
+	$elm$parser$Parser$symbol('\u000A'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$multilineComment = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	{
+		defaultMap: function (b) {
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b);
+		},
+		end: '\u0027\u0027\u0027',
+		innerParsers: _List_fromArray(
+			[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$lineBreak]),
+		isNestable: false,
+		isNotRelevant: function (c) {
+			return !$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c);
+		},
+		start: '\u0027\u0027\u0027'
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$comment = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$inlineComment, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$multilineComment]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$whitespaceOrCommentStep = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, s),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isSpace))),
+				A2(
+				$elm$parser$Parser$map,
+				function (ns) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(ns, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$lineBreak),
+				A2(
+				$elm$parser$Parser$map,
+				function (ns) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(ns, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$comment)
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$classDeclarationLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$Function),
+								b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isIdentifierNameChar))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$Param = {$: 'Param'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$argLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$Param),
+								b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+						function (c) {
+							return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isCommentChar(c) || ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c) || (_Utils_eq(
+								c,
+								_Utils_chr(',')) || _Utils_eq(
+								c,
+								_Utils_chr(')')))));
+						}))),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+						function (c) {
+							return _Utils_eq(
+								c,
+								_Utils_chr('/')) || _Utils_eq(
+								c,
+								_Utils_chr(','));
+						}))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$functionDeclarationLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$Function),
+								b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isIdentifierNameChar))),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					function (_v0) {
+						return A2(
+							$elm$parser$Parser$loop,
+							A2(
+								$elm$core$List$cons,
+								_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, '('),
+								revTokens),
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$argLoop);
+					},
+					$elm$parser$Parser$symbol('('))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$functionEvalLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (_v0) {
+					return $elm$parser$Parser$Done(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, '('),
+							revTokens));
+				},
+				$elm$parser$Parser$symbol('(')),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$keywordSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		['finally', 'is', 'return', 'continue', 'for', 'lambda', 'try', 'from', 'nonlocal', 'while', 'and', 'del', 'global', 'not', 'with', 'as', 'elif', 'if', 'or', 'yield', 'assert', 'else', 'import', 'pass', 'break', 'except', 'in', 'raise']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isKeyword = function (str) {
+	return A2($elm$core$Set$member, str, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$keywordSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$literalKeywordSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		['True', 'False', 'None']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isLiteralKeyword = function (str) {
+	return A2($elm$core$Set$member, str, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$literalKeywordSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$keywordParser = F2(
+	function (revTokens, n) {
+		return (n === 'def') ? A2(
+			$elm$parser$Parser$loop,
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$DeclarationKeyword),
+					n),
+				revTokens),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$functionDeclarationLoop) : ((n === 'class') ? A2(
+			$elm$parser$Parser$loop,
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$DeclarationKeyword),
+					n),
+				revTokens),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$classDeclarationLoop) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isKeyword(n) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$Keyword),
+					n),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isLiteralKeyword(n) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$LiteralKeyword),
+					n),
+				revTokens)) : A2(
+			$elm$parser$Parser$loop,
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$FunctionEval),
+					n),
+				revTokens),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$functionEvalLoop))));
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$Number = {$: 'Number'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$number = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$Number),
+			b);
+	},
+	$elm$parser$Parser$getChompedString($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$number));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isOperatorChar = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$operatorSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$operatorChar = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$Keyword),
+			b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isOperatorChar)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$String = {$: 'String'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$quoteDelimiter = {
+	defaultMap: function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$String),
+			b);
+	},
+	end: '\u0027',
+	innerParsers: _List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$lineBreak]),
+	isNestable: false,
+	isNotRelevant: function (c) {
+		return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isEscapable(c));
+	},
+	start: '\u0027'
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$doubleQuote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	_Utils_update(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$quoteDelimiter,
+		{end: '\u0022', start: '\u0022'}));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$quote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$quoteDelimiter);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$stringLiteral = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$quote, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$doubleQuote]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$mainLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(s, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$stringLiteral),
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, s, revTokens));
+				},
+				$elm$parser$Parser$oneOf(
+					_List_fromArray(
+						[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$operatorChar, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$groupChar, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$number]))),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$keywordParser(revTokens),
+					$elm$parser$Parser$getChompedString(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$isIdentifierNameChar)))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$toRevTokens = A2($elm$parser$Parser$loop, _List_Nil, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$mainLoop);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$toLines = A2(
+	$elm$core$Basics$composeR,
+	$elm$parser$Parser$run($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$toRevTokens),
+	$elm$core$Result$map(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toLines($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$syntaxToStyle)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$python = A2(
+	$elm$core$Basics$composeR,
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Python$toLines,
+	$elm$core$Result$map($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$HCode));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$syntaxToStyle = function (syntax) {
+	switch (syntax.$) {
+		case 'Number':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style1, 'sql-n');
+		case 'String':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style2, 'sql-s');
+		case 'Keyword':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'sql-k');
+		case 'Operator':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style4, 'sql-o');
+		case 'Function':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style5, 'sql-f');
+		case 'Punctuation':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style6, 'sql-p');
+		default:
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style7, 'sql-l');
+	}
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$inlineComment = $elm$parser$Parser$oneOf(
+	A2(
+		$elm$core$List$map,
+		A2(
+			$elm$core$Basics$composeR,
+			$elm$parser$Parser$symbol,
+			A2(
+				$elm$core$Basics$composeR,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile(
+					A2($elm$core$Basics$composeL, $elm$core$Basics$not, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak)),
+				A2(
+					$elm$core$Basics$composeR,
+					$elm$parser$Parser$getChompedString,
+					$elm$parser$Parser$map(
+						function (b) {
+							return _List_fromArray(
+								[
+									_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b)
+								]);
+						})))),
+		_List_fromArray(
+			['--', '$', '#'])));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$lineBreakList = A2(
+	$elm$parser$Parser$map,
+	function (_v0) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak, '\u000A')
+			]);
+	},
+	$elm$parser$Parser$symbol('\u000A'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$multilineComment = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	{
+		defaultMap: function (b) {
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b);
+		},
+		end: '*/',
+		innerParsers: _List_fromArray(
+			[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$lineBreakList]),
+		isNestable: false,
+		isNotRelevant: A2($elm$core$Basics$composeL, $elm$core$Basics$not, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak),
+		start: '/*'
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$comment = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$inlineComment, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$multilineComment]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$punctuatorSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		[
+			_Utils_chr(';'),
+			_Utils_chr('['),
+			_Utils_chr(']'),
+			_Utils_chr('('),
+			_Utils_chr(')'),
+			_Utils_chr('`'),
+			_Utils_chr(','),
+			_Utils_chr('.')
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$isPunctuationChar = function (c) {
+	return A2($elm$core$Set$member, c, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$punctuatorSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$isIdentifierChar = function (c) {
+	return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$isPunctuationChar(c));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$Function = {$: 'Function'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$Keyword = {$: 'Keyword'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$Literal = {$: 'Literal'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$Operator = {$: 'Operator'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$functionSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		['AVG', 'COUNT', 'FIRST', 'FORMAT', 'LAST', 'LCASE', 'LEN', 'MAX', 'MID', 'MIN', 'MOD', 'NOW', 'ROUND', 'SUM', 'UCASE']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$isFunction = function (str) {
+	return A2(
+		$elm$core$Set$member,
+		$elm$core$String$toUpper(str),
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$functionSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$keywordPattern = A2(
+	$elm$core$Maybe$withDefault,
+	$elm$regex$Regex$never,
+	A2(
+		$elm$regex$Regex$fromStringWith,
+		{caseInsensitive: true, multiline: false},
+		'^(ACTION|ADD|AFTER|ALGORITHM|ALL|ALTER|ANALYZE|ANY|APPLY|AS|ASC|AUTHORIZATION|AUTO_INCREMENT|BACKUP|BDB|BEGIN|BERKELEYDB|BIGINT|BINARY|BIT|BLOB|BOOL|BOOLEAN|BREAK|BROWSE|BTREE|BULK|BY|CALL|CASCADED?|CASE|CHAIN|CHAR(?:ACTER|SET)?|CHECK(?:POINT)?|CLOSE|CLUSTERED|COALESCE|COLLATE|COLUMNS?|COMMENT|COMMIT(?:TED)?|COMPUTE|CONNECT|CONSISTENT|CONSTRAINT|CONTAINS(?:TABLE)?|CONTINUE|CONVERT|CREATE|CROSS|CURRENT(?:_DATE|_TIME|_TIMESTAMP|_USER)?|CURSOR|CYCLE|DATA(?:BASES?)?|DATE(?:TIME)?|DAY|DBCC|DEALLOCATE|DEC|DECIMAL|DECLARE|DEFAULT|DEFINER|DELAYED|DELETE|DELIMITERS?|DENY|DESC|DESCRIBE|DETERMINISTIC|DISABLE|DISCARD|DISK|DISTINCT|DISTINCTROW|DISTRIBUTED|DO|DOUBLE|DROP|DUMMY|DUMP(?:FILE)?|DUPLICATE|ELSE(?:IF)?|ENABLE|ENCLOSED|END|ENGINE|ENUM|ERRLVL|ERRORS|ESCAPED?|EXCEPT|EXEC(?:UTE)?|EXISTS|EXIT|EXPLAIN|EXTENDED|FETCH|FIELDS|FILE|FILLFACTOR|FIRST|FIXED|FLOAT|FOLLOWING|FOR(?: EACH ROW)?|FORCE|FOREIGN|FREETEXT(?:TABLE)?|FROM|FULL|FUNCTION|GEOMETRY(?:COLLECTION)?|GLOBAL|GOTO|GRANT|GROUP|HANDLER|HASH|HAVING|HOLDLOCK|HOUR|IDENTITY(?:_INSERT|COL)?|IF|IGNORE|IMPORT|INDEX|INFILE|INNER|INNODB|INOUT|INSERT|INT|INTEGER|INTERSECT|INTERVAL|INTO|INVOKER|ISOLATION|ITERATE|JOIN|KEYS?|KILL|LANGUAGE|LAST|LEAVE|LEFT|LEVEL|LIMIT|LINENO|LINES|LINESTRING|LOAD|LOCAL|LOCK|LONG(?:BLOB|TEXT)|LOOP|MATCH(?:ED)?|MEDIUM(?:BLOB|INT|TEXT)|MERGE|MIDDLEINT|MINUTE|MODE|MODIFIES|MODIFY|MONTH|MULTI(?:LINESTRING|POINT|POLYGON)|NATIONAL|NATURAL|NCHAR|NEXT|NO|NONCLUSTERED|NULLIF|NUMERIC|OFF?|OFFSETS?|ON|OPEN(?:DATASOURCE|QUERY|ROWSET)?|OPTIMIZE|OPTION(?:ALLY)?|ORDER|OUT(?:ER|FILE)?|OVER|PARTIAL|PARTITION|PERCENT|PIVOT|PLAN|POINT|POLYGON|PRECEDING|PRECISION|PREPARE|PREV|PRIMARY|PRINT|PRIVILEGES|PROC(?:EDURE)?|PUBLIC|PURGE|QUICK|RAISERROR|READS?|REAL|RECONFIGURE|REFERENCES|RELEASE|RENAME|REPEAT(?:ABLE)?|REPLACE|REPLICATION|REQUIRE|RESIGNAL|RESTORE|RESTRICT|RETURNS?|REVOKE|RIGHT|ROLLBACK|ROUTINE|ROW(?:COUNT|GUIDCOL|S)?|RTREE|RULE|SAVE(?:POINT)?|SCHEMA|SECOND|SELECT|SERIAL(?:IZABLE)?|SESSION(?:_USER)?|SET(?:USER)?|SHARE|SHOW|SHUTDOWN|SIMPLE|SMALLINT|SNAPSHOT|SOME|SONAME|SQL|START(?:ING)?|STATISTICS|STATUS|STRIPED|SYSTEM_USER|TABLES?|TABLESPACE|TEMP(?:ORARY|TABLE)?|TERMINATED|TEXT(?:SIZE)?|THEN|TIME(?:STAMP)?|TINY(?:BLOB|INT|TEXT)|TOP?|TRAN(?:SACTIONS?)?|TRIGGER|TRUNCATE|TSEQUAL|TYPES?|UNBOUNDED|UNCOMMITTED|UNDEFINED|UNION|UNIQUE|UNLOCK|UNPIVOT|UNSIGNED|UPDATE(?:TEXT)?|USAGE|USE|USER|USING|VALUES?|VAR(?:BINARY|CHAR|CHARACTER|YING)|VIEW|WAITFOR|WARNINGS|WHEN|WHERE|WHILE|WITH(?: ROLLUP|IN)?|WORK|WRITE(?:TEXT)?|YEAR)$'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$isKeyword = $elm$regex$Regex$contains($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$keywordPattern);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$literalSet = $elm$core$Set$fromList(
+	_List_fromArray(
+		['TRUE', 'FALSE', 'NULL']));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$isLiteral = function (str) {
+	return A2(
+		$elm$core$Set$member,
+		$elm$core$String$toUpper(str),
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$literalSet);
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$operatorPattern = A2(
+	$elm$core$Maybe$withDefault,
+	$elm$regex$Regex$never,
+	A2(
+		$elm$regex$Regex$fromStringWith,
+		{caseInsensitive: true, multiline: false},
+		'^([-+*\u005C/=%^~]|&&?|\u005C|\u005C|?|!=?|<(?:=>?|<|>)?|>[>=]?|AND|BETWEEN|IN|LIKE|NOT|OR|IS|DIV|REGEXP|RLIKE|SOUNDS LIKE|XOR)$'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$isOperator = $elm$regex$Regex$contains($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$operatorPattern);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$keywordParser = F2(
+	function (revTokens, s) {
+		return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$isOperator(s) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$Operator),
+					s),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$isFunction(s) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$Function),
+					s),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$isKeyword(s) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$Keyword),
+					s),
+				revTokens)) : ($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$isLiteral(s) ? $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$Literal),
+					s),
+				revTokens)) : $elm$parser$Parser$succeed(
+			A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, s),
+				revTokens)))));
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$lineBreak = A2(
+	$elm$parser$Parser$map,
+	function (_v0) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak, '\u000A');
+	},
+	$elm$parser$Parser$symbol('\u000A'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$Number = {$: 'Number'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$hexNumber = A2(
+	$elm$parser$Parser$ignorer,
+	A2(
+		$elm$parser$Parser$ignorer,
+		$elm$parser$Parser$succeed(_Utils_Tuple0),
+		$elm$parser$Parser$backtrackable(
+			$elm$parser$Parser$symbol('0x'))),
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($elm$core$Char$isHexDigit));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$number = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$Number),
+			b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$elm$parser$Parser$oneOf(
+			_List_fromArray(
+				[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$hexNumber, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$number]))));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$Punctuation = {$: 'Punctuation'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$punctuationChar = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$Punctuation),
+			b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$isPunctuationChar)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$space = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b);
+	},
+	$elm$parser$Parser$getChompedString(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isSpace)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$String = {$: 'String'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$sqlEscapable = A2(
+	$elm$parser$Parser$map,
+	function (b) {
+		return _List_fromArray(
+			[
+				_Utils_Tuple2(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$Function),
+				b)
+			]);
+	},
+	$elm$parser$Parser$getChompedString($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$escapable));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$quoteDelimiter = {
+	defaultMap: function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$String),
+			b);
+	},
+	end: '\u0027',
+	innerParsers: _List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$lineBreakList, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$sqlEscapable]),
+	isNestable: false,
+	isNotRelevant: function (c) {
+		return !($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c) || $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isEscapable(c));
+	},
+	start: '\u0027'
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$doubleQuote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	_Utils_update(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$quoteDelimiter,
+		{end: '\u0022', start: '\u0022'}));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$quote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$quoteDelimiter);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$stringLiteral = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$quote, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$doubleQuote]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$checkContext = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$whitespaceOrCommentStep(revTokens),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$whitespaceOrCommentStep = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, s, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$space),
+				A2(
+				$elm$parser$Parser$andThen,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$checkContext,
+				A2(
+					$elm$parser$Parser$map,
+					function (s) {
+						return A2($elm$core$List$cons, s, revTokens);
+					},
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$lineBreak)),
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(s, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$comment)
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$stringBody = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$whitespaceOrCommentStep(revTokens),
+				A2(
+				$elm$parser$Parser$map,
+				function (s) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(s, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$stringLiteral),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$mainLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$space),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$lineBreak),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$punctuationChar),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$number),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$comment),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					function (n) {
+						return A2(
+							$elm$parser$Parser$loop,
+							_Utils_ap(n, revTokens),
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$stringBody);
+					},
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$stringLiteral)),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A2(
+					$elm$parser$Parser$andThen,
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$keywordParser(revTokens),
+					$elm$parser$Parser$getChompedString(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$isIdentifierChar)))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$toRevTokens = A2($elm$parser$Parser$loop, _List_Nil, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$mainLoop);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$toLines = A2(
+	$elm$core$Basics$composeR,
+	$elm$parser$Parser$run($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$toRevTokens),
+	$elm$core$Result$map(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toLines($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$syntaxToStyle)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$sql = A2(
+	$elm$core$Basics$composeR,
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Sql$toLines,
+	$elm$core$Result$map($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$HCode));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$syntaxToStyle = function (syntax) {
+	switch (syntax.$) {
+		case 'Tag':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style3, 'xml-t');
+		case 'Attribute':
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style5, 'xml-a');
+		default:
+			return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Style$Style2, 'xlm-av');
+	}
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$AttributeValue = {$: 'AttributeValue'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$lineBreak = A2(
+	$elm$parser$Parser$map,
+	function (_v0) {
+		return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$LineBreak, '\u000A');
+	},
+	$elm$parser$Parser$symbol('\u000A'));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$lineBreakList = A2($elm$parser$Parser$map, $elm$core$List$singleton, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$lineBreak);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$doubleQuoteDelimiter = {
+	defaultMap: function (b) {
+		return _Utils_Tuple2(
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$AttributeValue),
+			b);
+	},
+	end: '\u0022',
+	innerParsers: _List_fromArray(
+		[$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$lineBreakList]),
+	isNestable: false,
+	isNotRelevant: A2($elm$core$Basics$composeL, $elm$core$Basics$not, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak),
+	start: '\u0022'
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$comment = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	_Utils_update(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$doubleQuoteDelimiter,
+		{
+			defaultMap: function (b) {
+				return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Comment, b);
+			},
+			end: '-->',
+			start: '<!--'
+		}));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$openTagParser = A2(
+	$elm$parser$Parser$ignorer,
+	A2(
+		$elm$parser$Parser$ignorer,
+		$elm$parser$Parser$succeed(_Utils_Tuple0),
+		$elm$parser$Parser$chompIf(
+			function (c) {
+				return _Utils_eq(
+					c,
+					_Utils_chr('<'));
+			})),
+	$elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				$elm$parser$Parser$chompIf(
+				function (c) {
+					return _Utils_eq(
+						c,
+						_Utils_chr('/')) || (_Utils_eq(
+						c,
+						_Utils_chr('!')) || _Utils_eq(
+						c,
+						_Utils_chr('?')));
+				}),
+				$elm$parser$Parser$succeed(_Utils_Tuple0)
+			])));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$Tag = {$: 'Tag'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$Attribute = {$: 'Attribute'};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$doubleQuote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$doubleQuoteDelimiter);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$quote = $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$delimited(
+	_Utils_update(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$doubleQuoteDelimiter,
+		{end: '\u0027', start: '\u0027'}));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$attributeValue = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$doubleQuote,
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$quote,
+			A2(
+			$elm$parser$Parser$map,
+			function (b) {
+				return _List_fromArray(
+					[
+						_Utils_Tuple2(
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$AttributeValue),
+						b)
+					]);
+			},
+			$elm$parser$Parser$getChompedString(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+					function (c) {
+						return (!$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c)) && (!_Utils_eq(
+							c,
+							_Utils_chr('>')));
+					})))
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$whitespace = $elm$parser$Parser$oneOf(
+	_List_fromArray(
+		[
+			A2(
+			$elm$parser$Parser$map,
+			function (s) {
+				return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, s);
+			},
+			$elm$parser$Parser$getChompedString(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isSpace))),
+			$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$lineBreak
+		]));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$attributeValueLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A3($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$consThen, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$attributeValueLoop, revTokens, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$whitespace),
+				A3($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$addThen, $elm$parser$Parser$succeed, revTokens, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$attributeValue),
+				$elm$parser$Parser$succeed(revTokens)
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$attributeConfirm = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A3($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$consThen, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$attributeConfirm, revTokens, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$whitespace),
+				A3(
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$consThen,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$attributeValueLoop,
+				revTokens,
+				A2(
+					$elm$parser$Parser$map,
+					function (_v0) {
+						return _Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, '=');
+					},
+					$elm$parser$Parser$symbol('='))),
+				$elm$parser$Parser$succeed(revTokens)
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$isStartTagChar = function (c) {
+	return $elm$core$Char$isUpper(c) || ($elm$core$Char$isLower(c) || $elm$core$Char$isDigit(c));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$isTagChar = function (c) {
+	return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$isStartTagChar(c) || _Utils_eq(
+		c,
+		_Utils_chr('-'));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$isAttributeChar = function (c) {
+	return $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$isTagChar(c) || _Utils_eq(
+		c,
+		_Utils_chr('_'));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$attributeLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				A3(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$consThen,
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$attributeConfirm,
+					revTokens,
+					A2(
+						$elm$parser$Parser$map,
+						function (b) {
+							return _Utils_Tuple2(
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$Attribute),
+								b);
+						},
+						$elm$parser$Parser$getChompedString(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$isAttributeChar))))),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$whitespace),
+				A2(
+				$elm$parser$Parser$map,
+				function (b) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+						function (c) {
+							return (!$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isWhitespace(c)) && (!_Utils_eq(
+								c,
+								_Utils_chr('>')));
+						}))),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$tag = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$andThen,
+				function (n) {
+					return A2(
+						$elm$parser$Parser$loop,
+						A2($elm$core$List$cons, n, revTokens),
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$attributeLoop);
+				},
+				A2(
+					$elm$parser$Parser$map,
+					function (b) {
+						return _Utils_Tuple2(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$C($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$Tag),
+							b);
+					},
+					$elm$parser$Parser$getChompedString(
+						A2(
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$thenChompWhile,
+							$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$isTagChar,
+							$elm$parser$Parser$chompIf($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$isStartTagChar))))),
+				$elm$parser$Parser$succeed(revTokens)
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$openTag = function (revTokens) {
+	return A2(
+		$elm$parser$Parser$andThen,
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$tag,
+		A2(
+			$elm$parser$Parser$map,
+			function (b) {
+				return A2(
+					$elm$core$List$cons,
+					_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, b),
+					revTokens);
+			},
+			$elm$parser$Parser$getChompedString($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$openTagParser)));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$mainLoop = function (revTokens) {
+	return $elm$parser$Parser$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2($elm$core$List$cons, n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$whitespace),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						_Utils_ap(n, revTokens));
+				},
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$comment),
+				A2(
+				$elm$parser$Parser$map,
+				function (n) {
+					return $elm$parser$Parser$Loop(
+						A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Type$Normal, n),
+							revTokens));
+				},
+				$elm$parser$Parser$getChompedString(
+					$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$chompIfThenWhile(
+						function (c) {
+							return (!_Utils_eq(
+								c,
+								_Utils_chr('<'))) && (!$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Helpers$isLineBreak(c));
+						}))),
+				A2(
+				$elm$parser$Parser$map,
+				$elm$parser$Parser$Loop,
+				$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$openTag(revTokens)),
+				$elm$parser$Parser$succeed(
+				$elm$parser$Parser$Done(revTokens))
+			]));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$toRevTokens = A2($elm$parser$Parser$loop, _List_Nil, $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$mainLoop);
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$toLines = A2(
+	$elm$core$Basics$composeR,
+	$elm$parser$Parser$run($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$toRevTokens),
+	$elm$core$Result$map(
+		$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Line$Helpers$toLines($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$syntaxToStyle)));
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$xml = A2(
+	$elm$core$Basics$composeR,
+	$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$Language$Xml$toLines,
+	$elm$core$Result$map($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$HCode));
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$libraryParser = function (lang) {
+	switch (lang) {
+		case 'elm':
+			return $elm$core$Maybe$Just($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$elm);
+		case 'javascript':
+			return $elm$core$Maybe$Just($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$javascript);
+		case 'js':
+			return $elm$core$Maybe$Just($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$javascript);
+		case 'python':
+			return $elm$core$Maybe$Just($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$python);
+		case 'py':
+			return $elm$core$Maybe$Just($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$python);
+		case 'go':
+			return $elm$core$Maybe$Just($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$go);
+		case 'css':
+			return $elm$core$Maybe$Just($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$css);
+		case 'sql':
+			return $elm$core$Maybe$Just($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$sql);
+		case 'json':
+			return $elm$core$Maybe$Just($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$json);
+		case 'xml':
+			return $elm$core$Maybe$Just($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$xml);
+		case 'html':
+			return $elm$core$Maybe$Just($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$xml);
+		case 'kotlin':
+			return $elm$core$Maybe$Just($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$kotlin);
+		case 'kt':
+			return $elm$core$Maybe$Just($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$kotlin);
+		case 'nix':
+			return $elm$core$Maybe$Just($pablohirafuji$elm_syntax_highlight$SyntaxHighlight$nix);
+		default:
+			return $elm$core$Maybe$Nothing;
+	}
+};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$Function = {$: 'Function'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$Type = {$: 'Type'};
+var $elm$core$Tuple$pair = F2(
+	function (a, b) {
+		return _Utils_Tuple2(a, b);
+	});
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$libraryTransform = {
+	addition: $elm$core$Basics$identity,
+	comment: $elm$core$Tuple$pair($jxxcarlson$xmarkdown_compiler$Highlight$Code$Comment),
+	_default: $elm$core$Tuple$pair($jxxcarlson$xmarkdown_compiler$Highlight$Code$Plain),
+	deletion: $elm$core$Basics$identity,
+	highlight: $elm$core$Basics$identity,
+	noOperation: $elm$core$Basics$identity,
+	style1: $elm$core$Tuple$pair($jxxcarlson$xmarkdown_compiler$Highlight$Code$Number),
+	style2: $elm$core$Tuple$pair($jxxcarlson$xmarkdown_compiler$Highlight$Code$Str),
+	style3: $elm$core$Tuple$pair($jxxcarlson$xmarkdown_compiler$Highlight$Code$Keyword),
+	style4: $elm$core$Tuple$pair($jxxcarlson$xmarkdown_compiler$Highlight$Code$Keyword),
+	style5: $elm$core$Tuple$pair($jxxcarlson$xmarkdown_compiler$Highlight$Code$Function),
+	style6: $elm$core$Tuple$pair($jxxcarlson$xmarkdown_compiler$Highlight$Code$Type),
+	style7: $elm$core$Tuple$pair($jxxcarlson$xmarkdown_compiler$Highlight$Code$Parameter)
+};
+var $elm$core$Tuple$mapFirst = F2(
+	function (func, _v0) {
+		var x = _v0.a;
+		var y = _v0.b;
+		return _Utils_Tuple2(
+			func(x),
+			y);
+	});
+var $elm$core$Tuple$mapSecond = F2(
+	function (func, _v0) {
+		var x = _v0.a;
+		var y = _v0.b;
+		return _Utils_Tuple2(
+			x,
+			func(y));
+	});
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$splitLines = function (tokens) {
+	var addPiece = F3(
+		function (kind, piece, acc) {
+			return (piece === '') ? acc : A2(
+				$elm$core$List$cons,
+				_Utils_Tuple2(kind, piece),
+				acc);
+		});
+	var step = F2(
+		function (_v3, _v4) {
+			var kind = _v3.a;
+			var text = _v3.b;
+			var current = _v4.a;
+			var done = _v4.b;
+			var _v1 = A2($elm$core$String$split, '\u000A', text);
+			if (_v1.b) {
+				var first = _v1.a;
+				var rest = _v1.b;
+				return A3(
+					$elm$core$List$foldl,
+					F2(
+						function (piece, _v2) {
+							var cur = _v2.a;
+							var dn = _v2.b;
+							return _Utils_Tuple2(
+								A3(addPiece, kind, piece, _List_Nil),
+								A2(
+									$elm$core$List$cons,
+									$elm$core$List$reverse(cur),
+									dn));
+						}),
+					_Utils_Tuple2(
+						A3(addPiece, kind, first, current),
+						done),
+					rest);
+			} else {
+				return _Utils_Tuple2(current, done);
+			}
+		});
+	var _v0 = A3(
+		$elm$core$List$foldl,
+		step,
+		_Utils_Tuple2(_List_Nil, _List_Nil),
+		tokens);
+	var last = _v0.a;
+	var finished = _v0.b;
+	return $elm$core$List$reverse(
+		A2(
+			$elm$core$List$cons,
+			$elm$core$List$reverse(last),
+			finished));
+};
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$toCustomFragment = F2(
+	function (options, _v0) {
+		var additionalClass = _v0.additionalClass;
+		var requiredStyle = _v0.requiredStyle;
+		var text = _v0.text;
+		switch (requiredStyle.$) {
+			case 'Default':
+				return options._default(text);
+			case 'Comment':
+				return options.comment(text);
+			case 'Style1':
+				return options.style1(text);
+			case 'Style2':
+				return options.style2(text);
+			case 'Style3':
+				return options.style3(text);
+			case 'Style4':
+				return options.style4(text);
+			case 'Style5':
+				return options.style5(text);
+			case 'Style6':
+				return options.style6(text);
+			default:
+				return options.style7(text);
+		}
+	});
+var $pablohirafuji$elm_syntax_highlight$SyntaxHighlight$toCustom = F2(
+	function (options, _v0) {
+		var lines = _v0.a;
+		return A2(
+			$elm$core$List$map,
+			function (_v1) {
+				var fragments = _v1.fragments;
+				var highlight = _v1.highlight;
+				return function (n) {
+					if (highlight.$ === 'Nothing') {
+						return options.noOperation(n);
+					} else {
+						switch (highlight.a.$) {
+							case 'Normal':
+								var _v3 = highlight.a;
+								return options.highlight(n);
+							case 'Add':
+								var _v4 = highlight.a;
+								return options.addition(n);
+							default:
+								var _v5 = highlight.a;
+								return options.deletion(n);
+						}
+					}
+				}(
+					A2(
+						$elm$core$List$map,
+						$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$toCustomFragment(options),
+						fragments));
+			},
+			lines);
+	});
+var $elm$core$Result$toMaybe = function (result) {
+	if (result.$ === 'Ok') {
+		var v = result.a;
+		return $elm$core$Maybe$Just(v);
+	} else {
+		return $elm$core$Maybe$Nothing;
+	}
+};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$NoName = {$: 'NoName'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$Plain = {$: 'Plain'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$mergePlain = function (list) {
+	return A3(
+		$elm$core$List$foldr,
+		F2(
+			function (_v0, acc) {
+				var kind = _v0.a;
+				var text = _v0.b;
+				var _v1 = _Utils_Tuple2(kind, acc);
+				if (((_v1.a.$ === 'Plain') && _v1.b.b) && (_v1.b.a.a.$ === 'Plain')) {
+					var _v2 = _v1.a;
+					var _v3 = _v1.b;
+					var _v4 = _v3.a;
+					var _v5 = _v4.a;
+					var next = _v4.b;
+					var rest = _v3.b;
+					return A2(
+						$elm$core$List$cons,
+						_Utils_Tuple2(
+							$jxxcarlson$xmarkdown_compiler$Highlight$Lean$Plain,
+							_Utils_ap(text, next)),
+						rest);
+				} else {
+					return A2(
+						$elm$core$List$cons,
+						_Utils_Tuple2(kind, text),
+						acc);
+				}
+			}),
+		_List_Nil,
+		list);
+};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$Comment = {$: 'Comment'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$DeclName = {$: 'DeclName'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$Definition = {$: 'Definition'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$Keyword = {$: 'Keyword'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$Number = {$: 'Number'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$Str = {$: 'Str'};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$Parameter = {$: 'Parameter'};
+var $elm$core$String$fromList = _String_fromList;
+var $elm$core$Basics$ge = _Utils_ge;
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$isIdStart = function (c) {
+	var code = $elm$core$Char$toCode(c);
+	return $elm$core$Char$isAlpha(c) || (_Utils_eq(
+		c,
+		_Utils_chr('_')) || (((code >= 192) && ((code <= 591) && ((code !== 215) && (code !== 247)))) || (((code >= 913) && ((code <= 969) && ((!_Utils_eq(
+		c,
+		_Utils_chr('λ'))) && ((!_Utils_eq(
+		c,
+		_Utils_chr('Π'))) && (!_Utils_eq(
+		c,
+		_Utils_chr('Σ'))))))) || (((code >= 7936) && (code <= 8190)) || (((code >= 8448) && (code <= 8527)) || ((code >= 119808) && (code <= 120831)))))));
+};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$isIdRest = function (c) {
+	var code = $elm$core$Char$toCode(c);
+	return $jxxcarlson$xmarkdown_compiler$Highlight$Lean$isIdStart(c) || ($elm$core$Char$isDigit(c) || (A2(
+		$elm$core$List$member,
+		c,
+		_List_fromArray(
+			[
+				_Utils_chr('\''),
+				_Utils_chr('!'),
+				_Utils_chr('?')
+			])) || (((code >= 8320) && (code <= 8348)) || ((code >= 7522) && (code <= 7530)))));
+};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$identifier = function (chars) {
+	var go = F2(
+		function (cs, acc) {
+			go:
+			while (true) {
+				if (cs.b) {
+					if (('.' === cs.a.valueOf()) && cs.b.b) {
+						var _v1 = cs.b;
+						var c = _v1.a;
+						var rest = _v1.b;
+						if ($jxxcarlson$xmarkdown_compiler$Highlight$Lean$isIdStart(c)) {
+							var $temp$cs = rest,
+								$temp$acc = A2(
+								$elm$core$List$cons,
+								c,
+								A2(
+									$elm$core$List$cons,
+									_Utils_chr('.'),
+									acc));
+							cs = $temp$cs;
+							acc = $temp$acc;
+							continue go;
+						} else {
+							return _Utils_Tuple2(
+								$elm$core$String$fromList(
+									$elm$core$List$reverse(acc)),
+								cs);
+						}
+					} else {
+						var c = cs.a;
+						var rest = cs.b;
+						if ($jxxcarlson$xmarkdown_compiler$Highlight$Lean$isIdRest(c)) {
+							var $temp$cs = rest,
+								$temp$acc = A2($elm$core$List$cons, c, acc);
+							cs = $temp$cs;
+							acc = $temp$acc;
+							continue go;
+						} else {
+							return _Utils_Tuple2(
+								$elm$core$String$fromList(
+									$elm$core$List$reverse(acc)),
+								cs);
+						}
+					}
+				} else {
+					return _Utils_Tuple2(
+						$elm$core$String$fromList(
+							$elm$core$List$reverse(acc)),
+						_List_Nil);
+				}
+			}
+		});
+	if (chars.b) {
+		var c = chars.a;
+		var rest = chars.b;
+		return A2(
+			go,
+			rest,
+			_List_fromArray(
+				[c]));
+	} else {
+		return _Utils_Tuple2('', _List_Nil);
+	}
+};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$isSpace = function (c) {
+	return _Utils_eq(
+		c,
+		_Utils_chr(' ')) || (_Utils_eq(
+		c,
+		_Utils_chr('\t')) || (_Utils_eq(
+		c,
+		_Utils_chr('\n')) || _Utils_eq(
+		c,
+		_Utils_chr('\r'))));
+};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$declarationKeywords = _List_fromArray(
+	['theorem', 'lemma', 'def', 'abbrev', 'instance', 'structure', 'class', 'inductive', 'axiom', 'opaque']);
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$keywords = _Utils_ap(
+	$jxxcarlson$xmarkdown_compiler$Highlight$Lean$declarationKeywords,
+	_List_fromArray(
+		['example', 'where', 'with', 'match', 'fun', 'let', 'have', 'show', 'from', 'by', 'at', 'do', 'then', 'else', 'if', 'return', 'for', 'in', 'mut', 'unless', 'calc', 'suffices', 'obtain', 'namespace', 'section', 'end', 'open', 'import', 'variable', 'universe', 'export', 'private', 'protected', 'noncomputable', 'partial', 'unsafe', 'deriving', 'extends', 'mutual', 'set_option', 'local', 'scoped', 'attribute', 'macro', 'syntax', 'macro_rules', 'notation', 'infix', 'infixl', 'infixr', 'prefix', 'postfix', 'termination_by', 'decreasing_by', 'sorry', 'Type', 'Prop', 'Sort']));
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$spanChars = F2(
+	function (predicate, chars) {
+		var go = F2(
+			function (cs, acc) {
+				go:
+				while (true) {
+					if (cs.b) {
+						var c = cs.a;
+						var rest = cs.b;
+						if (predicate(c)) {
+							var $temp$cs = rest,
+								$temp$acc = A2($elm$core$List$cons, c, acc);
+							cs = $temp$cs;
+							acc = $temp$acc;
+							continue go;
+						} else {
+							return _Utils_Tuple2(
+								$elm$core$String$fromList(
+									$elm$core$List$reverse(acc)),
+								cs);
+						}
+					} else {
+						return _Utils_Tuple2(
+							$elm$core$String$fromList(
+								$elm$core$List$reverse(acc)),
+							_List_Nil);
+					}
+				}
+			});
+		return A2(go, chars, _List_Nil);
+	});
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$binder = function (chars) {
+	var go = F3(
+		function (cs, acc, count) {
+			go:
+			while (true) {
+				var _v0 = A2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$spanChars, $jxxcarlson$xmarkdown_compiler$Highlight$Lean$isSpace, cs);
+				var spaces = _v0.a;
+				var rest = _v0.b;
+				var acc1 = (spaces === '') ? acc : A2(
+					$elm$core$List$cons,
+					_Utils_Tuple2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$Plain, spaces),
+					acc);
+				if (rest.b) {
+					if (':' === rest.a.valueOf()) {
+						if (rest.b.b && ('=' === rest.b.a.valueOf())) {
+							var _v2 = rest.b;
+							return $elm$core$Maybe$Nothing;
+						} else {
+							return (count > 0) ? $elm$core$Maybe$Just(
+								_Utils_Tuple2(
+									$elm$core$List$reverse(acc1),
+									rest)) : $elm$core$Maybe$Nothing;
+						}
+					} else {
+						var c = rest.a;
+						if ($jxxcarlson$xmarkdown_compiler$Highlight$Lean$isIdStart(c)) {
+							var _v3 = $jxxcarlson$xmarkdown_compiler$Highlight$Lean$identifier(rest);
+							var name = _v3.a;
+							var rest2 = _v3.b;
+							if (A2($elm$core$List$member, name, $jxxcarlson$xmarkdown_compiler$Highlight$Lean$keywords)) {
+								return $elm$core$Maybe$Nothing;
+							} else {
+								var $temp$cs = rest2,
+									$temp$acc = A2(
+									$elm$core$List$cons,
+									_Utils_Tuple2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$Parameter, name),
+									acc1),
+									$temp$count = count + 1;
+								cs = $temp$cs;
+								acc = $temp$acc;
+								count = $temp$count;
+								continue go;
+							}
+						} else {
+							return $elm$core$Maybe$Nothing;
+						}
+					}
+				} else {
+					return $elm$core$Maybe$Nothing;
+				}
+			}
+		});
+	return A3(go, chars, _List_Nil, 0);
+};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$blockComment = F3(
+	function (depth, chars, acc) {
+		blockComment:
+		while (true) {
+			_v0$2:
+			while (true) {
+				if (chars.b) {
+					if (chars.b.b) {
+						switch (chars.a.valueOf()) {
+							case '-':
+								if ('/' === chars.b.a.valueOf()) {
+									var _v1 = chars.b;
+									var rest = _v1.b;
+									if (depth === 1) {
+										return _Utils_Tuple2(
+											$elm$core$String$fromList(
+												$elm$core$List$reverse(
+													A2(
+														$elm$core$List$cons,
+														_Utils_chr('/'),
+														A2(
+															$elm$core$List$cons,
+															_Utils_chr('-'),
+															acc)))),
+											rest);
+									} else {
+										var $temp$depth = depth - 1,
+											$temp$chars = rest,
+											$temp$acc = A2(
+											$elm$core$List$cons,
+											_Utils_chr('/'),
+											A2(
+												$elm$core$List$cons,
+												_Utils_chr('-'),
+												acc));
+										depth = $temp$depth;
+										chars = $temp$chars;
+										acc = $temp$acc;
+										continue blockComment;
+									}
+								} else {
+									break _v0$2;
+								}
+							case '/':
+								if ('-' === chars.b.a.valueOf()) {
+									var _v2 = chars.b;
+									var rest = _v2.b;
+									var $temp$depth = depth + 1,
+										$temp$chars = rest,
+										$temp$acc = A2(
+										$elm$core$List$cons,
+										_Utils_chr('-'),
+										A2(
+											$elm$core$List$cons,
+											_Utils_chr('/'),
+											acc));
+									depth = $temp$depth;
+									chars = $temp$chars;
+									acc = $temp$acc;
+									continue blockComment;
+								} else {
+									break _v0$2;
+								}
+							default:
+								break _v0$2;
+						}
+					} else {
+						break _v0$2;
+					}
+				} else {
+					return _Utils_Tuple2(
+						$elm$core$String$fromList(
+							$elm$core$List$reverse(acc)),
+						_List_Nil);
+				}
+			}
+			var c = chars.a;
+			var rest = chars.b;
+			var $temp$depth = depth,
+				$temp$chars = rest,
+				$temp$acc = A2($elm$core$List$cons, c, acc);
+			depth = $temp$depth;
+			chars = $temp$chars;
+			acc = $temp$acc;
+			continue blockComment;
+		}
+	});
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$number = F2(
+	function (chars, acc) {
+		number:
+		while (true) {
+			if (chars.b) {
+				if (('.' === chars.a.valueOf()) && chars.b.b) {
+					var _v1 = chars.b;
+					var d = _v1.a;
+					var rest = _v1.b;
+					if ($elm$core$Char$isDigit(d)) {
+						var $temp$chars = rest,
+							$temp$acc = A2(
+							$elm$core$List$cons,
+							d,
+							A2(
+								$elm$core$List$cons,
+								_Utils_chr('.'),
+								acc));
+						chars = $temp$chars;
+						acc = $temp$acc;
+						continue number;
+					} else {
+						return _Utils_Tuple2(
+							$elm$core$String$fromList(
+								$elm$core$List$reverse(acc)),
+							chars);
+					}
+				} else {
+					var c = chars.a;
+					var rest = chars.b;
+					if ($elm$core$Char$isAlphaNum(c) || _Utils_eq(
+						c,
+						_Utils_chr('_'))) {
+						var $temp$chars = rest,
+							$temp$acc = A2($elm$core$List$cons, c, acc);
+						chars = $temp$chars;
+						acc = $temp$acc;
+						continue number;
+					} else {
+						return _Utils_Tuple2(
+							$elm$core$String$fromList(
+								$elm$core$List$reverse(acc)),
+							chars);
+					}
+				}
+			} else {
+				return _Utils_Tuple2(
+					$elm$core$String$fromList(
+						$elm$core$List$reverse(acc)),
+					_List_Nil);
+			}
+		}
+	});
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$startsIdentifier = function (chars) {
+	if (chars.b) {
+		var c = chars.a;
+		return $jxxcarlson$xmarkdown_compiler$Highlight$Lean$isIdStart(c);
+	} else {
+		return false;
+	}
+};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$stringBody = F2(
+	function (chars, acc) {
+		stringBody:
+		while (true) {
+			_v0$2:
+			while (true) {
+				if (chars.b) {
+					switch (chars.a.valueOf()) {
+						case '\\':
+							if (chars.b.b) {
+								var _v1 = chars.b;
+								var c = _v1.a;
+								var rest = _v1.b;
+								var $temp$chars = rest,
+									$temp$acc = A2(
+									$elm$core$List$cons,
+									c,
+									A2(
+										$elm$core$List$cons,
+										_Utils_chr('\\'),
+										acc));
+								chars = $temp$chars;
+								acc = $temp$acc;
+								continue stringBody;
+							} else {
+								break _v0$2;
+							}
+						case '"':
+							var rest = chars.b;
+							return _Utils_Tuple2(
+								$elm$core$String$fromList(
+									$elm$core$List$reverse(
+										A2(
+											$elm$core$List$cons,
+											_Utils_chr('"'),
+											acc))),
+								rest);
+						default:
+							break _v0$2;
+					}
+				} else {
+					return _Utils_Tuple2(
+						$elm$core$String$fromList(
+							$elm$core$List$reverse(acc)),
+						_List_Nil);
+				}
+			}
+			var c = chars.a;
+			var rest = chars.b;
+			var $temp$chars = rest,
+				$temp$acc = A2($elm$core$List$cons, c, acc);
+			chars = $temp$chars;
+			acc = $temp$acc;
+			continue stringBody;
+		}
+	});
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$scan = F3(
+	function (expect, chars, acc) {
+		scan:
+		while (true) {
+			_v0$4:
+			while (true) {
+				if (!chars.b) {
+					return acc;
+				} else {
+					switch (chars.a.valueOf()) {
+						case '-':
+							if (chars.b.b && ('-' === chars.b.a.valueOf())) {
+								var _v1 = chars.b;
+								var rest = _v1.b;
+								var _v2 = A2(
+									$jxxcarlson$xmarkdown_compiler$Highlight$Lean$spanChars,
+									function (c) {
+										return !_Utils_eq(
+											c,
+											_Utils_chr('\n'));
+									},
+									rest);
+								var body = _v2.a;
+								var rest2 = _v2.b;
+								var $temp$expect = $jxxcarlson$xmarkdown_compiler$Highlight$Lean$NoName,
+									$temp$chars = rest2,
+									$temp$acc = A2(
+									$elm$core$List$cons,
+									_Utils_Tuple2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$Comment, '--' + body),
+									acc);
+								expect = $temp$expect;
+								chars = $temp$chars;
+								acc = $temp$acc;
+								continue scan;
+							} else {
+								break _v0$4;
+							}
+						case '/':
+							if (chars.b.b && ('-' === chars.b.a.valueOf())) {
+								var _v3 = chars.b;
+								var rest = _v3.b;
+								var _v4 = A3($jxxcarlson$xmarkdown_compiler$Highlight$Lean$blockComment, 1, rest, _List_Nil);
+								var body = _v4.a;
+								var rest2 = _v4.b;
+								var $temp$expect = $jxxcarlson$xmarkdown_compiler$Highlight$Lean$NoName,
+									$temp$chars = rest2,
+									$temp$acc = A2(
+									$elm$core$List$cons,
+									_Utils_Tuple2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$Comment, '/-' + body),
+									acc);
+								expect = $temp$expect;
+								chars = $temp$chars;
+								acc = $temp$acc;
+								continue scan;
+							} else {
+								break _v0$4;
+							}
+						case '"':
+							var rest = chars.b;
+							var _v5 = A2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$stringBody, rest, _List_Nil);
+							var body = _v5.a;
+							var rest2 = _v5.b;
+							var $temp$expect = $jxxcarlson$xmarkdown_compiler$Highlight$Lean$NoName,
+								$temp$chars = rest2,
+								$temp$acc = A2(
+								$elm$core$List$cons,
+								_Utils_Tuple2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$Str, '\u0022' + body),
+								acc);
+							expect = $temp$expect;
+							chars = $temp$chars;
+							acc = $temp$acc;
+							continue scan;
+						default:
+							break _v0$4;
+					}
+				}
+			}
+			var c = chars.a;
+			var rest = chars.b;
+			if ($jxxcarlson$xmarkdown_compiler$Highlight$Lean$isSpace(c)) {
+				var _v6 = A2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$spanChars, $jxxcarlson$xmarkdown_compiler$Highlight$Lean$isSpace, chars);
+				var spaces = _v6.a;
+				var rest2 = _v6.b;
+				var $temp$expect = expect,
+					$temp$chars = rest2,
+					$temp$acc = A2(
+					$elm$core$List$cons,
+					_Utils_Tuple2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$Plain, spaces),
+					acc);
+				expect = $temp$expect;
+				chars = $temp$chars;
+				acc = $temp$acc;
+				continue scan;
+			} else {
+				if (_Utils_eq(
+					c,
+					_Utils_chr('λ'))) {
+					var $temp$expect = $jxxcarlson$xmarkdown_compiler$Highlight$Lean$NoName,
+						$temp$chars = rest,
+						$temp$acc = A2(
+						$elm$core$List$cons,
+						_Utils_Tuple2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$Keyword, 'λ'),
+						acc);
+					expect = $temp$expect;
+					chars = $temp$chars;
+					acc = $temp$acc;
+					continue scan;
+				} else {
+					if (_Utils_eq(
+						c,
+						_Utils_chr('#')) && $jxxcarlson$xmarkdown_compiler$Highlight$Lean$startsIdentifier(rest)) {
+						var _v7 = $jxxcarlson$xmarkdown_compiler$Highlight$Lean$identifier(rest);
+						var name = _v7.a;
+						var rest2 = _v7.b;
+						var $temp$expect = $jxxcarlson$xmarkdown_compiler$Highlight$Lean$NoName,
+							$temp$chars = rest2,
+							$temp$acc = A2(
+							$elm$core$List$cons,
+							_Utils_Tuple2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$Keyword, '#' + name),
+							acc);
+						expect = $temp$expect;
+						chars = $temp$chars;
+						acc = $temp$acc;
+						continue scan;
+					} else {
+						if ($elm$core$Char$isDigit(c)) {
+							var _v8 = A2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$number, chars, _List_Nil);
+							var digits = _v8.a;
+							var rest2 = _v8.b;
+							var $temp$expect = $jxxcarlson$xmarkdown_compiler$Highlight$Lean$NoName,
+								$temp$chars = rest2,
+								$temp$acc = A2(
+								$elm$core$List$cons,
+								_Utils_Tuple2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$Number, digits),
+								acc);
+							expect = $temp$expect;
+							chars = $temp$chars;
+							acc = $temp$acc;
+							continue scan;
+						} else {
+							if ($jxxcarlson$xmarkdown_compiler$Highlight$Lean$isIdStart(c)) {
+								var _v9 = $jxxcarlson$xmarkdown_compiler$Highlight$Lean$identifier(chars);
+								var name = _v9.a;
+								var rest2 = _v9.b;
+								if (A2($elm$core$List$member, name, $jxxcarlson$xmarkdown_compiler$Highlight$Lean$keywords)) {
+									var $temp$expect = A2($elm$core$List$member, name, $jxxcarlson$xmarkdown_compiler$Highlight$Lean$declarationKeywords) ? $jxxcarlson$xmarkdown_compiler$Highlight$Lean$DeclName : $jxxcarlson$xmarkdown_compiler$Highlight$Lean$NoName,
+										$temp$chars = rest2,
+										$temp$acc = A2(
+										$elm$core$List$cons,
+										_Utils_Tuple2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$Keyword, name),
+										acc);
+									expect = $temp$expect;
+									chars = $temp$chars;
+									acc = $temp$acc;
+									continue scan;
+								} else {
+									if (expect.$ === 'DeclName') {
+										var $temp$expect = $jxxcarlson$xmarkdown_compiler$Highlight$Lean$NoName,
+											$temp$chars = rest2,
+											$temp$acc = A2(
+											$elm$core$List$cons,
+											_Utils_Tuple2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$Definition, name),
+											acc);
+										expect = $temp$expect;
+										chars = $temp$chars;
+										acc = $temp$acc;
+										continue scan;
+									} else {
+										var $temp$expect = $jxxcarlson$xmarkdown_compiler$Highlight$Lean$NoName,
+											$temp$chars = rest2,
+											$temp$acc = A2(
+											$elm$core$List$cons,
+											_Utils_Tuple2($jxxcarlson$xmarkdown_compiler$Highlight$Lean$Plain, name),
+											acc);
+										expect = $temp$expect;
+										chars = $temp$chars;
+										acc = $temp$acc;
+										continue scan;
+									}
+								}
+							} else {
+								if (A2(
+									$elm$core$List$member,
+									c,
+									_List_fromArray(
+										[
+											_Utils_chr('('),
+											_Utils_chr('{'),
+											_Utils_chr('['),
+											_Utils_chr('⦃')
+										]))) {
+									var acc1 = A2(
+										$elm$core$List$cons,
+										_Utils_Tuple2(
+											$jxxcarlson$xmarkdown_compiler$Highlight$Lean$Plain,
+											$elm$core$String$fromChar(c)),
+										acc);
+									var _v11 = $jxxcarlson$xmarkdown_compiler$Highlight$Lean$binder(rest);
+									if (_v11.$ === 'Just') {
+										var _v12 = _v11.a;
+										var names = _v12.a;
+										var rest2 = _v12.b;
+										var $temp$expect = $jxxcarlson$xmarkdown_compiler$Highlight$Lean$NoName,
+											$temp$chars = rest2,
+											$temp$acc = A3($elm$core$List$foldl, $elm$core$List$cons, acc1, names);
+										expect = $temp$expect;
+										chars = $temp$chars;
+										acc = $temp$acc;
+										continue scan;
+									} else {
+										var $temp$expect = $jxxcarlson$xmarkdown_compiler$Highlight$Lean$NoName,
+											$temp$chars = rest,
+											$temp$acc = acc1;
+										expect = $temp$expect;
+										chars = $temp$chars;
+										acc = $temp$acc;
+										continue scan;
+									}
+								} else {
+									var $temp$expect = $jxxcarlson$xmarkdown_compiler$Highlight$Lean$NoName,
+										$temp$chars = rest,
+										$temp$acc = A2(
+										$elm$core$List$cons,
+										_Utils_Tuple2(
+											$jxxcarlson$xmarkdown_compiler$Highlight$Lean$Plain,
+											$elm$core$String$fromChar(c)),
+										acc);
+									expect = $temp$expect;
+									chars = $temp$chars;
+									acc = $temp$acc;
+									continue scan;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	});
+var $jxxcarlson$xmarkdown_compiler$Highlight$Lean$tokens = function (source) {
+	return $jxxcarlson$xmarkdown_compiler$Highlight$Lean$mergePlain(
+		$elm$core$List$reverse(
+			A3(
+				$jxxcarlson$xmarkdown_compiler$Highlight$Lean$scan,
+				$jxxcarlson$xmarkdown_compiler$Highlight$Lean$NoName,
+				$elm$core$String$toList(source),
+				_List_Nil)));
+};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$highlight = F2(
+	function (language, code) {
+		highlight:
+		while (true) {
+			var _v0 = A2(
+				$elm$core$Maybe$map,
+				A2($elm$core$Basics$composeR, $elm$core$String$toLower, $elm$core$String$trim),
+				language);
+			if (_v0.$ === 'Just') {
+				switch (_v0.a) {
+					case 'lean':
+						return $elm$core$Maybe$Just(
+							$jxxcarlson$xmarkdown_compiler$Highlight$Code$splitLines(
+								A2(
+									$elm$core$List$map,
+									$elm$core$Tuple$mapFirst($jxxcarlson$xmarkdown_compiler$Highlight$Code$fromLean),
+									$jxxcarlson$xmarkdown_compiler$Highlight$Lean$tokens(code))));
+					case 'lean4':
+						var $temp$language = $elm$core$Maybe$Just('lean'),
+							$temp$code = code;
+						language = $temp$language;
+						code = $temp$code;
+						continue highlight;
+					default:
+						var lang = _v0.a;
+						return A2(
+							$elm$core$Maybe$map,
+							A2(
+								$elm$core$Basics$composeR,
+								$pablohirafuji$elm_syntax_highlight$SyntaxHighlight$toCustom($jxxcarlson$xmarkdown_compiler$Highlight$Code$libraryTransform),
+								$elm$core$List$map(
+									A2(
+										$elm$core$Basics$composeR,
+										$elm$core$List$map(
+											$elm$core$Tuple$mapSecond(
+												A2($elm$core$String$replace, '\u000A', ''))),
+										$elm$core$List$filter(
+											function (_v1) {
+												var text = _v1.b;
+												return text !== '';
+											})))),
+							A2(
+								$elm$core$Maybe$andThen,
+								function (parse) {
+									return $elm$core$Result$toMaybe(
+										parse(code));
+								},
+								$jxxcarlson$xmarkdown_compiler$Highlight$Code$libraryParser(lang)));
+				}
+			} else {
+				return $elm$core$Maybe$Nothing;
+			}
+		}
+	});
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$className = function (kind) {
+	switch (kind.$) {
+		case 'Plain':
+			return 'plain';
+		case 'Comment':
+			return 'comment';
+		case 'Keyword':
+			return 'keyword';
+		case 'Definition':
+			return 'definition';
+		case 'Parameter':
+			return 'parameter';
+		case 'Type':
+			return 'type';
+		case 'Function':
+			return 'function';
+		case 'Str':
+			return 'string';
+		default:
+			return 'number';
+	}
+};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$isItalic = function (kind) {
+	return _Utils_eq(kind, $jxxcarlson$xmarkdown_compiler$Highlight$Code$Comment);
+};
+var $jxxcarlson$xmarkdown_compiler$LaTeX$Block$highlightedToken = function (_v0) {
+	var kind = _v0.a;
+	var text = _v0.b;
+	var escaped = $elm$core$String$concat(
+		A2(
+			$elm$core$List$map,
+			function (c) {
+				switch (c.valueOf()) {
+					case '\\':
+						return '\u005Ctextbackslash{}';
+					case '{':
+						return '\u005C{';
+					case '}':
+						return '\u005C}';
+					default:
+						return $elm$core$String$fromChar(c);
+				}
+			},
+			$elm$core$String$toList(text)));
+	var colored = '\u005Ctextcolor{xmhl' + ($jxxcarlson$xmarkdown_compiler$Highlight$Code$className(kind) + ('}{' + (escaped + '}')));
+	return (_Utils_eq(kind, $jxxcarlson$xmarkdown_compiler$Highlight$Code$Plain) || ($elm$core$String$trim(text) === '')) ? escaped : ($jxxcarlson$xmarkdown_compiler$Highlight$Code$isItalic(kind) ? ('\u005Ctextit{' + (colored + '}')) : colored);
+};
 var $jxxcarlson$xmarkdown_compiler$LaTeX$Block$horizontalRule = '\u005Cnoindent\u005Crule{\u005Clinewidth}{0.4pt}';
 var $jxxcarlson$xmarkdown_compiler$LaTeX$Block$inlineBody = function (block) {
 	var _v0 = block.body;
@@ -9445,15 +16345,6 @@ var $jxxcarlson$xmarkdown_compiler$LaTeX$Block$quotation = function (block) {
 		return $jxxcarlson$xmarkdown_compiler$LaTeX$Escape$text(str);
 	}
 };
-var $elm$core$Maybe$andThen = F2(
-	function (callback, maybeValue) {
-		if (maybeValue.$ === 'Just') {
-			var value = maybeValue.a;
-			return callback(value);
-		} else {
-			return $elm$core$Maybe$Nothing;
-		}
-	});
 var $jxxcarlson$xmarkdown_compiler$LaTeX$Inline$NoFloats = {$: 'NoFloats'};
 var $jxxcarlson$xmarkdown_compiler$LaTeX$Inline$exportExprsNoFloats = $jxxcarlson$xmarkdown_compiler$LaTeX$Inline$exportWith($jxxcarlson$xmarkdown_compiler$LaTeX$Inline$NoFloats);
 var $jxxcarlson$xmarkdown_compiler$LaTeX$Block$noFloatsBody = function (block) {
@@ -9634,10 +16525,6 @@ var $elmcraft$core_extra$List$Extra$dropWhileRight = F2(
 			_List_Nil,
 			ls);
 	});
-var $elm$core$Tuple$pair = F2(
-	function (a, b) {
-		return _Utils_Tuple2(a, b);
-	});
 var $jxxcarlson$xmarkdown_compiler$LaTeX$Block$verse = function (block) {
 	var toLine = function (expr) {
 		if (expr.$ === 'ExprList') {
@@ -9804,7 +16691,28 @@ var $jxxcarlson$xmarkdown_compiler$LaTeX$Block$exportBlock = function (block) {
 					var _v2 = block.body;
 					if (_v2.$ === 'Left') {
 						var str = _v2.a;
-						return A2($jxxcarlson$xmarkdown_compiler$LaTeX$Block$environment, 'verbatim', str);
+						var _v3 = A2(
+							$jxxcarlson$xmarkdown_compiler$Highlight$Code$highlight,
+							$elm$core$List$head(block.args),
+							str);
+						if (_v3.$ === 'Just') {
+							var lines = _v3.a;
+							return A2(
+								$jxxcarlson$xmarkdown_compiler$LaTeX$Block$environment,
+								'alltt',
+								A2(
+									$elm$core$String$join,
+									'\u000A',
+									A2(
+										$elm$core$List$map,
+										A2(
+											$elm$core$Basics$composeR,
+											$elm$core$List$map($jxxcarlson$xmarkdown_compiler$LaTeX$Block$highlightedToken),
+											$elm$core$String$concat),
+										lines)));
+						} else {
+							return A2($jxxcarlson$xmarkdown_compiler$LaTeX$Block$environment, 'verbatim', str);
+						}
 					} else {
 						return A2($jxxcarlson$xmarkdown_compiler$LaTeX$Block$environment, 'verbatim', '');
 					}
@@ -9814,17 +16722,6 @@ var $jxxcarlson$xmarkdown_compiler$LaTeX$Block$exportBlock = function (block) {
 			}
 	}
 };
-var $elm$core$List$filter = F2(
-	function (isGood, list) {
-		return A3(
-			$elm$core$List$foldr,
-			F2(
-				function (x, xs) {
-					return isGood(x) ? A2($elm$core$List$cons, x, xs) : xs;
-				}),
-			_List_Nil,
-			list);
-	});
 var $jxxcarlson$xmarkdown_compiler$LaTeX$Block$Items = F2(
 	function (a, b) {
 		return {$: 'Items', a: a, b: b};
@@ -10171,7 +17068,6 @@ var $elm$core$Maybe$map2 = F3(
 var $elm$core$Elm$JsArray$push = _JsArray_push;
 var $elm$core$Bitwise$shiftRightZfBy = _Bitwise_shiftRightZfBy;
 var $elm$core$Array$bitMask = 4294967295 >>> (32 - $elm$core$Array$shiftStep);
-var $elm$core$Basics$ge = _Utils_ge;
 var $elm$core$Elm$JsArray$singleton = _JsArray_singleton;
 var $elm$core$Elm$JsArray$unsafeGet = _JsArray_unsafeGet;
 var $elm$core$Elm$JsArray$unsafeSet = _JsArray_unsafeSet;
@@ -10808,12 +17704,9 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Block$PrimitiveBlock$addCurrentLine2 =
 				});
 		}
 	});
-var $elm$parser$Parser$chompWhile = $elm$parser$Parser$Advanced$chompWhile;
 var $elm$parser$Parser$getOffset = $elm$parser$Parser$Advanced$getOffset;
 var $elm$parser$Parser$getSource = $elm$parser$Parser$Advanced$getSource;
-var $elm$parser$Parser$ignorer = $elm$parser$Parser$Advanced$ignorer;
 var $elm$parser$Parser$keeper = $elm$parser$Parser$Advanced$keeper;
-var $elm$parser$Parser$succeed = $elm$parser$Parser$Advanced$succeed;
 var $jxxcarlson$xmarkdown_compiler$Parser$Block$Line$prefixParser = F2(
 	function (position, lineNumber) {
 		return A2(
@@ -10855,25 +17748,6 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Block$Line$prefixParser = F2(
 							}))),
 				$elm$parser$Parser$getOffset),
 			$elm$parser$Parser$getSource);
-	});
-var $elm$parser$Parser$DeadEnd = F3(
-	function (row, col, problem) {
-		return {col: col, problem: problem, row: row};
-	});
-var $elm$parser$Parser$problemToDeadEnd = function (p) {
-	return A3($elm$parser$Parser$DeadEnd, p.row, p.col, p.problem);
-};
-var $elm$parser$Parser$run = F2(
-	function (parser, source) {
-		var _v0 = A2($elm$parser$Parser$Advanced$run, parser, source);
-		if (_v0.$ === 'Ok') {
-			var a = _v0.a;
-			return $elm$core$Result$Ok(a);
-		} else {
-			var problems = _v0.a;
-			return $elm$core$Result$Err(
-				A2($elm$core$List$map, $elm$parser$Parser$problemToDeadEnd, problems));
-		}
 	});
 var $jxxcarlson$xmarkdown_compiler$Parser$Block$Line$classify = F3(
 	function (position, lineNumber, str) {
@@ -11116,19 +17990,13 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Block$PrimitiveBlock$finalize = functi
 			block,
 			{args: args, body: content, meta: newMeta, properties: properties}));
 };
-var $elm$regex$Regex$Match = F4(
-	function (match, index, number, submatches) {
-		return {index: index, match: match, number: number, submatches: submatches};
-	});
 var $elm$regex$Regex$find = _Regex_findAtMost(_Regex_infinity);
-var $elm$regex$Regex$fromStringWith = _Regex_fromStringWith;
 var $elm$regex$Regex$fromString = function (string) {
 	return A2(
 		$elm$regex$Regex$fromStringWith,
 		{caseInsensitive: false, multiline: false},
 		string);
 };
-var $elm$regex$Regex$never = _Regex_never;
 var $jxxcarlson$xmarkdown_compiler$Parser$Block$PrimitiveBlock$sectionRegex = A2(
 	$elm$core$Maybe$withDefault,
 	$elm$regex$Regex$never,
@@ -11795,7 +18663,6 @@ var $jxxcarlson$xmarkdown_compiler$Parser$Block$PrimitiveBlock$findTitlePrefix =
 				},
 				A2($elm$regex$Regex$find, $jxxcarlson$xmarkdown_compiler$Parser$Block$PrimitiveBlock$titleRegex, string))));
 };
-var $elm$regex$Regex$contains = _Regex_contains;
 var $jxxcarlson$xmarkdown_compiler$Parser$Block$PrimitiveBlock$horizontalRuleRegex = A2(
 	$elm$core$Maybe$withDefault,
 	$elm$regex$Regex$never,
@@ -15683,6 +22550,64 @@ var $jxxcarlson$xmarkdown_compiler$LaTeX$Preamble$fonts = _Utils_ap(
 			$jxxcarlson$xmarkdown_compiler$LaTeX$Preamble$fallbackFonts),
 		_List_fromArray(
 			['\u005Cdirectlua{luaotfload.add_fallback(\u0022xmfallback\u0022, {\u005Cxmfallbacks})}', '\u005Csetmainfont{Latin Modern Roman}[RawFeature={fallback=xmfallback}]', '\u005Csetsansfont{Latin Modern Sans}[RawFeature={fallback=xmfallback}]', '\u005Csetmonofont{Latin Modern Mono}[RawFeature={fallback=xmfallback}]'])));
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$color = F2(
+	function (theme, kind) {
+		if (theme.$ === 'Light') {
+			switch (kind.$) {
+				case 'Plain':
+					return '#383a42';
+				case 'Comment':
+					return '#a0a1a7';
+				case 'Keyword':
+					return '#a626a4';
+				case 'Definition':
+					return '#c45f00';
+				case 'Parameter':
+					return '#c45f00';
+				case 'Type':
+					return '#c18401';
+				case 'Function':
+					return '#4078f2';
+				case 'Str':
+					return '#50a14f';
+				default:
+					return '#986801';
+			}
+		} else {
+			switch (kind.$) {
+				case 'Plain':
+					return '#dcdfe4';
+				case 'Comment':
+					return '#8b919c';
+				case 'Keyword':
+					return '#c678dd';
+				case 'Definition':
+					return '#e5a15d';
+				case 'Parameter':
+					return '#e5a15d';
+				case 'Type':
+					return '#e5c07b';
+				case 'Function':
+					return '#61afef';
+				case 'Str':
+					return '#98c379';
+				default:
+					return '#d19a66';
+			}
+		}
+	});
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$kinds = _List_fromArray(
+	[$jxxcarlson$xmarkdown_compiler$Highlight$Code$Plain, $jxxcarlson$xmarkdown_compiler$Highlight$Code$Comment, $jxxcarlson$xmarkdown_compiler$Highlight$Code$Keyword, $jxxcarlson$xmarkdown_compiler$Highlight$Code$Definition, $jxxcarlson$xmarkdown_compiler$Highlight$Code$Parameter, $jxxcarlson$xmarkdown_compiler$Highlight$Code$Type, $jxxcarlson$xmarkdown_compiler$Highlight$Code$Function, $jxxcarlson$xmarkdown_compiler$Highlight$Code$Str, $jxxcarlson$xmarkdown_compiler$Highlight$Code$Number]);
+var $jxxcarlson$xmarkdown_compiler$LaTeX$Preamble$highlightColors = A2(
+	$elm$core$List$map,
+	function (kind) {
+		return '\u005Cdefinecolor{xmhl' + ($jxxcarlson$xmarkdown_compiler$Highlight$Code$className(kind) + ('}{HTML}{' + ($elm$core$String$toUpper(
+			A2(
+				$elm$core$String$dropLeft,
+				1,
+				A2($jxxcarlson$xmarkdown_compiler$Highlight$Code$color, $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light, kind))) + '}')));
+	},
+	$jxxcarlson$xmarkdown_compiler$Highlight$Code$kinds);
 var $jxxcarlson$xmarkdown_compiler$LaTeX$Preamble$provide = F2(
 	function (name, body) {
 		return '\u005Cprovidecommand{\u005C' + (name + ('}{' + (body + '}')));
@@ -15862,6 +22787,15 @@ var $jxxcarlson$xmarkdown_compiler$LaTeX$Preamble$make = function (body) {
 					uses('\u005Cincludegraphics'),
 					_List_fromArray(
 						['\u005Cusepackage{graphicx}'])),
+					A2(
+					optional,
+					uses('\u005Cbegin{alltt}'),
+					_List_fromArray(
+						['\u005Cusepackage{alltt}'])),
+					A2(
+					optional,
+					uses('\u005Ctextcolor{xmhl'),
+					A2($elm$core$List$cons, '\u005Cusepackage{xcolor}', $jxxcarlson$xmarkdown_compiler$LaTeX$Preamble$highlightColors)),
 					A2(
 					optional,
 					uses('\u005Chref'),
@@ -16308,6 +23242,15 @@ var $jxxcarlson$xmarkdown_compiler$HTML$Block$array = function (block) {
 						$elm$core$String$lines(source)))))) : $elm$core$String$concat(block.args);
 	return A2($jxxcarlson$xmarkdown_compiler$HTML$Inline$math, $jxxcarlson$xmarkdown_compiler$HTML$Inline$DisplayMath, '\u005Cbegin{array}{' + (columns + ('}\u000A' + (source + '\u000A\u005Cend{array}'))));
 };
+var $jxxcarlson$xmarkdown_compiler$HTML$Block$highlightedToken = function (_v0) {
+	var kind = _v0.a;
+	var text = _v0.b;
+	if (kind.$ === 'Plain') {
+		return $jxxcarlson$xmarkdown_compiler$HTML$Escape$text(text);
+	} else {
+		return '<span class=\u0022xm-hl-' + ($jxxcarlson$xmarkdown_compiler$Highlight$Code$className(kind) + ('\u0022>' + ($jxxcarlson$xmarkdown_compiler$HTML$Escape$text(text) + '</span>')));
+	}
+};
 var $jxxcarlson$xmarkdown_compiler$HTML$Block$verbatimBody = function (block) {
 	var _v0 = block.body;
 	if (_v0.$ === 'Left') {
@@ -16320,16 +23263,37 @@ var $jxxcarlson$xmarkdown_compiler$HTML$Block$verbatimBody = function (block) {
 	}
 };
 var $jxxcarlson$xmarkdown_compiler$HTML$Block$code = function (block) {
-	var language = function () {
-		var _v0 = block.args;
-		if (_v0.b) {
-			var lang = _v0.a;
-			return ' class=\u0022language-' + ($jxxcarlson$xmarkdown_compiler$HTML$Escape$attribute(lang) + '\u0022');
+	var language = $elm$core$List$head(block.args);
+	var body = function () {
+		var _v1 = _Utils_Tuple2(block.body, language);
+		if ((_v1.a.$ === 'Left') && (_v1.b.$ === 'Just')) {
+			var str = _v1.a.a;
+			var _v2 = A2($jxxcarlson$xmarkdown_compiler$Highlight$Code$highlight, language, str);
+			if (_v2.$ === 'Just') {
+				var lines = _v2.a;
+				return A2(
+					$elm$core$String$join,
+					'\u000A',
+					A2(
+						$elm$core$List$map,
+						A2(
+							$elm$core$Basics$composeR,
+							$elm$core$List$map($jxxcarlson$xmarkdown_compiler$HTML$Block$highlightedToken),
+							$elm$core$String$concat),
+						lines));
+			} else {
+				return $jxxcarlson$xmarkdown_compiler$HTML$Block$verbatimBody(block);
+			}
 		} else {
-			return '';
+			return $jxxcarlson$xmarkdown_compiler$HTML$Block$verbatimBody(block);
 		}
 	}();
-	return '<pre class=\u0022xm-code\u0022><code' + (language + ('>' + ($jxxcarlson$xmarkdown_compiler$HTML$Block$verbatimBody(block) + '</code></pre>')));
+	if (language.$ === 'Just') {
+		var lang = language.a;
+		return '<div class=\u0022xm-code-block\u0022><div class=\u0022xm-code-label\u0022>' + ($jxxcarlson$xmarkdown_compiler$HTML$Escape$text(lang) + ('</div><pre class=\u0022xm-code\u0022><code class=\u0022language-' + ($jxxcarlson$xmarkdown_compiler$HTML$Escape$attribute(lang) + ('\u0022>' + (body + '</code></pre></div>')))));
+	} else {
+		return '<pre class=\u0022xm-code\u0022><code>' + (body + '</code></pre>');
+	}
 };
 var $jxxcarlson$xmarkdown_compiler$HTML$Block$itemsAtLevel = F3(
 	function (kind, base, items) {
@@ -16954,11 +23918,74 @@ var $jxxcarlson$xmarkdown_compiler$HTML$Export$body = F3(
 					['<div class=\u0022xm-layout\u0022>', article, nav, '</div>']));
 		}
 	});
+var $jxxcarlson$xmarkdown_compiler$HTML$Style$highlightRule = function (kind) {
+	return '.xm-hl-' + ($jxxcarlson$xmarkdown_compiler$Highlight$Code$className(kind) + (' { color: ' + (A2($jxxcarlson$xmarkdown_compiler$Highlight$Code$color, $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light, kind) + (($jxxcarlson$xmarkdown_compiler$Highlight$Code$isItalic(kind) ? '; font-style: italic' : '') + '; }'))));
+};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$labelColor = function (theme) {
+	if (theme.$ === 'Light') {
+		return '#57606a';
+	} else {
+		return '#c9ccd1';
+	}
+};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$panelBackground = function (theme) {
+	if (theme.$ === 'Light') {
+		return '#f6f8fa';
+	} else {
+		return '#2b2d31';
+	}
+};
+var $jxxcarlson$xmarkdown_compiler$Highlight$Code$panelBorder = function (theme) {
+	if (theme.$ === 'Light') {
+		return '#e1e4e8';
+	} else {
+		return '#3a3d42';
+	}
+};
 var $jxxcarlson$xmarkdown_compiler$HTML$Style$defaultCss = A2(
 	$elm$core$String$join,
 	'\u000A',
-	_List_fromArray(
-		['body { margin: 0; padding: 2rem 1rem; background: #fff; color: #222; font-family: Georgia, \u0022Times New Roman\u0022, serif; font-size: 18px; line-height: 1.55; }', '.xm-document { max-width: 42rem; margin: 0 auto; }', '.xm-title-block { margin-bottom: 2rem; }', '.xm-title { margin-bottom: 0.25rem; }', '.xm-authors, .xm-date { margin: 0.25rem 0; color: #555; }', '.xm-layout { display: grid; grid-template-columns: minmax(0, 42rem) 16rem; gap: 3rem; justify-content: center; align-items: start; }', '.xm-layout .xm-document { margin: 0; }', '.xm-toc { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: 0.9em; }', '@media (max-width: 900px) { .xm-layout { display: flex; flex-direction: column; gap: 0; } .xm-toc { order: -1; position: static; max-height: none; margin-bottom: 2rem; } }', '.xm-toc ul { list-style: none; padding-left: 0; margin: 0.2rem 0; }', '.xm-toc li { padding-left: 1.25rem; text-indent: -1.25rem; }', '.xm-toc a { text-decoration: none; }', '.xm-section-number { margin-right: 0.25em; }', '.xm-quotation { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid #ccc; color: #444; }', '.xm-verse { margin: 1rem 0 1rem 1.5rem; }', '.xm-verse-line { white-space: pre-wrap; }', '.xm-verse-blank { height: 1em; }', '.xm-figure { margin: 1.5rem 0; text-align: center; }', '.xm-figure img, img.xm-image { max-width: 100%; height: auto; }', '.xm-figure figcaption { font-size: 0.9em; color: #555; }', '.xm-table { border-collapse: collapse; margin: 1rem 0; }', '.xm-table th, .xm-table td { border: 1px solid #ccc; padding: 0.3rem 0.6rem; }', '.xm-code { background: #f5f5f5; padding: 0.75rem; overflow-x: auto; font-size: 0.85em; }', 'code { font-family: Menlo, Consolas, monospace; }', 'div.xm-math { overflow-x: auto; }', '.xm-block { margin: 1rem 0; }', '.xm-unsupported { color: #888; }', '.xm-error { color: #b30000; }', 'hr.xm-hrule { border: none; border-top: 1px solid #ccc; margin: 2rem 0; }']));
+	_Utils_ap(
+		_List_fromArray(
+			[
+				'body { margin: 0; padding: 2rem 1rem; background: #fff; color: #222; font-family: Georgia, \u0022Times New Roman\u0022, serif; font-size: 18px; line-height: 1.55; }',
+				'.xm-document { max-width: 42rem; margin: 0 auto; }',
+				'.xm-title-block { margin-bottom: 2rem; }',
+				'.xm-title { margin-bottom: 0.25rem; }',
+				'.xm-authors, .xm-date { margin: 0.25rem 0; color: #555; }',
+				'.xm-layout { display: grid; grid-template-columns: minmax(0, 42rem) 16rem; gap: 3rem; justify-content: center; align-items: start; }',
+				'.xm-layout .xm-document { margin: 0; }',
+				'.xm-toc { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: 0.9em; }',
+				'@media (max-width: 900px) { .xm-layout { display: flex; flex-direction: column; gap: 0; } .xm-toc { order: -1; position: static; max-height: none; margin-bottom: 2rem; } }',
+				'.xm-toc ul { list-style: none; padding-left: 0; margin: 0.2rem 0; }',
+				'.xm-toc li { padding-left: 1.25rem; text-indent: -1.25rem; }',
+				'.xm-toc a { text-decoration: none; }',
+				'.xm-section-number { margin-right: 0.25em; }',
+				'.xm-quotation { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid #ccc; color: #444; }',
+				'.xm-verse { margin: 1rem 0 1rem 1.5rem; }',
+				'.xm-verse-line { white-space: pre-wrap; }',
+				'.xm-verse-blank { height: 1em; }',
+				'.xm-figure { margin: 1.5rem 0; text-align: center; }',
+				'.xm-figure img, img.xm-image { max-width: 100%; height: auto; }',
+				'.xm-figure figcaption { font-size: 0.9em; color: #555; }',
+				'.xm-table { border-collapse: collapse; margin: 1rem 0; }',
+				'.xm-table th, .xm-table td { border: 1px solid #ccc; padding: 0.3rem 0.6rem; }',
+				'.xm-code { background: ' + ($jxxcarlson$xmarkdown_compiler$Highlight$Code$panelBackground($jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light) + ('; border: 1px solid ' + ($jxxcarlson$xmarkdown_compiler$Highlight$Code$panelBorder($jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light) + ('; border-radius: 8px; color: ' + (A2($jxxcarlson$xmarkdown_compiler$Highlight$Code$color, $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light, $jxxcarlson$xmarkdown_compiler$Highlight$Code$Plain) + '; padding: 0.75rem 1rem; overflow-x: auto; font-size: 0.85em; }'))))),
+				'.xm-code-block { margin: 1rem 0; background: ' + ($jxxcarlson$xmarkdown_compiler$Highlight$Code$panelBackground($jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light) + ('; border: 1px solid ' + ($jxxcarlson$xmarkdown_compiler$Highlight$Code$panelBorder($jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light) + '; border-radius: 8px; padding: 0.75rem 1rem; }'))),
+				'.xm-code-block .xm-code { margin: 0; padding: 0; border: none; background: none; }',
+				'.xm-code-label { color: ' + ($jxxcarlson$xmarkdown_compiler$Highlight$Code$labelColor($jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light) + '; font-family: system-ui, sans-serif; font-size: 0.8em; margin-bottom: 0.5rem; }'),
+				'code { font-family: Menlo, Consolas, monospace; }'
+			]),
+		_Utils_ap(
+			A2(
+				$elm$core$List$map,
+				$jxxcarlson$xmarkdown_compiler$HTML$Style$highlightRule,
+				A2(
+					$elm$core$List$filter,
+					$elm$core$Basics$neq($jxxcarlson$xmarkdown_compiler$Highlight$Code$Plain),
+					$jxxcarlson$xmarkdown_compiler$Highlight$Code$kinds)),
+			_List_fromArray(
+				['div.xm-math { overflow-x: auto; }', '.xm-block { margin: 1rem 0; }', '.xm-unsupported { color: #888; }', '.xm-error { color: #b30000; }', 'hr.xm-hrule { border: none; border-top: 1px solid #ccc; margin: 2rem 0; }']))));
 var $jxxcarlson$xmarkdown_compiler$XMarkdown$AST$forest = function (_v0) {
 	var f = _v0.a;
 	return f;
@@ -17073,14 +24100,6 @@ var $jxxcarlson$xmarkdown_compiler$HTML$Export$labelBlock = F2(
 		} else {
 			return _Utils_Tuple2(current, block);
 		}
-	});
-var $elm$core$Tuple$mapSecond = F2(
-	function (func, _v0) {
-		var x = _v0.a;
-		var y = _v0.b;
-		return _Utils_Tuple2(
-			x,
-			func(y));
 	});
 var $jxxcarlson$xmarkdown_compiler$HTML$Export$mapForestWithState = F3(
 	function (f, state, trees) {
@@ -18829,7 +25848,6 @@ var $justinmimbs$date$Date$formatWithTokens = F3(
 var $justinmimbs$date$Pattern$Literal = function (a) {
 	return {$: 'Literal', a: a};
 };
-var $elm$parser$Parser$andThen = $elm$parser$Parser$Advanced$andThen;
 var $elm$parser$Parser$Expecting = function (a) {
 	return {$: 'Expecting', a: a};
 };
@@ -18848,21 +25866,10 @@ var $justinmimbs$date$Pattern$escapedQuote = A2(
 	$elm$parser$Parser$succeed(
 		$justinmimbs$date$Pattern$Literal('\u0027')),
 	$elm$parser$Parser$token('\u0027\u0027'));
-var $elm$parser$Parser$UnexpectedChar = {$: 'UnexpectedChar'};
-var $elm$parser$Parser$chompIf = function (isGood) {
-	return A2($elm$parser$Parser$Advanced$chompIf, isGood, $elm$parser$Parser$UnexpectedChar);
-};
 var $justinmimbs$date$Pattern$Field = F2(
 	function (a, b) {
 		return {$: 'Field', a: a, b: b};
 	});
-var $elm$parser$Parser$Problem = function (a) {
-	return {$: 'Problem', a: a};
-};
-var $elm$parser$Parser$problem = function (msg) {
-	return $elm$parser$Parser$Advanced$problem(
-		$elm$parser$Parser$Problem(msg));
-};
 var $justinmimbs$date$Pattern$fieldRepeats = function (str) {
 	var _v0 = $elm$core$String$toList(str);
 	if (_v0.b && (!_v0.b.b)) {
@@ -18886,7 +25893,6 @@ var $justinmimbs$date$Pattern$fieldRepeats = function (str) {
 		return $elm$parser$Parser$problem('expected exactly one char');
 	}
 };
-var $elm$parser$Parser$getChompedString = $elm$parser$Parser$Advanced$getChompedString;
 var $justinmimbs$date$Pattern$field = A2(
 	$elm$parser$Parser$andThen,
 	$justinmimbs$date$Pattern$fieldRepeats,
@@ -18918,7 +25924,6 @@ var $justinmimbs$date$Pattern$isLiteralChar = function (_char) {
 		_char,
 		_Utils_chr('\''))) && (!$elm$core$Char$isAlpha(_char));
 };
-var $elm$parser$Parser$map = $elm$parser$Parser$Advanced$map;
 var $justinmimbs$date$Pattern$literal = A2(
 	$elm$parser$Parser$map,
 	$justinmimbs$date$Pattern$Literal,
@@ -18930,9 +25935,6 @@ var $justinmimbs$date$Pattern$literal = A2(
 				$elm$parser$Parser$succeed(_Utils_Tuple0),
 				$elm$parser$Parser$chompIf($justinmimbs$date$Pattern$isLiteralChar)),
 			$elm$parser$Parser$chompWhile($justinmimbs$date$Pattern$isLiteralChar))));
-var $elm$parser$Parser$oneOf = $elm$parser$Parser$Advanced$oneOf;
-var $elm$parser$Parser$ExpectingEnd = {$: 'ExpectingEnd'};
-var $elm$parser$Parser$end = $elm$parser$Parser$Advanced$end($elm$parser$Parser$ExpectingEnd);
 var $justinmimbs$date$Pattern$quotedHelp = function (result) {
 	return $elm$parser$Parser$oneOf(
 		_List_fromArray(
@@ -22678,7 +29680,50 @@ var $jxxcarlson$xmarkdown_compiler$Render$Math$displayedMath = F3(
 					]),
 				_Utils_ap($jxxcarlson$xmarkdown_compiler$Render$Math$displayLayout, attrs)));
 	});
+var $elm$core$List$intersperse = F2(
+	function (sep, xs) {
+		if (!xs.b) {
+			return _List_Nil;
+		} else {
+			var hd = xs.a;
+			var tl = xs.b;
+			var step = F2(
+				function (x, rest) {
+					return A2(
+						$elm$core$List$cons,
+						sep,
+						A2($elm$core$List$cons, x, rest));
+				});
+			var spersed = A3($elm$core$List$foldr, step, _List_Nil, tl);
+			return A2($elm$core$List$cons, hd, spersed);
+		}
+	});
 var $elm$html$Html$pre = _VirtualDom_node('pre');
+var $jxxcarlson$xmarkdown_compiler$Render$VerbatimBlock$token = F2(
+	function (theme, _v0) {
+		var kind = _v0.a;
+		var text = _v0.b;
+		if (kind.$ === 'Plain') {
+			return $elm$html$Html$text(text);
+		} else {
+			return A2(
+				$elm$html$Html$span,
+				A2(
+					$elm$core$List$cons,
+					A2(
+						$elm$html$Html$Attributes$style,
+						'color',
+						A2($jxxcarlson$xmarkdown_compiler$Highlight$Code$color, theme, kind)),
+					$jxxcarlson$xmarkdown_compiler$Highlight$Code$isItalic(kind) ? _List_fromArray(
+						[
+							A2($elm$html$Html$Attributes$style, 'font-style', 'italic')
+						]) : _List_Nil),
+				_List_fromArray(
+					[
+						$elm$html$Html$text(text)
+					]));
+		}
+	});
 var $jxxcarlson$xmarkdown_compiler$Render$VerbatimBlock$render = F4(
 	function (count, settings, attrs, block) {
 		var _v0 = block.body;
@@ -22700,46 +29745,109 @@ var $jxxcarlson$xmarkdown_compiler$Render$VerbatimBlock$render = F4(
 								body: $toastal$either$Either$Left(str)
 							}));
 				} else {
+					var theme = settings.theme;
+					var language = $elm$core$List$head(block.args);
+					var label = function () {
+						if (language.$ === 'Just') {
+							var lang = language.a;
+							return _List_fromArray(
+								[
+									A2(
+									$elm$html$Html$div,
+									_List_fromArray(
+										[
+											A2(
+											$elm$html$Html$Attributes$style,
+											'color',
+											$jxxcarlson$xmarkdown_compiler$Highlight$Code$labelColor(theme)),
+											A2($elm$html$Html$Attributes$style, 'font-size', '0.85em'),
+											A2($elm$html$Html$Attributes$style, 'margin-bottom', '8px')
+										]),
+									_List_fromArray(
+										[
+											$elm$html$Html$text(lang)
+										]))
+								]);
+						} else {
+							return _List_Nil;
+						}
+					}();
 					var indentPx = $elm$core$String$fromInt(settings.leftIndentation) + 'px';
+					var content = function () {
+						var _v2 = A2($jxxcarlson$xmarkdown_compiler$Highlight$Code$highlight, language, str);
+						if (_v2.$ === 'Just') {
+							var lines = _v2.a;
+							return $elm$core$List$concat(
+								A2(
+									$elm$core$List$intersperse,
+									_List_fromArray(
+										[
+											$elm$html$Html$text('\u000A')
+										]),
+									A2(
+										$elm$core$List$map,
+										$elm$core$List$map(
+											$jxxcarlson$xmarkdown_compiler$Render$VerbatimBlock$token(theme)),
+										lines)));
+						} else {
+							return _List_fromArray(
+								[
+									$elm$html$Html$text(str)
+								]);
+						}
+					}();
 					var blockId = 'e-' + ($elm$core$String$fromInt(block.meta.lineNumber) + ('.' + $elm$core$String$fromInt(count)));
 					return A2(
 						$elm$html$Html$div,
 						_List_fromArray(
 							[
 								A2($elm$html$Html$Attributes$style, 'margin-left', indentPx),
-								A2($elm$html$Html$Attributes$style, 'margin-bottom', '18px')
-							]),
-						_List_fromArray(
-							[
+								A2($elm$html$Html$Attributes$style, 'margin-bottom', '18px'),
 								A2(
-								$elm$html$Html$pre,
-								_Utils_ap(
-									_List_fromArray(
-										[
-											$elm$html$Html$Attributes$id(blockId),
-											A2(
-											$elm$html$Html$Attributes$attribute,
-											'data-line-number',
-											$elm$core$String$fromInt(block.meta.lineNumber)),
-											A2($elm$html$Html$Attributes$style, 'padding-left', '0'),
-											A2($elm$html$Html$Attributes$style, 'margin', '0'),
-											A2($elm$html$Html$Attributes$style, 'overflow-x', 'auto'),
-											A2($elm$html$Html$Attributes$style, 'font-size', '0.9em'),
-											$jxxcarlson$xmarkdown_compiler$Render$Helper$codeFont
-										]),
-									attrs),
-								_List_fromArray(
-									[
-										A2(
-										$elm$html$Html$code,
-										_List_fromArray(
-											[$jxxcarlson$xmarkdown_compiler$Render$Helper$codeFont]),
+								$elm$html$Html$Attributes$style,
+								'background',
+								$jxxcarlson$xmarkdown_compiler$Highlight$Code$panelBackground(theme)),
+								A2(
+								$elm$html$Html$Attributes$style,
+								'border',
+								'1px solid ' + $jxxcarlson$xmarkdown_compiler$Highlight$Code$panelBorder(theme)),
+								A2($elm$html$Html$Attributes$style, 'border-radius', '8px'),
+								A2($elm$html$Html$Attributes$style, 'padding', '12px 16px')
+							]),
+						_Utils_ap(
+							label,
+							_List_fromArray(
+								[
+									A2(
+									$elm$html$Html$pre,
+									_Utils_ap(
 										_List_fromArray(
 											[
-												$elm$html$Html$text(str)
-											]))
-									]))
-							]));
+												$elm$html$Html$Attributes$id(blockId),
+												A2(
+												$elm$html$Html$Attributes$attribute,
+												'data-line-number',
+												$elm$core$String$fromInt(block.meta.lineNumber)),
+												A2($elm$html$Html$Attributes$style, 'padding', '0'),
+												A2($elm$html$Html$Attributes$style, 'margin', '0'),
+												A2(
+												$elm$html$Html$Attributes$style,
+												'color',
+												A2($jxxcarlson$xmarkdown_compiler$Highlight$Code$color, theme, $jxxcarlson$xmarkdown_compiler$Highlight$Code$Plain)),
+												A2($elm$html$Html$Attributes$style, 'overflow-x', 'auto'),
+												A2($elm$html$Html$Attributes$style, 'font-size', '0.9em'),
+												$jxxcarlson$xmarkdown_compiler$Render$Helper$codeFont
+											]),
+										attrs),
+									_List_fromArray(
+										[
+											A2(
+											$elm$html$Html$code,
+											_List_fromArray(
+												[$jxxcarlson$xmarkdown_compiler$Render$Helper$codeFont]),
+											content)
+										]))
+								])));
 				}
 			} else {
 				return $elm$html$Html$text('');

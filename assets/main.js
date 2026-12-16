@@ -5661,25 +5661,27 @@ var $elm$core$Task$perform = F2(
 var $elm$browser$Browser$element = _Browser_element;
 var $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light = {$: 'Light'};
 var $author$project$Main$Web = {$: 'Web'};
+var $elm$core$Platform$Cmd$batch = _Platform_batch;
 var $elm$json$Json$Decode$decodeValue = _Json_run;
 var $elm$core$Dict$RBEmpty_elm_builtin = {$: 'RBEmpty_elm_builtin'};
 var $elm$core$Dict$empty = $elm$core$Dict$RBEmpty_elm_builtin;
 var $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$defaultCompilerParameters = {backgroundColor: 'rgba(255, 255, 255, 1.0)', data: $elm$core$Dict$empty, docWidth: 500, editCount: 0, fontSize: 16, highlightColor: 'rgba(200, 200, 255, 0.4)', interBlockSpacing: 0, lineHeight: 1.5, numberToLevel: 0, paddingAboveHeadings: 10, scale: 1, selectedId: '', selectedSlug: $elm$core$Maybe$Nothing, theme: $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light, windowWidth: 500};
 var $jxxcarlson$xmarkdown_compiler$XMarkdown$API$defaultCompilerParameters = $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$defaultCompilerParameters;
 var $author$project$Main$dividerW = 16;
+var $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Dark = {$: 'Dark'};
 var $author$project$Main$Desktop = {$: 'Desktop'};
-var $author$project$Main$Flags = F3(
-	function (window, platform, pdfExport) {
-		return {pdfExport: pdfExport, platform: platform, window: window};
+var $author$project$Main$Flags = F4(
+	function (window, platform, pdfExport, theme) {
+		return {pdfExport: pdfExport, platform: platform, theme: theme, window: window};
 	});
 var $elm$json$Json$Decode$bool = _Json_decodeBool;
 var $elm$json$Json$Decode$field = _Json_decodeField;
 var $elm$json$Json$Decode$int = _Json_decodeInt;
-var $elm$json$Json$Decode$map3 = _Json_map3;
+var $elm$json$Json$Decode$map4 = _Json_map4;
 var $elm$json$Json$Decode$oneOf = _Json_oneOf;
 var $elm$json$Json$Decode$string = _Json_decodeString;
-var $author$project$Main$flagsDecoder = A4(
-	$elm$json$Json$Decode$map3,
+var $author$project$Main$flagsDecoder = A5(
+	$elm$json$Json$Decode$map4,
 	$author$project$Main$Flags,
 	A2(
 		$elm$json$Json$Decode$field,
@@ -5708,6 +5710,17 @@ var $author$project$Main$flagsDecoder = A4(
 			[
 				A2($elm$json$Json$Decode$field, 'pdfExport', $elm$json$Json$Decode$bool),
 				$elm$json$Json$Decode$succeed(true)
+			])),
+	$elm$json$Json$Decode$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$json$Json$Decode$map,
+				function (t) {
+					return (t === 'dark') ? $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Dark : $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light;
+				},
+				A2($elm$json$Json$Decode$field, 'theme', $elm$json$Json$Decode$string)),
+				$elm$json$Json$Decode$succeed($jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light)
 			])));
 var $author$project$Main$initialTocW = 200;
 var $author$project$Main$minEditorW = 200;
@@ -5715,6 +5728,140 @@ var $author$project$Main$pagePad = 16;
 var $elm$json$Json$Encode$string = _Json_wrap;
 var $author$project$Ports$setEditorHighlightColor = _Platform_outgoingPort('setEditorHighlightColor', $elm$json$Json$Encode$string);
 var $author$project$Data$XMarkdown$text = '\u000A\u000A\u000A# Sample Document\u000A\u000AXMarkdown is a version of Markdown which handles mathematical text.  This and other features are described below. See also [this online version](https://xmarkdowndemo.netlify.app/).\u000A\u000ATo understand how any piece of rendered text is constructed, click on it to see the corresponding source text.\u000A\u000AFeel free to add to or edit this text. Your changes will not be saved. Refresh your browser to return to the original text.\u000A\u000A# Math\u000A\u000AXMarkdown handles both inline and displayed mathematical text, e.g., $a^2 + b^2 = c^2$\u000Aand\u000A\u000A$$\u000Acos(x) = sum_{n=0}^infty (-1)^n frac(x^{2n},(2n)!)\u000A$$\u000A\u000AHere is the source text: `$a^2 + b^2 = c^2$` for inline formulas and\u000A\u000A```\u000A$$\u000Acos(x) = sum_{n=0}^infty (-1)^n frac(x^{2n},(2n)!)\u000A$$\u000A```\u000A\u000Afor displayed formulas. The source text looks like TeX but without most of the backslashes and curly braces that are customary.  This is [ETeX](https://package.elm-lang.org/packages/jxxcarlson/etex/latest/), an Elm package which implements this simplified syntax.  You may also use regular TeX:\u000A\u000A```\u000A$$\u000A\u005Ccos{x} = \u005Csum_{n=0}^\u005Cinfty(-1)^n \u005Cfrac{x^{2n}}{(2n)!}\u000A$$\u000A```\u000A\u000AIn ETeX curly braces are used for grouping.\u000A\u000A\u000A# Images\u000A\u000A![European Robin — click to open in new tab width:400](https://fathersonbirding.com/wp-content/uploads/2020/01/European-Robin-Amsterdam-2019_12_282743-1536x1238.jpg)\u000A\u000AThe syntax for images is\u000A\u000A```\u000A[CAPTION width:WIDTH_IN_PIXELS](URL)\u000A```\u000A\u000AThe phrase `width:WIDTH_IN_PIXELS` is optional.\u000A\u000A# Itemized Lists\u000A\u000A## Ordinary\u000A\u000Ablah blah blah blah blah blah blah blah blah \u000A\u000A- Fruits\u000A\u000A  - Oranges\u000A\u000A  - Apples\u000A\u000A    - Green\u000A\u000A    - Red\u000A\u000A      - Yada\u000A\u000A      - Mada \u000A\u000Ablah blah blah blah blah blah blah blah \u000A\u000A## Numbered\u000A\u000Ablah blah blah blah blah blah blah blah blah blah \u000A\u000A. Vegetables\u000A\u000A  . Green Beans\u000A\u000A  . Brocolli\u000A\u000A    . US\u000A\u000A    . Mexican\u000A\u000Ablah blah blah blah blah blah blah blah \u000A\u000A# Compact Lists\u000A\u000A\u000A## Ordinary\u000A\u000A\u000Ablah blah blah blah blah blah blah blah blah \u000A\u000A- Apples\u000A  - YOLO $= y^2$\u000A    - MOV $c^2$\u000A    - Green\u000A    - Red\u000A\u000A      - Yada\u000A      - Mada \u000A\u000Ablah blah blah blah blah blah blah blah \u000A\u000A## Numbered\u000A\u000A\u000Ablah blah blah blah blah blah blah blah blah \u000A\u000A. Apples\u000A\u000A. Oranges\u000A\u000A. Pears\u000A\u000A  . Red\u000A\u000A  . Green\u000A\u000Ablah blah blah blah blah blah blah blah blah \u000A\u000A. Vegetables\u000A  . Green Beans\u000A  . Brocolli\u000A    . US\u000A    . Mexican\u000A\u000Ablah blah blah blah blah blah blah blah blah \u000A\u000A# Indentation\u000A\u000AOranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges \u000A\u000A  Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges \u000A\u000A    Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges Oranges\u000A  \u000A# Tables\u000A\u000AXMarkdown provides for Github-style tables.  These tables may contain mathematical text.\u000A\u000A**Ages, Occupations, and Favorite Formulas**\u000A\u000A| Name  | Age | Occupation  | F.F.|\u000A|:-------|----:|:-------------|-----:|\u000A| Alice |  28 | *Engineer*    | $n!$ |\u000A| Bob   |  34 | *Musician*    | $3:2$ |\u000A| Carol |  41 | *Mathematician* | $sqrt(2 + \u005Csqrt5)$\u000A\u000A# Real-time Rendering\u000A\u000AXMarkdown provides for real-time rendering: the rendered text is updated as you type. Try it with this document. (Your edits will not be saved: refresh the browswer to return to the original.)\u000A\u000A# Synchronization\u000A\u000AXMarkdown can synchronize source and rendered text:\u000A\u000A- Click on a piece of rendered text. The corresponding piece of source text will be highlighted and scrolled into view.\u000A\u000A- Select a piece of of rendered text and type cmd-S. (S for sync). The block of rendered text will be highlighted and scrolled into view.\u000A\u000A# Section Numbering\u000A\u000AThe default is for sections not to be numbered. To automatically number sections, press the button \u0022Section numbering: No\u0022.  To return to the default press the same button, which now reads \u0022Section numbering: Yes\u0022\u000A\u000A# Table of Contents\u000A\u000AXMarkdown provides for an optional real-time active table of contents.  If you create, edit, or remove sections, these changes will be reflected immediately in the table of contents.  Click on an entry in the table of contents and the corresponding source and rendered text will be scrolled into view.\u000A\u000AAlso note the search and replace features of the editor. Type cmd-F to bring up the editor, ESC to dismiss it.\u000A\u000A*You can edit whatever you like in this document.  Your edits will not be saved.*\u000A\u000A# Blocks and Indentation\u000A\u000ASource text in XMarkdown is divided into blocks.  Here is an example\u000A\u000A```\u000A  # Introduction\u000A  \u000A  Cells are the fundamental units of life.\u000A  Every living organism, ..\u000A  \u000A  # The Discovery of Cells\u000A  \u000A  ## Robert Hooke and the First Observation\u000A  \u000A  In 1665, the English scientist Robert Hooke\u000A  examined a thin slice of cork with one of the first\u000A  compound microscopes ...\u000A  \u000A  ## Antoine van Leeuwenhoek\u000A  \u000A  A few years later, the Dutch scientist\u000A  Antoine van Leeuwenhoek built microscopes\u000A  of much higher quality ...\u000A```\u000A\u000A\u000A ';
+var $avh4$elm_color$Color$RgbaSpace = F4(
+	function (a, b, c, d) {
+		return {$: 'RgbaSpace', a: a, b: b, c: c, d: d};
+	});
+var $avh4$elm_color$Color$rgba = F4(
+	function (r, g, b, a) {
+		return A4($avh4$elm_color$Color$RgbaSpace, r, g, b, a);
+	});
+var $jxxcarlson$xmarkdown_compiler$Render$NewColor$blue300 = A4($avh4$elm_color$Color$rgba, 0.54, 0.71, 0.94, 1);
+var $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray200 = A4($avh4$elm_color$Color$rgba, 0.89, 0.89, 0.89, 1);
+var $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray400 = A4($avh4$elm_color$Color$rgba, 0.65, 0.65, 0.65, 1);
+var $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray700 = A4($avh4$elm_color$Color$rgba, 0.33, 0.35, 0.37, 1);
+var $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray800 = A4($avh4$elm_color$Color$rgba, 0.26, 0.28, 0.3, 1);
+var $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray900 = A4($avh4$elm_color$Color$rgba, 0.19, 0.21, 0.23, 1);
+var $jxxcarlson$xmarkdown_compiler$Render$NewColor$indigo500 = A4($avh4$elm_color$Color$rgba, 0.35, 0.38, 0.67, 1);
+var $avh4$elm_color$Color$lightBlue = A4($avh4$elm_color$Color$RgbaSpace, 114 / 255, 159 / 255, 207 / 255, 1.0);
+var $jxxcarlson$xmarkdown_compiler$Render$Theme$darkTheme = {
+	background: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray900,
+	border: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray700,
+	codeBackground: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray800,
+	codeText: $avh4$elm_color$Color$lightBlue,
+	highlight: $jxxcarlson$xmarkdown_compiler$Render$NewColor$indigo500,
+	indentGuide: A4($avh4$elm_color$Color$rgba, 0.95, 0.45, 0.1, 1.0),
+	link: $jxxcarlson$xmarkdown_compiler$Render$NewColor$blue300,
+	offsetBackground: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray900,
+	offsetText: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray400,
+	text: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray200
+};
+var $jxxcarlson$xmarkdown_compiler$Render$NewColor$blue700 = A4($avh4$elm_color$Color$rgba, 0.0, 0.2, 1.0, 1);
+var $jxxcarlson$xmarkdown_compiler$Render$NewColor$blueDark = A4($avh4$elm_color$Color$rgba, 0.0, 0.0, 0.3, 1);
+var $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray300 = A4($avh4$elm_color$Color$rgba, 0.82, 0.82, 0.82, 1);
+var $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray950 = A4($avh4$elm_color$Color$rgba, 0.09, 0.11, 0.13, 1);
+var $jxxcarlson$xmarkdown_compiler$Render$NewColor$indigo200 = A4($avh4$elm_color$Color$rgba, 0.82, 0.84, 0.93, 1);
+var $avh4$elm_color$Color$rgb = F3(
+	function (r, g, b) {
+		return A4($avh4$elm_color$Color$RgbaSpace, r, g, b, 1.0);
+	});
+var $jxxcarlson$xmarkdown_compiler$Render$Theme$lightTheme = {
+	background: A4($avh4$elm_color$Color$rgba, 0.9, 0.9, 0.9, 1.0),
+	border: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray300,
+	codeBackground: A4($avh4$elm_color$Color$rgba, 0.9, 0.9, 0.94, 1),
+	codeText: $jxxcarlson$xmarkdown_compiler$Render$NewColor$blueDark,
+	highlight: $jxxcarlson$xmarkdown_compiler$Render$NewColor$indigo200,
+	indentGuide: A4($avh4$elm_color$Color$rgba, 0.1, 0.1, 0.45, 0.8),
+	link: $jxxcarlson$xmarkdown_compiler$Render$NewColor$blue700,
+	offsetBackground: A3($avh4$elm_color$Color$rgb, 1, 1, 1),
+	offsetText: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray950,
+	text: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray950
+};
+var $elm$json$Json$Encode$object = function (pairs) {
+	return _Json_wrap(
+		A3(
+			$elm$core$List$foldl,
+			F2(
+				function (_v0, obj) {
+					var k = _v0.a;
+					var v = _v0.b;
+					return A3(_Json_addField, k, v, obj);
+				}),
+			_Json_emptyObject(_Utils_Tuple0),
+			pairs));
+};
+var $author$project$Ports$setThemeColors = _Platform_outgoingPort(
+	'setThemeColors',
+	function ($) {
+		return $elm$json$Json$Encode$object(
+			_List_fromArray(
+				[
+					_Utils_Tuple2(
+					'bg',
+					$elm$json$Json$Encode$string($.bg)),
+					_Utils_Tuple2(
+					'fg',
+					$elm$json$Json$Encode$string($.fg)),
+					_Utils_Tuple2(
+					'indentGuide',
+					$elm$json$Json$Encode$string($.indentGuide)),
+					_Utils_Tuple2(
+					'theme',
+					$elm$json$Json$Encode$string($.theme))
+				]));
+	});
+var $elm$core$String$concat = function (strings) {
+	return A2($elm$core$String$join, '', strings);
+};
+var $elm$core$String$fromFloat = _String_fromNumber;
+var $elm$core$Basics$round = _Basics_round;
+var $avh4$elm_color$Color$toCssString = function (_v0) {
+	var r = _v0.a;
+	var g = _v0.b;
+	var b = _v0.c;
+	var a = _v0.d;
+	var roundTo = function (x) {
+		return $elm$core$Basics$round(x * 1000) / 1000;
+	};
+	var pct = function (x) {
+		return $elm$core$Basics$round(x * 10000) / 100;
+	};
+	return $elm$core$String$concat(
+		_List_fromArray(
+			[
+				'rgba(',
+				$elm$core$String$fromFloat(
+				pct(r)),
+				'%,',
+				$elm$core$String$fromFloat(
+				pct(g)),
+				'%,',
+				$elm$core$String$fromFloat(
+				pct(b)),
+				'%,',
+				$elm$core$String$fromFloat(
+				roundTo(a)),
+				')'
+			]));
+};
+var $author$project$Main$themeColors = function (theme) {
+	var _v0 = function () {
+		if (theme.$ === 'Light') {
+			return _Utils_Tuple2('light', $jxxcarlson$xmarkdown_compiler$Render$Theme$lightTheme);
+		} else {
+			return _Utils_Tuple2('dark', $jxxcarlson$xmarkdown_compiler$Render$Theme$darkTheme);
+		}
+	}();
+	var name = _v0.a;
+	var colors = _v0.b;
+	return $author$project$Ports$setThemeColors(
+		{
+			bg: $avh4$elm_color$Color$toCssString(colors.background),
+			fg: $avh4$elm_color$Color$toCssString(colors.text),
+			indentGuide: $avh4$elm_color$Color$toCssString(colors.indentGuide),
+			theme: name
+		});
+};
 var $elm$core$Result$withDefault = F2(
 	function (def, result) {
 		if (result.$ === 'Ok') {
@@ -5725,20 +5872,23 @@ var $elm$core$Result$withDefault = F2(
 		}
 	});
 var $author$project$Main$init = function (flagsValue) {
-	var params = $jxxcarlson$xmarkdown_compiler$XMarkdown$API$defaultCompilerParameters;
 	var flags = A2(
 		$elm$core$Result$withDefault,
 		{
 			pdfExport: true,
 			platform: $author$project$Main$Web,
+			theme: $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light,
 			window: {windowHeight: 800, windowWidth: 1200}
 		},
 		A2($elm$json$Json$Decode$decodeValue, $author$project$Main$flagsDecoder, flagsValue));
+	var params = _Utils_update(
+		$jxxcarlson$xmarkdown_compiler$XMarkdown$API$defaultCompilerParameters,
+		{theme: flags.theme});
 	return _Utils_Tuple2(
 		{
 			compilerParameters: params,
 			count: 0,
-			currentTheme: $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light,
+			currentTheme: flags.theme,
 			dialog: $elm$core$Maybe$Nothing,
 			dirty: false,
 			docVersion: 0,
@@ -5765,13 +5915,18 @@ var $author$project$Main$init = function (flagsValue) {
 			selectId: '@InitID',
 			sourceText: $author$project$Data$XMarkdown$text,
 			syncHighlight: $elm$core$Maybe$Nothing,
-			theme: $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light,
+			theme: flags.theme,
 			tick: 0,
 			tocWidth: $author$project$Main$initialTocW,
 			windowHeight: flags.window.windowHeight,
 			windowWidth: flags.window.windowWidth
 		},
-		$author$project$Ports$setEditorHighlightColor(params.highlightColor));
+		$elm$core$Platform$Cmd$batch(
+			_List_fromArray(
+				[
+					$author$project$Ports$setEditorHighlightColor(params.highlightColor),
+					$author$project$Main$themeColors(flags.theme)
+				])));
 };
 var $author$project$Main$DesktopCancelled = {$: 'DesktopCancelled'};
 var $author$project$Main$DragMove = function (a) {
@@ -5849,7 +6004,6 @@ var $author$project$Main$RecentFile = F2(
 	});
 var $elm$json$Json$Decode$andThen = _Json_andThen;
 var $elm$json$Json$Decode$list = _Json_decodeList;
-var $elm$json$Json$Decode$map4 = _Json_map4;
 var $elm$json$Json$Decode$maybe = function (decoder) {
 	return $elm$json$Json$Decode$oneOf(
 		_List_fromArray(
@@ -5981,6 +6135,7 @@ var $author$project$Main$OpenFileRequested = {$: 'OpenFileRequested'};
 var $author$project$Main$PrintRequested = {$: 'PrintRequested'};
 var $author$project$Main$ToggleEditor = {$: 'ToggleEditor'};
 var $elm$json$Json$Decode$fail = _Json_fail;
+var $elm$json$Json$Decode$map3 = _Json_map3;
 var $elm$core$Basics$not = _Basics_not;
 var $elm$core$String$toLower = _String_toLower;
 var $author$project$Main$keyDecoder = function (model) {
@@ -6554,7 +6709,6 @@ var $author$project$Main$subscriptions = function (model) {
 				$author$project$Main$keyDecoder(model))
 			]));
 };
-var $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Dark = {$: 'Dark'};
 var $author$project$Main$FileLoaded = function (a) {
 	return {$: 'FileLoaded', a: a};
 };
@@ -6587,19 +6741,6 @@ var $author$project$Main$autoSaves = function (model) {
 	return _Utils_eq(model.platform, $author$project$Main$Desktop) && (!_Utils_eq(model.filePath, $elm$core$Maybe$Nothing));
 };
 var $author$project$Ports$desktopRequest = _Platform_outgoingPort('desktopRequest', $elm$core$Basics$identity);
-var $elm$json$Json$Encode$object = function (pairs) {
-	return _Json_wrap(
-		A3(
-			$elm$core$List$foldl,
-			F2(
-				function (_v0, obj) {
-					var k = _v0.a;
-					var v = _v0.b;
-					return A3(_Json_addField, k, v, obj);
-				}),
-			_Json_emptyObject(_Utils_Tuple0),
-			pairs));
-};
 var $author$project$Main$desktopRequest = F2(
 	function (op, args) {
 		return $author$project$Ports$desktopRequest(
@@ -6632,7 +6773,6 @@ var $author$project$Main$desktopSave = F3(
 					]),
 				extra));
 	});
-var $elm$core$Platform$Cmd$batch = _Platform_batch;
 var $elm$core$Platform$Cmd$none = $elm$core$Platform$Cmd$batch(_List_Nil);
 var $author$project$Main$autoSave = function (model) {
 	var _v0 = _Utils_Tuple3(
@@ -6672,34 +6812,6 @@ var $author$project$Main$clampWidths = function (model) {
 			editorWidth: A3($elm$core$Basics$clamp, $author$project$Main$minEditorW, maxEditor, model.editorWidth),
 			tocWidth: tocWidth
 		});
-};
-var $avh4$elm_color$Color$RgbaSpace = F4(
-	function (a, b, c, d) {
-		return {$: 'RgbaSpace', a: a, b: b, c: c, d: d};
-	});
-var $avh4$elm_color$Color$rgba = F4(
-	function (r, g, b, a) {
-		return A4($avh4$elm_color$Color$RgbaSpace, r, g, b, a);
-	});
-var $jxxcarlson$xmarkdown_compiler$Render$NewColor$blue300 = A4($avh4$elm_color$Color$rgba, 0.54, 0.71, 0.94, 1);
-var $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray200 = A4($avh4$elm_color$Color$rgba, 0.89, 0.89, 0.89, 1);
-var $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray400 = A4($avh4$elm_color$Color$rgba, 0.65, 0.65, 0.65, 1);
-var $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray700 = A4($avh4$elm_color$Color$rgba, 0.33, 0.35, 0.37, 1);
-var $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray800 = A4($avh4$elm_color$Color$rgba, 0.26, 0.28, 0.3, 1);
-var $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray900 = A4($avh4$elm_color$Color$rgba, 0.19, 0.21, 0.23, 1);
-var $jxxcarlson$xmarkdown_compiler$Render$NewColor$indigo500 = A4($avh4$elm_color$Color$rgba, 0.35, 0.38, 0.67, 1);
-var $avh4$elm_color$Color$lightBlue = A4($avh4$elm_color$Color$RgbaSpace, 114 / 255, 159 / 255, 207 / 255, 1.0);
-var $jxxcarlson$xmarkdown_compiler$Render$Theme$darkTheme = {
-	background: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray900,
-	border: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray700,
-	codeBackground: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray800,
-	codeText: $avh4$elm_color$Color$lightBlue,
-	highlight: $jxxcarlson$xmarkdown_compiler$Render$NewColor$indigo500,
-	indentGuide: A4($avh4$elm_color$Color$rgba, 0.95, 0.45, 0.1, 1.0),
-	link: $jxxcarlson$xmarkdown_compiler$Render$NewColor$blue300,
-	offsetBackground: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray900,
-	offsetText: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray400,
-	text: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray200
 };
 var $elm$core$Maybe$map = F2(
 	function (f, maybe) {
@@ -6778,9 +6890,6 @@ var $jxxcarlson$xmarkdown_compiler$LaTeX$Block$environment = F2(
 	function (name, body) {
 		return '\u005Cbegin{' + (name + ('}\u000A' + (body + ('\u000A\u005Cend{' + (name + '}')))));
 	});
-var $elm$core$String$concat = function (strings) {
-	return A2($elm$core$String$join, '', strings);
-};
 var $elm$core$List$head = function (list) {
 	if (list.b) {
 		var x = list.a;
@@ -9148,12 +9257,10 @@ var $jxxcarlson$xmarkdown_compiler$LaTeX$Image$localPath = function (url) {
 	var extension = _v0.b;
 	return 'image/' + (((stem === '') ? 'image' : stem) + ('-' + ($jxxcarlson$xmarkdown_compiler$LaTeX$Image$hash(url) + extension)));
 };
-var $elm$core$String$fromFloat = _String_fromNumber;
 var $elm$core$Basics$min = F2(
 	function (x, y) {
 		return (_Utils_cmp(x, y) < 0) ? x : y;
 	});
-var $elm$core$Basics$round = _Basics_round;
 var $jxxcarlson$xmarkdown_compiler$LaTeX$Image$widthSpec = function (width) {
 	if (width.$ === 'Nothing') {
 		return '0.75\u005Ctextwidth';
@@ -26260,27 +26367,6 @@ var $author$project$Main$jumpToTopOfWithLineNumber = F2(
 						$author$project$Main$performScroll,
 						$elm$browser$Browser$Dom$getElement(elementId)))));
 	});
-var $jxxcarlson$xmarkdown_compiler$Render$NewColor$blue700 = A4($avh4$elm_color$Color$rgba, 0.0, 0.2, 1.0, 1);
-var $jxxcarlson$xmarkdown_compiler$Render$NewColor$blueDark = A4($avh4$elm_color$Color$rgba, 0.0, 0.0, 0.3, 1);
-var $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray300 = A4($avh4$elm_color$Color$rgba, 0.82, 0.82, 0.82, 1);
-var $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray950 = A4($avh4$elm_color$Color$rgba, 0.09, 0.11, 0.13, 1);
-var $jxxcarlson$xmarkdown_compiler$Render$NewColor$indigo200 = A4($avh4$elm_color$Color$rgba, 0.82, 0.84, 0.93, 1);
-var $avh4$elm_color$Color$rgb = F3(
-	function (r, g, b) {
-		return A4($avh4$elm_color$Color$RgbaSpace, r, g, b, 1.0);
-	});
-var $jxxcarlson$xmarkdown_compiler$Render$Theme$lightTheme = {
-	background: A4($avh4$elm_color$Color$rgba, 0.9, 0.9, 0.9, 1.0),
-	border: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray300,
-	codeBackground: A4($avh4$elm_color$Color$rgba, 0.9, 0.9, 0.94, 1),
-	codeText: $jxxcarlson$xmarkdown_compiler$Render$NewColor$blueDark,
-	highlight: $jxxcarlson$xmarkdown_compiler$Render$NewColor$indigo200,
-	indentGuide: A4($avh4$elm_color$Color$rgba, 0.1, 0.1, 0.45, 0.8),
-	link: $jxxcarlson$xmarkdown_compiler$Render$NewColor$blue700,
-	offsetBackground: A3($avh4$elm_color$Color$rgb, 1, 1, 1),
-	offsetText: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray950,
-	text: $jxxcarlson$xmarkdown_compiler$Render$NewColor$gray950
-};
 var $author$project$Main$loadDocument = F2(
 	function (content, model) {
 		return _Utils_update(
@@ -26756,52 +26842,6 @@ var $jxxcarlson$xmarkdown_compiler$XMarkdown$Compiler$searchBlocksContainingText
 				allBlocks));
 	});
 var $jxxcarlson$xmarkdown_compiler$XMarkdown$API$searchBlocksContainingText = $jxxcarlson$xmarkdown_compiler$XMarkdown$Compiler$searchBlocksContainingText;
-var $author$project$Ports$setThemeColors = _Platform_outgoingPort(
-	'setThemeColors',
-	function ($) {
-		return $elm$json$Json$Encode$object(
-			_List_fromArray(
-				[
-					_Utils_Tuple2(
-					'bg',
-					$elm$json$Json$Encode$string($.bg)),
-					_Utils_Tuple2(
-					'fg',
-					$elm$json$Json$Encode$string($.fg)),
-					_Utils_Tuple2(
-					'indentGuide',
-					$elm$json$Json$Encode$string($.indentGuide))
-				]));
-	});
-var $avh4$elm_color$Color$toCssString = function (_v0) {
-	var r = _v0.a;
-	var g = _v0.b;
-	var b = _v0.c;
-	var a = _v0.d;
-	var roundTo = function (x) {
-		return $elm$core$Basics$round(x * 1000) / 1000;
-	};
-	var pct = function (x) {
-		return $elm$core$Basics$round(x * 10000) / 100;
-	};
-	return $elm$core$String$concat(
-		_List_fromArray(
-			[
-				'rgba(',
-				$elm$core$String$fromFloat(
-				pct(r)),
-				'%,',
-				$elm$core$String$fromFloat(
-				pct(g)),
-				'%,',
-				$elm$core$String$fromFloat(
-				pct(b)),
-				'%,',
-				$elm$core$String$fromFloat(
-				roundTo(a)),
-				')'
-			]));
-};
 var $elm$file$File$toString = _File_toString;
 var $justinmimbs$date$Date$daysBeforeMonth = F2(
 	function (y, m) {
@@ -27642,8 +27682,8 @@ var $author$project$Main$update = F2(
 				case 'ToggleTheme':
 					var params = model.compilerParameters;
 					var newTheme = function () {
-						var _v27 = model.theme;
-						if (_v27.$ === 'Light') {
+						var _v26 = model.theme;
+						if (_v26.$ === 'Light') {
 							return $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Dark;
 						} else {
 							return $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light;
@@ -27652,24 +27692,11 @@ var $author$project$Main$update = F2(
 					var newParams = _Utils_update(
 						params,
 						{theme: newTheme});
-					var currentTheme = function () {
-						if (newTheme.$ === 'Light') {
-							return $jxxcarlson$xmarkdown_compiler$Render$Theme$lightTheme;
-						} else {
-							return $jxxcarlson$xmarkdown_compiler$Render$Theme$darkTheme;
-						}
-					}();
-					var themeCmd = $author$project$Ports$setThemeColors(
-						{
-							bg: $avh4$elm_color$Color$toCssString(currentTheme.background),
-							fg: $avh4$elm_color$Color$toCssString(currentTheme.text),
-							indentGuide: $avh4$elm_color$Color$toCssString(currentTheme.indentGuide)
-						});
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
 							{compilerParameters: newParams, theme: newTheme}),
-						themeCmd);
+						$author$project$Main$themeColors(newTheme));
 				case 'LRSync':
 					var searchText = msg.a;
 					var params = _Utils_update(
@@ -27716,9 +27743,9 @@ var $author$project$Main$update = F2(
 					}
 				default:
 					var msg_ = msg.a;
-					var _v29 = A2($jxxcarlson$xmarkdown_compiler$XMarkdown$API$fromMsgToSyncHighlight, model.tick + 1, msg_);
-					if (_v29.$ === 'Just') {
-						var h = _v29.a;
+					var _v28 = A2($jxxcarlson$xmarkdown_compiler$XMarkdown$API$fromMsgToSyncHighlight, model.tick + 1, msg_);
+					if (_v28.$ === 'Just') {
+						var h = _v28.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,

@@ -36,7 +36,9 @@
             },
             platform: window.__TAURI__ ? "desktop" : "web",
             // Export PDF needs lualatex: only the desktop app has it, not Netlify.
-            pdfExport: !!window.__TAURI__
+            pdfExport: !!window.__TAURI__,
+            // Light or dark, as the user last chose (see setThemeColors below).
+            theme: (function () { try { return localStorage.getItem("xmarkdown.theme"); } catch (e) { return null; } })()
         }
     });
     init(app);
@@ -83,6 +85,7 @@
         document.documentElement.style.setProperty('--cm-fg', colors.fg);
         document.documentElement.style.setProperty('--cm-bg', colors.bg);
         document.documentElement.style.setProperty('--cm-indent-guide', colors.indentGuide);
+        try { localStorage.setItem("xmarkdown.theme", colors.theme); } catch (e) {}
     });
 
 </script>

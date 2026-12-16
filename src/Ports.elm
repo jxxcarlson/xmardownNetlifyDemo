@@ -13,7 +13,10 @@ port injectHighlightCSS : String -> Cmd msg
 port setEditorHighlightColor : String -> Cmd msg
 
 
-port setThemeColors : { fg : String, bg : String, indentGuide : String } -> Cmd msg
+{-| The editor's colors for the theme `theme` ("light" or "dark"), which
+index.html also remembers in localStorage (the `theme` flag at startup).
+-}
+port setThemeColors : { theme : String, fg : String, bg : String, indentGuide : String } -> Cmd msg
 
 
 {-| Show the folder picker (assets/file-links.js). -}

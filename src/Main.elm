@@ -274,12 +274,12 @@ and passes false. Defaults to true.
 
 -}
 type alias Flags =
-    { window : { windowWidth : Int, windowHeight : Int }, platform : Platform, pdfExport : Bool }
+    { window : { windowWidth : Int, windowHeight : Int }, platform : Platform, pdfExport : Bool, theme : Theme }
 
 
 flagsDecoder : Decode.Decoder Flags
 flagsDecoder =
-    Decode.map3 Flags
+    Decode.map4 Flags
         (Decode.field "window"
             (Decode.map2 (\w h -> { windowWidth = w, windowHeight = h })
                 (Decode.field "windowWidth" Decode.int)
@@ -300,6 +300,19 @@ flagsDecoder =
             ]
         )
         (Decode.oneOf [ Decode.field "pdfExport" Decode.bool, Decode.succeed True ])
+        (Decode.oneOf
+            [ Decode.field "theme" Decode.string
+                |> Decode.map
+                    (\t ->
+                        if t == "dark" then
+                            Dark
+
+                        else
+                            Light
+                    )
+            , Decode.succeed Light
+            ]
+        )
 
 
 init : Decode.Value -> ( Model, Cmd Msg )
@@ -307,13 +320,13 @@ init flagsValue =
     let
         flags =
             Decode.decodeValue flagsDecoder flagsValue
-                |> Result.withDefault { window = { windowWidth = 1200, windowHeight = 800 }, platform = Web, pdfExport = True }
+                |> Result.withDefault { window = { windowWidth = 1200, windowHeight = 800 }, platform = Web, pdfExport = True, theme = Light }
 
         -- set initial compiler parameters here by
         -- modifying the defaultCompilerParameters, e.g.,
         -- params = { defaultCompilerParameters | numberToLevel = 3 }
         params =
-            defaultCompilerParameters
+            { defaultCompilerParameters | theme = flags.theme }
     in
     ( { initialText = Data.XMarkdown.text
       , sourceText = Data.XMarkdown.text
@@ -322,8 +335,8 @@ init flagsValue =
       , windowHeight = flags.window.windowHeight
       , selectId = "@InitID"
       , syncHighlight = Nothing
-      , theme = Light
-      , currentTheme = Light
+      , theme = flags.theme
+      , currentTheme = flags.theme
       , tick = 0
       , fileName = "untitled.md"
       , lrSyncMatches = []
@@ -350,8 +363,30 @@ init flagsValue =
       , pdfShown = Nothing
       , printStatus = Nothing
       }
-    , Ports.setEditorHighlightColor params.highlightColor
+    , Cmd.batch [ Ports.setEditorHighlightColor params.highlightColor, themeColors flags.theme ]
     )
+
+
+{-| Tell index.html the theme: it sets the editor's colors and remembers the
+theme for the next start.
+-}
+themeColors : Theme -> Cmd Msg
+themeColors theme =
+    let
+        ( name, colors ) =
+            case theme of
+                Light ->
+                    ( "light", lightTheme )
+
+                Dark ->
+                    ( "dark", darkTheme )
+    in
+    Ports.setThemeColors
+        { theme = name
+        , fg = colors.text |> Color.toCssString
+        , bg = colors.background |> Color.toCssString
+        , indentGuide = colors.indentGuide |> Color.toCssString
+        }
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
@@ -725,24 +760,9 @@ update msg model =
 
                 newParams =
                     { params | theme = newTheme }
-
-                currentTheme =
-                    case newTheme of
-                        Light ->
-                            lightTheme
-
-                        Dark ->
-                            darkTheme
-
-                themeCmd =
-                    Ports.setThemeColors
-                        { fg = currentTheme.text |> Color.toCssString
-                        , bg = currentTheme.background |> Color.toCssString
-                        , indentGuide = currentTheme.indentGuide |> Color.toCssString
-                        }
             in
             ( { model | theme = newTheme, compilerParameters = newParams }
-            , themeCmd
+            , themeColors newTheme
             )
 
         LRSync searchText ->

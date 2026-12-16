@@ -16,6 +16,7 @@
     <script src="main.js"></script>
     <script src="file-links.js"></script>
     <script src="desktop.js"></script>
+    <script src="browser-files.js"></script>
     <script src="pdf-export.js"></script>
 
 </head>
@@ -37,6 +38,9 @@
             platform: window.__TAURI__ ? "desktop" : "web",
             // Export PDF needs lualatex: only the desktop app has it, not Netlify.
             pdfExport: !!window.__TAURI__,
+            // How File > Open/Save work: native (desktop.js), the browser's
+            // file access in Chrome/Edge (browser-files.js), or downloads.
+            fileAccess: window.__TAURI__ ? "native" : (window.showOpenFilePicker ? "browser" : "download"),
             // Light or dark, as the user last chose (see setThemeColors below).
             theme: (function () { try { return localStorage.getItem("xmarkdown.theme"); } catch (e) { return null; } })()
         }
@@ -44,6 +48,7 @@
     init(app);
     initFileLinks(app);
     initDesktop(app);
+    initBrowserFiles(app);
     initPdfExport(app);
 
     // Listen for LR sync events from the editor

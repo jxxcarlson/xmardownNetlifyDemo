@@ -33,7 +33,7 @@
 // "xm-open". Otherwise the most recent file is reopened at startup (if it
 // still exists).
 //
-// The last 10 files opened or created (most recent first) are kept in
+// The last 15 files opened or created (most recent first) are kept in
 // localStorage and sent to Elm as recent { files: [{ path, title? }] } for the
 // Recent menu: at startup and whenever the list changes. `title` is the
 // document's %title line, read when the file is opened or saved.
@@ -87,7 +87,7 @@ function initDesktop(app) {
     const RECENT_FILES = "xmarkdown.recentFiles";
     // Before the Recent menu only the last file was kept, under this key.
     const LAST_FILE = "xmarkdown.lastFile";
-    const MAX_RECENT = 10;
+    const MAX_RECENT = 15;
 
     // [{ path, title? }]. Entries saved before titles were kept are bare paths.
     function recentFiles() {

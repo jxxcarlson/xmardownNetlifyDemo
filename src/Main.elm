@@ -143,6 +143,7 @@ type alias Model =
     , recentFiles : List RecentFile
     , dialog : Maybe FileNameDialog
     , platform : Platform
+    , fileAccess : FileAccess
     , filePath : Maybe String
     , folderPath : Maybe String
     , dirty : Bool
@@ -171,9 +172,10 @@ type Menu
 
 
 {-| A file in the Recent menu; `title` is from its `%title` line, if any.
+`name` is given for browser files, whose `path` is only an id.
 -}
 type alias RecentFile =
-    { path : String, title : Maybe String }
+    { path : String, name : Maybe String, title : Maybe String }
 
 
 {-| Web: the browser app (Open via file picker, Save downloads).
@@ -182,6 +184,21 @@ Desktop: the Tauri app (assets/desktop.js does native dialogs and file I/O).
 type Platform
     = Web
     | Desktop
+
+
+{-| How File > Open, Save, Save As and New work, and whether there is a
+Recent menu and auto-save:
+
+  - NativeFiles: the desktop app (assets/desktop.js).
+  - BrowserFiles: Chrome or Edge, with the File System Access API
+    (assets/browser-files.js); files are read and written in place.
+  - Downloads: other browsers; Open uses the file picker, Save downloads.
+
+-}
+type FileAccess
+    = NativeFiles
+    | BrowserFiles
+    | Downloads
 
 
 {-| Replies from assets/desktop.js on the `desktopResponse` port.
@@ -274,12 +291,12 @@ and passes false. Defaults to true.
 
 -}
 type alias Flags =
-    { window : { windowWidth : Int, windowHeight : Int }, platform : Platform, pdfExport : Bool, theme : Theme }
+    { window : { windowWidth : Int, windowHeight : Int }, platform : Platform, pdfExport : Bool, theme : Theme, fileAccess : FileAccess }
 
 
 flagsDecoder : Decode.Decoder Flags
 flagsDecoder =
-    Decode.map4 Flags
+    Decode.map5 Flags
         (Decode.field "window"
             (Decode.map2 (\w h -> { windowWidth = w, windowHeight = h })
                 (Decode.field "windowWidth" Decode.int)
@@ -313,6 +330,23 @@ flagsDecoder =
             , Decode.succeed Light
             ]
         )
+        (Decode.oneOf
+            [ Decode.field "fileAccess" Decode.string
+                |> Decode.map
+                    (\a ->
+                        case a of
+                            "native" ->
+                                NativeFiles
+
+                            "browser" ->
+                                BrowserFiles
+
+                            _ ->
+                                Downloads
+                    )
+            , Decode.succeed Downloads
+            ]
+        )
 
 
 init : Decode.Value -> ( Model, Cmd Msg )
@@ -320,7 +354,7 @@ init flagsValue =
     let
         flags =
             Decode.decodeValue flagsDecoder flagsValue
-                |> Result.withDefault { window = { windowWidth = 1200, windowHeight = 800 }, platform = Web, pdfExport = True, theme = Light }
+                |> Result.withDefault { window = { windowWidth = 1200, windowHeight = 800 }, platform = Web, pdfExport = True, theme = Light, fileAccess = Downloads }
 
         -- set initial compiler parameters here by
         -- modifying the defaultCompilerParameters, e.g.,
@@ -354,6 +388,7 @@ init flagsValue =
       , recentFiles = []
       , dialog = Nothing
       , platform = flags.platform
+      , fileAccess = flags.fileAccess
       , filePath = Nothing
       , folderPath = Nothing
       , dirty = False
@@ -448,12 +483,12 @@ update msg model =
                 ( model, Cmd.none )
 
         OpenFileRequested ->
-            case model.platform of
-                Desktop ->
-                    ( model, desktopRequest "open" [] )
-
-                Web ->
+            case model.fileAccess of
+                Downloads ->
                     ( model, File.Select.file [ "text/markdown", "text/plain", ".md" ] FileSelected )
+
+                _ ->
+                    ( model, desktopRequest "open" [] )
 
         FileSelected file ->
             ( { model | fileName = File.name file }, Task.perform FileLoaded (File.toString file) )
@@ -533,15 +568,15 @@ update msg model =
                     ( { model | notice = Just (name ++ " was not found in " ++ folderName ++ ".") }, Cmd.none )
 
         SaveRequested ->
-            case ( model.platform, model.filePath ) of
-                ( Desktop, Just path ) ->
+            case ( model.fileAccess, model.filePath ) of
+                ( Downloads, _ ) ->
+                    ( { model | dirty = False }, saveFile model )
+
+                ( _, Just path ) ->
                     ( model, desktopSave path model [] )
 
-                ( Desktop, Nothing ) ->
+                ( _, Nothing ) ->
                     ( model, desktopSaveAs model )
-
-                ( Web, _ ) ->
-                    ( { model | dirty = False }, saveFile model )
 
         -- Tidy the source (see Normalize), then save.
         NormalizeRequested ->
@@ -574,10 +609,14 @@ update msg model =
             in
             ( headed, scheduleAutoSave headed )
 
-        -- Desktop: the native save dialog picks the new file's name and folder.
+        -- Desktop and browser files: the save dialog picks the new file's name
+        -- and folder.
         NewRequested ->
-            case model.platform of
-                Desktop ->
+            case model.fileAccess of
+                Downloads ->
+                    openDialog NewFileDialog "untitled.md" model
+
+                _ ->
                     ( model
                     , desktopRequest "new"
                         [ ( "folder", model.folderPath |> Maybe.map Encode.string |> Maybe.withDefault Encode.null )
@@ -585,16 +624,13 @@ update msg model =
                         ]
                     )
 
-                Web ->
-                    openDialog NewFileDialog "untitled.md" model
-
         SaveAsRequested ->
-            case model.platform of
-                Desktop ->
-                    ( model, desktopSaveAs model )
-
-                Web ->
+            case model.fileAccess of
+                Downloads ->
                     openDialog SaveAsDialog model.fileName model
+
+                _ ->
+                    ( model, desktopSaveAs model )
 
         GotDesktopEvent event ->
             case event of
@@ -677,7 +713,7 @@ update msg model =
         MenuChose itemMsg ->
             update itemMsg { model | openMenu = Nothing }
 
-        -- Recent > a file (desktop only).
+        -- Recent > a file (desktop app and browser files).
         OpenRecentRequested path ->
             ( model, desktopRequest "openRecent" [ ( "path", Encode.string path ) ] )
 
@@ -705,7 +741,7 @@ update msg model =
                         ( model, Cmd.none )
 
                     else
-                        -- (Web only: the desktop uses native dialogs.)
+                        -- (Downloads only: otherwise the save dialog is used.)
                         case purpose of
                             NewFileDialog ->
                                 ( newDocument fileName { model | dialog = Nothing, filePath = Nothing }, autoSave model )
@@ -911,16 +947,21 @@ newDocument name model =
     loadDocument "" { model | fileName = name, editorOpen = True } |> clampWidths
 
 
-{-| Record where the current document lives on disk (desktop only).
+{-| Record where the current document lives. A browser file has no known
+folder (`folder` is ""); then the folder from Open Folder, if any, is kept.
 -}
 atLocation : FileLocation -> Model -> Model
 atLocation location model =
-    { model
-        | fileName = location.name
-        , filePath = Just location.path
-        , folderPath = Just location.folder
-        , folderName = Just location.folderName
-    }
+    if String.isEmpty location.folder then
+        { model | fileName = location.name, filePath = Just location.path }
+
+    else
+        { model
+            | fileName = location.name
+            , filePath = Just location.path
+            , folderPath = Just location.folder
+            , folderName = Just location.folderName
+        }
 
 
 {-| Send a request to assets/desktop.js: `op` plus named arguments.
@@ -981,18 +1022,19 @@ autoSave : Model -> Cmd Msg
 autoSave model =
     case ( autoSaves model, model.dirty, model.filePath ) of
         ( True, True, Just path ) ->
-            desktopSave path model []
+            desktopSave path model [ ( "auto", Encode.bool True ) ]
 
         _ ->
             Cmd.none
 
 
-{-| Auto-save applies only in the desktop app, and only to a document that
-already has a file on disk; the web app never auto-saves.
+{-| Auto-save applies to a document that already has a file: in the desktop
+app, and in a browser with file access (when the browser lets the page write
+without asking; see browser-files.js). Downloads never auto-save.
 -}
 autoSaves : Model -> Bool
 autoSaves model =
-    model.platform == Desktop && model.filePath /= Nothing
+    model.fileAccess /= Downloads && model.filePath /= Nothing
 
 
 desktopEventDecoder : Decode.Decoder DesktopEvent
@@ -1038,8 +1080,9 @@ desktopEventDecoder =
                         Decode.map DesktopRecentFiles
                             (Decode.field "files"
                                 (Decode.list
-                                    (Decode.map2 RecentFile
+                                    (Decode.map3 RecentFile
                                         (Decode.field "path" Decode.string)
+                                        (Decode.maybe (Decode.field "name" Decode.string))
                                         (Decode.maybe (Decode.field "title" Decode.string))
                                     )
                                 )
@@ -1213,7 +1256,7 @@ view model =
                     )
                 ]
             , fileMenu model
-            , if model.platform == Desktop then
+            , if model.fileAccess /= Downloads then
                 recentMenu model
 
               else
@@ -1455,11 +1498,14 @@ pathMenu : Model -> Html Msg
 pathMenu model =
     let
         entries =
-            case model.filePath of
-                Just path ->
+            case ( model.fileAccess, model.filePath ) of
+                ( BrowserFiles, _ ) ->
+                    model.fileName :: (Maybe.map List.singleton model.folderName |> Maybe.withDefault [])
+
+                ( _, Just path ) ->
                     (String.split "/" path |> List.filter (not << String.isEmpty) |> List.reverse) ++ [ "/" ]
 
-                Nothing ->
+                ( _, Nothing ) ->
                     model.fileName :: (Maybe.map List.singleton model.folderName |> Maybe.withDefault [])
 
         entry index name =
@@ -1508,7 +1554,8 @@ pathMenu model =
         ]
 
 
-{-| Desktop only: the last files opened, most recent first. Each item shows
+{-| Desktop app and browser files (Chrome, Edge): the last files opened,
+most recent first. Each item shows
 the document's title (its `%title` line), or else its file name, and its
 folder, on one line; a long title or name is shortened in the middle (see
 smartEllipsis), a long folder name at its end (style.css). The full path is
@@ -1517,23 +1564,30 @@ the tooltip.
 recentMenu : Model -> Html Msg
 recentMenu model =
     let
-        item { path, title } =
+        item { path, name, title } =
             let
-                parts =
-                    String.split "/" path |> List.filter (not << String.isEmpty) |> List.reverse
+                -- A browser file has a name but no folder (its path is an id).
+                ( fileName, folder, tooltip ) =
+                    case name of
+                        Just browserName ->
+                            ( browserName, "", browserName )
 
-                name =
-                    List.head parts |> Maybe.withDefault path
-
-                folder =
-                    List.drop 1 parts |> List.head |> Maybe.withDefault "/"
+                        Nothing ->
+                            let
+                                parts =
+                                    String.split "/" path |> List.filter (not << String.isEmpty) |> List.reverse
+                            in
+                            ( List.head parts |> Maybe.withDefault path
+                            , List.drop 1 parts |> List.head |> Maybe.withDefault "/"
+                            , path
+                            )
             in
             button
                 [ class "menu-item"
-                , Html.Attributes.title path
+                , Html.Attributes.title tooltip
                 , Html.Events.onClick (MenuChose (OpenRecentRequested path))
                 ]
-                [ Html.span [ class "recent-name" ] [ text (smartEllipsis 34 (Maybe.withDefault name title)) ]
+                [ Html.span [ class "recent-name" ] [ text (smartEllipsis 34 (Maybe.withDefault fileName title)) ]
                 , Html.span [ class "menu-shortcut recent-folder" ] [ text folder ]
                 ]
     in

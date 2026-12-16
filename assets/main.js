@@ -5659,6 +5659,7 @@ var $elm$core$Task$perform = F2(
 				A2($elm$core$Task$map, toMessage, task)));
 	});
 var $elm$browser$Browser$element = _Browser_element;
+var $author$project$Main$Downloads = {$: 'Downloads'};
 var $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light = {$: 'Light'};
 var $author$project$Main$Web = {$: 'Web'};
 var $elm$core$Platform$Cmd$batch = _Platform_batch;
@@ -5668,20 +5669,22 @@ var $elm$core$Dict$empty = $elm$core$Dict$RBEmpty_elm_builtin;
 var $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$defaultCompilerParameters = {backgroundColor: 'rgba(255, 255, 255, 1.0)', data: $elm$core$Dict$empty, docWidth: 500, editCount: 0, fontSize: 16, highlightColor: 'rgba(200, 200, 255, 0.4)', interBlockSpacing: 0, lineHeight: 1.5, numberToLevel: 0, paddingAboveHeadings: 10, scale: 1, selectedId: '', selectedSlug: $elm$core$Maybe$Nothing, theme: $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light, windowWidth: 500};
 var $jxxcarlson$xmarkdown_compiler$XMarkdown$API$defaultCompilerParameters = $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$defaultCompilerParameters;
 var $author$project$Main$dividerW = 16;
+var $author$project$Main$BrowserFiles = {$: 'BrowserFiles'};
 var $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Dark = {$: 'Dark'};
 var $author$project$Main$Desktop = {$: 'Desktop'};
-var $author$project$Main$Flags = F4(
-	function (window, platform, pdfExport, theme) {
-		return {pdfExport: pdfExport, platform: platform, theme: theme, window: window};
+var $author$project$Main$Flags = F5(
+	function (window, platform, pdfExport, theme, fileAccess) {
+		return {fileAccess: fileAccess, pdfExport: pdfExport, platform: platform, theme: theme, window: window};
 	});
+var $author$project$Main$NativeFiles = {$: 'NativeFiles'};
 var $elm$json$Json$Decode$bool = _Json_decodeBool;
 var $elm$json$Json$Decode$field = _Json_decodeField;
 var $elm$json$Json$Decode$int = _Json_decodeInt;
-var $elm$json$Json$Decode$map4 = _Json_map4;
+var $elm$json$Json$Decode$map5 = _Json_map5;
 var $elm$json$Json$Decode$oneOf = _Json_oneOf;
 var $elm$json$Json$Decode$string = _Json_decodeString;
-var $author$project$Main$flagsDecoder = A5(
-	$elm$json$Json$Decode$map4,
+var $author$project$Main$flagsDecoder = A6(
+	$elm$json$Json$Decode$map5,
 	$author$project$Main$Flags,
 	A2(
 		$elm$json$Json$Decode$field,
@@ -5721,6 +5724,24 @@ var $author$project$Main$flagsDecoder = A5(
 				},
 				A2($elm$json$Json$Decode$field, 'theme', $elm$json$Json$Decode$string)),
 				$elm$json$Json$Decode$succeed($jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light)
+			])),
+	$elm$json$Json$Decode$oneOf(
+		_List_fromArray(
+			[
+				A2(
+				$elm$json$Json$Decode$map,
+				function (a) {
+					switch (a) {
+						case 'native':
+							return $author$project$Main$NativeFiles;
+						case 'browser':
+							return $author$project$Main$BrowserFiles;
+						default:
+							return $author$project$Main$Downloads;
+					}
+				},
+				A2($elm$json$Json$Decode$field, 'fileAccess', $elm$json$Json$Decode$string)),
+				$elm$json$Json$Decode$succeed($author$project$Main$Downloads)
 			])));
 var $author$project$Main$initialTocW = 200;
 var $author$project$Main$minEditorW = 200;
@@ -5875,6 +5896,7 @@ var $author$project$Main$init = function (flagsValue) {
 	var flags = A2(
 		$elm$core$Result$withDefault,
 		{
+			fileAccess: $author$project$Main$Downloads,
 			pdfExport: true,
 			platform: $author$project$Main$Web,
 			theme: $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light,
@@ -5896,6 +5918,7 @@ var $author$project$Main$init = function (flagsValue) {
 			editVersion: 0,
 			editorOpen: false,
 			editorWidth: A2($elm$core$Basics$max, $author$project$Main$minEditorW, ((((flags.window.windowWidth - $author$project$Main$initialTocW) - (2 * $author$project$Main$pagePad)) - (2 * $author$project$Main$dividerW)) / 2) | 0),
+			fileAccess: flags.fileAccess,
 			fileName: 'untitled.md',
 			filePath: $elm$core$Maybe$Nothing,
 			folderName: $elm$core$Maybe$Nothing,
@@ -5998,12 +6021,14 @@ var $author$project$Main$FileLocation = F4(
 	function (path, name, folder, folderName) {
 		return {folder: folder, folderName: folderName, name: name, path: path};
 	});
-var $author$project$Main$RecentFile = F2(
-	function (path, title) {
-		return {path: path, title: title};
+var $author$project$Main$RecentFile = F3(
+	function (path, name, title) {
+		return {name: name, path: path, title: title};
 	});
 var $elm$json$Json$Decode$andThen = _Json_andThen;
 var $elm$json$Json$Decode$list = _Json_decodeList;
+var $elm$json$Json$Decode$map3 = _Json_map3;
+var $elm$json$Json$Decode$map4 = _Json_map4;
 var $elm$json$Json$Decode$maybe = function (decoder) {
 	return $elm$json$Json$Decode$oneOf(
 		_List_fromArray(
@@ -6085,10 +6110,12 @@ var $author$project$Main$desktopEventDecoder = function () {
 							$elm$json$Json$Decode$field,
 							'files',
 							$elm$json$Json$Decode$list(
-								A3(
-									$elm$json$Json$Decode$map2,
+								A4(
+									$elm$json$Json$Decode$map3,
 									$author$project$Main$RecentFile,
 									A2($elm$json$Json$Decode$field, 'path', $elm$json$Json$Decode$string),
+									$elm$json$Json$Decode$maybe(
+										A2($elm$json$Json$Decode$field, 'name', $elm$json$Json$Decode$string)),
 									$elm$json$Json$Decode$maybe(
 										A2($elm$json$Json$Decode$field, 'title', $elm$json$Json$Decode$string))))));
 				case 'pdfGenerated':
@@ -6135,7 +6162,6 @@ var $author$project$Main$OpenFileRequested = {$: 'OpenFileRequested'};
 var $author$project$Main$PrintRequested = {$: 'PrintRequested'};
 var $author$project$Main$ToggleEditor = {$: 'ToggleEditor'};
 var $elm$json$Json$Decode$fail = _Json_fail;
-var $elm$json$Json$Decode$map3 = _Json_map3;
 var $elm$core$Basics$not = _Basics_not;
 var $elm$core$String$toLower = _String_toLower;
 var $author$project$Main$keyDecoder = function (model) {
@@ -6727,7 +6753,12 @@ var $author$project$Main$SaveAsDialog = {$: 'SaveAsDialog'};
 var $author$project$Main$SaveRequested = {$: 'SaveRequested'};
 var $author$project$Main$atLocation = F2(
 	function (location, model) {
-		return _Utils_update(
+		return $elm$core$String$isEmpty(location.folder) ? _Utils_update(
+			model,
+			{
+				fileName: location.name,
+				filePath: $elm$core$Maybe$Just(location.path)
+			}) : _Utils_update(
 			model,
 			{
 				fileName: location.name,
@@ -6738,8 +6769,9 @@ var $author$project$Main$atLocation = F2(
 	});
 var $elm$core$Basics$neq = _Utils_notEqual;
 var $author$project$Main$autoSaves = function (model) {
-	return _Utils_eq(model.platform, $author$project$Main$Desktop) && (!_Utils_eq(model.filePath, $elm$core$Maybe$Nothing));
+	return (!_Utils_eq(model.fileAccess, $author$project$Main$Downloads)) && (!_Utils_eq(model.filePath, $elm$core$Maybe$Nothing));
 };
+var $elm$json$Json$Encode$bool = _Json_wrap;
 var $author$project$Ports$desktopRequest = _Platform_outgoingPort('desktopRequest', $elm$core$Basics$identity);
 var $author$project$Main$desktopRequest = F2(
 	function (op, args) {
@@ -6781,7 +6813,16 @@ var $author$project$Main$autoSave = function (model) {
 		model.filePath);
 	if ((_v0.a && _v0.b) && (_v0.c.$ === 'Just')) {
 		var path = _v0.c.a;
-		return A3($author$project$Main$desktopSave, path, model, _List_Nil);
+		return A3(
+			$author$project$Main$desktopSave,
+			path,
+			model,
+			_List_fromArray(
+				[
+					_Utils_Tuple2(
+					'auto',
+					$elm$json$Json$Encode$bool(true))
+				]));
 	} else {
 		return $elm$core$Platform$Cmd$none;
 	}
@@ -27092,12 +27133,8 @@ var $author$project$Main$update = F2(
 						model,
 						$author$project$Main$autoSave(model)) : _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				case 'OpenFileRequested':
-					var _v4 = model.platform;
-					if (_v4.$ === 'Desktop') {
-						return _Utils_Tuple2(
-							model,
-							A2($author$project$Main$desktopRequest, 'open', _List_Nil));
-					} else {
+					var _v4 = model.fileAccess;
+					if (_v4.$ === 'Downloads') {
 						return _Utils_Tuple2(
 							model,
 							A2(
@@ -27105,6 +27142,10 @@ var $author$project$Main$update = F2(
 								_List_fromArray(
 									['text/markdown', 'text/plain', '.md']),
 								$author$project$Main$FileSelected));
+					} else {
+						return _Utils_Tuple2(
+							model,
+							A2($author$project$Main$desktopRequest, 'open', _List_Nil));
 					}
 				case 'FileSelected':
 					var file = msg.a;
@@ -27300,29 +27341,35 @@ var $author$project$Main$update = F2(
 						}
 					}
 				case 'SaveRequested':
-					var _v13 = _Utils_Tuple2(model.platform, model.filePath);
-					if (_v13.a.$ === 'Desktop') {
+					var _v13 = _Utils_Tuple2(model.fileAccess, model.filePath);
+					_v13$0:
+					while (true) {
 						if (_v13.b.$ === 'Just') {
-							var _v14 = _v13.a;
-							var path = _v13.b.a;
-							return _Utils_Tuple2(
-								model,
-								A3($author$project$Main$desktopSave, path, model, _List_Nil));
+							if (_v13.a.$ === 'Downloads') {
+								break _v13$0;
+							} else {
+								var path = _v13.b.a;
+								return _Utils_Tuple2(
+									model,
+									A3($author$project$Main$desktopSave, path, model, _List_Nil));
+							}
 						} else {
-							var _v15 = _v13.a;
-							var _v16 = _v13.b;
-							return _Utils_Tuple2(
-								model,
-								$author$project$Main$desktopSaveAs(model));
+							if (_v13.a.$ === 'Downloads') {
+								break _v13$0;
+							} else {
+								var _v15 = _v13.b;
+								return _Utils_Tuple2(
+									model,
+									$author$project$Main$desktopSaveAs(model));
+							}
 						}
-					} else {
-						var _v17 = _v13.a;
-						return _Utils_Tuple2(
-							_Utils_update(
-								model,
-								{dirty: false}),
-							$author$project$Main$saveFile(model));
 					}
+					var _v14 = _v13.a;
+					return _Utils_Tuple2(
+						_Utils_update(
+							model,
+							{dirty: false}),
+						$author$project$Main$saveFile(model));
 				case 'NormalizeRequested':
 					var normalized = $author$project$Normalize$normalize(
 						$author$project$Normalize$preprocess(model.sourceText));
@@ -27373,8 +27420,10 @@ var $author$project$Main$update = F2(
 						headed,
 						$author$project$Main$scheduleAutoSave(headed));
 				case 'NewRequested':
-					var _v18 = model.platform;
-					if (_v18.$ === 'Desktop') {
+					var _v16 = model.fileAccess;
+					if (_v16.$ === 'Downloads') {
+						return A3($author$project$Main$openDialog, $author$project$Main$NewFileDialog, 'untitled.md', model);
+					} else {
 						return _Utils_Tuple2(
 							model,
 							A2(
@@ -27392,17 +27441,15 @@ var $author$project$Main$update = F2(
 										'name',
 										$elm$json$Json$Encode$string('untitled.md'))
 									])));
-					} else {
-						return A3($author$project$Main$openDialog, $author$project$Main$NewFileDialog, 'untitled.md', model);
 					}
 				case 'SaveAsRequested':
-					var _v19 = model.platform;
-					if (_v19.$ === 'Desktop') {
+					var _v17 = model.fileAccess;
+					if (_v17.$ === 'Downloads') {
+						return A3($author$project$Main$openDialog, $author$project$Main$SaveAsDialog, model.fileName, model);
+					} else {
 						return _Utils_Tuple2(
 							model,
 							$author$project$Main$desktopSaveAs(model));
-					} else {
-						return A3($author$project$Main$openDialog, $author$project$Main$SaveAsDialog, model.fileName, model);
 					}
 				case 'GotDesktopEvent':
 					var event = msg.a;
@@ -27456,10 +27503,10 @@ var $author$project$Main$update = F2(
 							var andThenArg = _Utils_Tuple2(
 								'then',
 								$elm$json$Json$Encode$string(andThen));
-							var _v21 = _Utils_Tuple2(model.dirty, model.filePath);
-							if (_v21.a) {
-								if (_v21.b.$ === 'Just') {
-									var path = _v21.b.a;
+							var _v19 = _Utils_Tuple2(model.dirty, model.filePath);
+							if (_v19.a) {
+								if (_v19.b.$ === 'Just') {
+									var path = _v19.b.a;
 									return _Utils_Tuple2(
 										model,
 										A3(
@@ -27469,7 +27516,7 @@ var $author$project$Main$update = F2(
 											_List_fromArray(
 												[andThenArg])));
 								} else {
-									var _v22 = _v21.b;
+									var _v20 = _v19.b;
 									return _Utils_Tuple2(
 										model,
 										A2(
@@ -27617,10 +27664,10 @@ var $author$project$Main$update = F2(
 							{dialog: $elm$core$Maybe$Nothing}),
 						$elm$core$Platform$Cmd$none);
 				case 'DialogConfirmed':
-					var _v23 = model.dialog;
-					if (_v23.$ === 'Just') {
-						var name = _v23.a.name;
-						var purpose = _v23.a.purpose;
+					var _v21 = model.dialog;
+					if (_v21.$ === 'Just') {
+						var name = _v21.a.name;
+						var purpose = _v21.a.purpose;
 						var fileName = $elm$core$String$trim(name);
 						if ($elm$core$String$isEmpty(fileName)) {
 							return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
@@ -27655,8 +27702,8 @@ var $author$project$Main$update = F2(
 						$elm$core$Platform$Cmd$none);
 				case 'ToggleNumberSections':
 					var oldCompilerParameters = model.compilerParameters;
-					var _v25 = model.numberedSections;
-					if (!_v25) {
+					var _v23 = model.numberedSections;
+					if (!_v23) {
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
@@ -27682,8 +27729,8 @@ var $author$project$Main$update = F2(
 				case 'ToggleTheme':
 					var params = model.compilerParameters;
 					var newTheme = function () {
-						var _v26 = model.theme;
-						if (_v26.$ === 'Light') {
+						var _v24 = model.theme;
+						if (_v24.$ === 'Light') {
 							return $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Dark;
 						} else {
 							return $jxxcarlson$xmarkdown_compiler$XMarkdown$Types$Light;
@@ -27743,9 +27790,9 @@ var $author$project$Main$update = F2(
 					}
 				default:
 					var msg_ = msg.a;
-					var _v28 = A2($jxxcarlson$xmarkdown_compiler$XMarkdown$API$fromMsgToSyncHighlight, model.tick + 1, msg_);
-					if (_v28.$ === 'Just') {
-						var h = _v28.a;
+					var _v26 = A2($jxxcarlson$xmarkdown_compiler$XMarkdown$API$fromMsgToSyncHighlight, model.tick + 1, msg_);
+					if (_v26.$ === 'Just') {
+						var h = _v26.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
@@ -30697,7 +30744,6 @@ var $elm$html$Html$Attributes$autocomplete = function (bool) {
 		'autocomplete',
 		bool ? 'on' : 'off');
 };
-var $elm$json$Json$Encode$bool = _Json_wrap;
 var $elm$html$Html$Attributes$boolProperty = F2(
 	function (key, bool) {
 		return A2(
@@ -30899,26 +30945,46 @@ var $author$project$Main$pathMenu = function (model) {
 					]));
 		});
 	var entries = function () {
-		var _v0 = model.filePath;
-		if (_v0.$ === 'Just') {
-			var path = _v0.a;
-			return _Utils_ap(
-				$elm$core$List$reverse(
-					A2(
-						$elm$core$List$filter,
-						A2($elm$core$Basics$composeL, $elm$core$Basics$not, $elm$core$String$isEmpty),
-						A2($elm$core$String$split, '/', path))),
-				_List_fromArray(
-					['/']));
-		} else {
-			return A2(
-				$elm$core$List$cons,
-				model.fileName,
-				A2(
-					$elm$core$Maybe$withDefault,
-					_List_Nil,
-					A2($elm$core$Maybe$map, $elm$core$List$singleton, model.folderName)));
+		var _v0 = _Utils_Tuple2(model.fileAccess, model.filePath);
+		_v0$0:
+		while (true) {
+			if (_v0.b.$ === 'Just') {
+				if (_v0.a.$ === 'BrowserFiles') {
+					break _v0$0;
+				} else {
+					var path = _v0.b.a;
+					return _Utils_ap(
+						$elm$core$List$reverse(
+							A2(
+								$elm$core$List$filter,
+								A2($elm$core$Basics$composeL, $elm$core$Basics$not, $elm$core$String$isEmpty),
+								A2($elm$core$String$split, '/', path))),
+						_List_fromArray(
+							['/']));
+				}
+			} else {
+				if (_v0.a.$ === 'BrowserFiles') {
+					break _v0$0;
+				} else {
+					var _v2 = _v0.b;
+					return A2(
+						$elm$core$List$cons,
+						model.fileName,
+						A2(
+							$elm$core$Maybe$withDefault,
+							_List_Nil,
+							A2($elm$core$Maybe$map, $elm$core$List$singleton, model.folderName)));
+				}
+			}
 		}
+		var _v1 = _v0.a;
+		return A2(
+			$elm$core$List$cons,
+			model.fileName,
+			A2(
+				$elm$core$Maybe$withDefault,
+				_List_Nil,
+				A2($elm$core$Maybe$map, $elm$core$List$singleton, model.folderName)));
 	}();
 	return A2(
 		$elm$html$Html$div,
@@ -31105,29 +31171,42 @@ var $author$project$Main$smartEllipsis = F2(
 		}
 	});
 var $author$project$Main$recentMenu = function (model) {
-	var item = function (_v0) {
-		var title = _v0.title;
-		var path = _v0.path;
-		var parts = $elm$core$List$reverse(
-			A2(
-				$elm$core$List$filter,
-				A2($elm$core$Basics$composeL, $elm$core$Basics$not, $elm$core$String$isEmpty),
-				A2($elm$core$String$split, '/', path)));
-		var name = A2(
-			$elm$core$Maybe$withDefault,
-			path,
-			$elm$core$List$head(parts));
-		var folder = A2(
-			$elm$core$Maybe$withDefault,
-			'/',
-			$elm$core$List$head(
-				A2($elm$core$List$drop, 1, parts)));
+	var item = function (_v2) {
+		var title = _v2.title;
+		var name = _v2.name;
+		var path = _v2.path;
+		var _v0 = function () {
+			if (name.$ === 'Just') {
+				var browserName = name.a;
+				return _Utils_Tuple3(browserName, '', browserName);
+			} else {
+				var parts = $elm$core$List$reverse(
+					A2(
+						$elm$core$List$filter,
+						A2($elm$core$Basics$composeL, $elm$core$Basics$not, $elm$core$String$isEmpty),
+						A2($elm$core$String$split, '/', path)));
+				return _Utils_Tuple3(
+					A2(
+						$elm$core$Maybe$withDefault,
+						path,
+						$elm$core$List$head(parts)),
+					A2(
+						$elm$core$Maybe$withDefault,
+						'/',
+						$elm$core$List$head(
+							A2($elm$core$List$drop, 1, parts))),
+					path);
+			}
+		}();
+		var fileName = _v0.a;
+		var folder = _v0.b;
+		var tooltip = _v0.c;
 		return A2(
 			$elm$html$Html$button,
 			_List_fromArray(
 				[
 					$elm$html$Html$Attributes$class('menu-item'),
-					$elm$html$Html$Attributes$title(path),
+					$elm$html$Html$Attributes$title(tooltip),
 					$elm$html$Html$Events$onClick(
 					$author$project$Main$MenuChose(
 						$author$project$Main$OpenRecentRequested(path)))
@@ -31146,7 +31225,7 @@ var $author$project$Main$recentMenu = function (model) {
 							A2(
 								$author$project$Main$smartEllipsis,
 								34,
-								A2($elm$core$Maybe$withDefault, name, title)))
+								A2($elm$core$Maybe$withDefault, fileName, title)))
 						])),
 					A2(
 					$elm$html$Html$span,
@@ -31329,7 +31408,7 @@ var $author$project$Main$view = function (model) {
 								model.editorOpen ? 'Close Editor' : 'Open Editor')
 							])),
 						$author$project$Main$fileMenu(model),
-						_Utils_eq(model.platform, $author$project$Main$Desktop) ? $author$project$Main$recentMenu(model) : $elm$html$Html$text(''),
+						(!_Utils_eq(model.fileAccess, $author$project$Main$Downloads)) ? $author$project$Main$recentMenu(model) : $elm$html$Html$text(''),
 						$author$project$Main$pathMenu(model),
 						A2(
 						$elm$html$Html$button,

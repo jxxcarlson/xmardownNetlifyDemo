@@ -317,3 +317,43 @@ html, body {
     cursor: col-resize;
     user-select: none;
 }
+
+/* File name in the header; a click drops down its path (pathMenu) */
+.app-header .path-button {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: #f0f0f0;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 2px 6px;
+    cursor: pointer;
+}
+
+.app-header .path-button:hover,
+.app-header .path-button.open {
+    border-color: #888;
+}
+
+.path-list {
+    max-width: 420px;
+}
+
+.path-entry {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1a1a1a;
+    padding: 4px 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.path-entry:first-child {
+    font-weight: 700;
+}
+
+.path-icon {
+    margin-right: 6px;
+}

@@ -30841,6 +30841,127 @@ var $elm$virtual_dom$VirtualDom$keyedNode = function (tag) {
 		_VirtualDom_noScript(tag));
 };
 var $elm$html$Html$Keyed$node = $elm$virtual_dom$VirtualDom$keyedNode;
+var $author$project$Main$PathMenu = {$: 'PathMenu'};
+var $author$project$Main$pathMenu = function (model) {
+	var entry = F2(
+		function (index, name) {
+			return A2(
+				$elm$html$Html$div,
+				_List_fromArray(
+					[
+						$elm$html$Html$Attributes$class('path-entry'),
+						A2(
+						$elm$html$Html$Attributes$style,
+						'padding-left',
+						$elm$core$String$fromInt(14 + (12 * index)) + 'px')
+					]),
+				_List_fromArray(
+					[
+						A2(
+						$elm$html$Html$span,
+						_List_fromArray(
+							[
+								$elm$html$Html$Attributes$class('path-icon')
+							]),
+						_List_fromArray(
+							[
+								$elm$html$Html$text(
+								(!index) ? '📄' : '📁')
+							])),
+						$elm$html$Html$text(name)
+					]));
+		});
+	var entries = function () {
+		var _v0 = model.filePath;
+		if (_v0.$ === 'Just') {
+			var path = _v0.a;
+			return _Utils_ap(
+				$elm$core$List$reverse(
+					A2(
+						$elm$core$List$filter,
+						A2($elm$core$Basics$composeL, $elm$core$Basics$not, $elm$core$String$isEmpty),
+						A2($elm$core$String$split, '/', path))),
+				_List_fromArray(
+					['/']));
+		} else {
+			return A2(
+				$elm$core$List$cons,
+				model.fileName,
+				A2(
+					$elm$core$Maybe$withDefault,
+					_List_Nil,
+					A2($elm$core$Maybe$map, $elm$core$List$singleton, model.folderName)));
+		}
+	}();
+	return A2(
+		$elm$html$Html$div,
+		_List_fromArray(
+			[
+				$elm$html$Html$Attributes$class('menu')
+			]),
+		_List_fromArray(
+			[
+				A2(
+				$elm$html$Html$button,
+				_List_fromArray(
+					[
+						$elm$html$Html$Attributes$class('header-item path-button'),
+						$elm$html$Html$Attributes$id('fileName'),
+						$elm$html$Html$Attributes$classList(
+						_List_fromArray(
+							[
+								_Utils_Tuple2(
+								'open',
+								_Utils_eq(
+									model.openMenu,
+									$elm$core$Maybe$Just($author$project$Main$PathMenu)))
+							])),
+						$elm$html$Html$Attributes$title(
+						$author$project$Main$autoSaves(model) ? 'Saved automatically' : 'Show the file\u0027s location'),
+						$elm$html$Html$Events$onClick(
+						$author$project$Main$ToggleMenu($author$project$Main$PathMenu))
+					]),
+				_List_fromArray(
+					[
+						$elm$html$Html$text(model.fileName),
+						model.dirty ? A2(
+						$elm$html$Html$span,
+						_List_fromArray(
+							[
+								$elm$html$Html$Attributes$class('dirty'),
+								$elm$html$Html$Attributes$title('Unsaved changes')
+							]),
+						_List_fromArray(
+							[
+								$elm$html$Html$text(' •')
+							])) : $elm$html$Html$text('')
+					])),
+				_Utils_eq(
+				model.openMenu,
+				$elm$core$Maybe$Just($author$project$Main$PathMenu)) ? A2(
+				$elm$html$Html$div,
+				_List_Nil,
+				_List_fromArray(
+					[
+						A2(
+						$elm$html$Html$div,
+						_List_fromArray(
+							[
+								$elm$html$Html$Attributes$class('menu-backdrop'),
+								$elm$html$Html$Events$onClick(
+								$author$project$Main$ToggleMenu($author$project$Main$PathMenu))
+							]),
+						_List_Nil),
+						A2(
+						$elm$html$Html$div,
+						_List_fromArray(
+							[
+								$elm$html$Html$Attributes$class('menu-list path-list')
+							]),
+						A2($elm$core$List$indexedMap, entry, entries))
+					])) : $elm$html$Html$text('')
+			]));
+};
 var $author$project$Main$PrintMessageDismissed = {$: 'PrintMessageDismissed'};
 var $author$project$Main$printStatusView = function (status) {
 	return A2(
@@ -31182,71 +31303,7 @@ var $author$project$Main$view = function (model) {
 							])),
 						$author$project$Main$fileMenu(model),
 						_Utils_eq(model.platform, $author$project$Main$Desktop) ? $author$project$Main$recentMenu(model) : $elm$html$Html$text(''),
-						function () {
-						var _v0 = model.folderName;
-						if (_v0.$ === 'Just') {
-							var name = _v0.a;
-							return A2(
-								$elm$html$Html$div,
-								_List_fromArray(
-									[
-										$elm$html$Html$Attributes$class('header-item'),
-										$elm$html$Html$Attributes$title('file:// links are opened from this folder')
-									]),
-								_List_fromArray(
-									[
-										A2(
-										$elm$html$Html$span,
-										_List_fromArray(
-											[
-												$elm$html$Html$Attributes$class('header-key')
-											]),
-										_List_fromArray(
-											[
-												$elm$html$Html$text('Folder ')
-											])),
-										$elm$html$Html$text(name)
-									]));
-						} else {
-							return $elm$html$Html$text('');
-						}
-					}(),
-						A2(
-						$elm$html$Html$div,
-						_List_fromArray(
-							[
-								$elm$html$Html$Attributes$class('header-item'),
-								$elm$html$Html$Attributes$id('fileName'),
-								$elm$html$Html$Attributes$title(
-								_Utils_ap(
-									A2($elm$core$Maybe$withDefault, model.fileName, model.filePath),
-									$author$project$Main$autoSaves(model) ? ' (saved automatically)' : ''))
-							]),
-						_List_fromArray(
-							[
-								A2(
-								$elm$html$Html$span,
-								_List_fromArray(
-									[
-										$elm$html$Html$Attributes$class('header-key')
-									]),
-								_List_fromArray(
-									[
-										$elm$html$Html$text('File ')
-									])),
-								$elm$html$Html$text(model.fileName),
-								model.dirty ? A2(
-								$elm$html$Html$span,
-								_List_fromArray(
-									[
-										$elm$html$Html$Attributes$class('dirty'),
-										$elm$html$Html$Attributes$title('Unsaved changes')
-									]),
-								_List_fromArray(
-									[
-										$elm$html$Html$text(' •')
-									])) : $elm$html$Html$text('')
-							])),
+						$author$project$Main$pathMenu(model),
 						A2(
 						$elm$html$Html$button,
 						_List_fromArray(
@@ -31255,8 +31312,8 @@ var $author$project$Main$view = function (model) {
 								$elm$html$Html$Events$onClick($author$project$Main$ToggleTheme),
 								$elm$html$Html$Attributes$title(
 								function () {
-									var _v1 = model.theme;
-									if (_v1.$ === 'Light') {
+									var _v0 = model.theme;
+									if (_v0.$ === 'Light') {
 										return 'Switch to Dark Mode';
 									} else {
 										return 'Switch to Light Mode';
@@ -31268,8 +31325,8 @@ var $author$project$Main$view = function (model) {
 							[
 								$elm$html$Html$text(
 								function () {
-									var _v2 = model.theme;
-									if (_v2.$ === 'Light') {
+									var _v1 = model.theme;
+									if (_v1.$ === 'Light') {
 										return '🌙';
 									} else {
 										return '☀️';
@@ -31289,9 +31346,9 @@ var $author$project$Main$view = function (model) {
 								model.numberedSections ? 'Section numbering: Yes' : 'Section numbering: No')
 							])),
 						function () {
-						var _v3 = model.notice;
-						if (_v3.$ === 'Just') {
-							var message = _v3.a;
+						var _v2 = model.notice;
+						if (_v2.$ === 'Just') {
+							var message = _v2.a;
 							return A2(
 								$elm$html$Html$div,
 								_List_fromArray(
@@ -31423,18 +31480,18 @@ var $author$project$Main$view = function (model) {
 							]))
 					])),
 				function () {
-				var _v4 = model.dialog;
-				if (_v4.$ === 'Just') {
-					var dialog = _v4.a;
+				var _v3 = model.dialog;
+				if (_v3.$ === 'Just') {
+					var dialog = _v3.a;
 					return $author$project$Main$fileNameDialogView(dialog);
 				} else {
 					return $elm$html$Html$text('');
 				}
 			}(),
 				function () {
-				var _v5 = model.printStatus;
-				if (_v5.$ === 'Just') {
-					var status = _v5.a;
+				var _v4 = model.printStatus;
+				if (_v4.$ === 'Just') {
+					var status = _v4.a;
 					return $author$project$Main$printStatusView(status);
 				} else {
 					return $elm$html$Html$text('');

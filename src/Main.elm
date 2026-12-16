@@ -167,6 +167,7 @@ type PrintStatus
 type Menu
     = FileMenu
     | RecentMenu
+    | PathMenu
 
 
 {-| A file in the Recent menu; `title` is from its `%title` line, if any.
@@ -1197,34 +1198,7 @@ view model =
 
               else
                 text ""
-            , case model.folderName of
-                Just name ->
-                    div [ class "header-item", Html.Attributes.title "file:// links are opened from this folder" ]
-                        [ Html.span [ class "header-key" ] [ text "Folder " ], text name ]
-
-                Nothing ->
-                    text ""
-            , div
-                [ class "header-item"
-                , id "fileName"
-                , Html.Attributes.title
-                    (Maybe.withDefault model.fileName model.filePath
-                        ++ (if autoSaves model then
-                                " (saved automatically)"
-
-                            else
-                                ""
-                           )
-                    )
-                ]
-                [ Html.span [ class "header-key" ] [ text "File " ]
-                , text model.fileName
-                , if model.dirty then
-                    Html.span [ class "dirty", Html.Attributes.title "Unsaved changes" ] [ text " •" ]
-
-                  else
-                    text ""
-                ]
+            , pathMenu model
             , button
                 [ class "toolbar-button theme-toggle"
                 , Html.Events.onClick ToggleTheme
@@ -1446,6 +1420,67 @@ fileMenu model =
                            , item "Make header" MakeHeaderRequested
                            ]
                     )
+                ]
+
+          else
+            text ""
+        ]
+
+
+{-| The document's file name in the header. Clicking it drops down its path,
+innermost first: the file, its folder, that folder's folder, ... up to "/".
+In the browser only the file and the opened folder (if any) are known.
+-}
+pathMenu : Model -> Html Msg
+pathMenu model =
+    let
+        entries =
+            case model.filePath of
+                Just path ->
+                    (String.split "/" path |> List.filter (not << String.isEmpty) |> List.reverse) ++ [ "/" ]
+
+                Nothing ->
+                    model.fileName :: (Maybe.map List.singleton model.folderName |> Maybe.withDefault [])
+
+        entry index name =
+            Html.div [ class "path-entry", Html.Attributes.style "padding-left" (String.fromInt (14 + 12 * index) ++ "px") ]
+                [ Html.span [ class "path-icon" ]
+                    [ text
+                        (if index == 0 then
+                            "📄"
+
+                         else
+                            "📁"
+                        )
+                    ]
+                , text name
+                ]
+    in
+    div [ class "menu" ]
+        [ button
+            [ class "header-item path-button"
+            , id "fileName"
+            , Html.Attributes.classList [ ( "open", model.openMenu == Just PathMenu ) ]
+            , Html.Attributes.title
+                (if autoSaves model then
+                    "Saved automatically"
+
+                 else
+                    "Show the file's location"
+                )
+            , Html.Events.onClick (ToggleMenu PathMenu)
+            ]
+            [ text model.fileName
+            , if model.dirty then
+                Html.span [ class "dirty", Html.Attributes.title "Unsaved changes" ] [ text " •" ]
+
+              else
+                text ""
+            ]
+        , if model.openMenu == Just PathMenu then
+            div []
+                [ div [ class "menu-backdrop", Html.Events.onClick (ToggleMenu PathMenu) ] []
+                , div [ class "menu-list path-list" ] (List.indexedMap entry entries)
                 ]
 
           else

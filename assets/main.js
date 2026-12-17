@@ -26487,13 +26487,29 @@ var $author$project$Normalize$fixLinks = A2(
 			return m.match;
 		}
 	});
+var $author$project$Normalize$numberedItem = A2(
+	$elm$core$Maybe$withDefault,
+	$elm$regex$Regex$never,
+	$elm$regex$Regex$fromString('^(\u005Cs*)\u005Cd+\u005C\u005C?\u005C. +'));
+var $author$project$Normalize$fixNumberedItem = A2(
+	$elm$regex$Regex$replace,
+	$author$project$Normalize$numberedItem,
+	function (m) {
+		var _v0 = m.submatches;
+		if (_v0.b && (_v0.a.$ === 'Just')) {
+			var indent = _v0.a.a;
+			return indent + '. ';
+		} else {
+			return '. ';
+		}
+	});
 var $author$project$Normalize$isFence = function (trimmed) {
 	return A2($elm$core$String$startsWith, '```', trimmed) || A2($elm$core$String$startsWith, '~~~', trimmed);
 };
 var $author$project$Normalize$listItem = A2(
 	$elm$core$Maybe$withDefault,
 	$elm$regex$Regex$never,
-	$elm$regex$Regex$fromString('^\u005Cs*([-*+]|\u005Cd+[.)])\u005Cs'));
+	$elm$regex$Regex$fromString('^\u005Cs*([-*+.]|\u005Cd+[.)])\u005Cs'));
 var $author$project$Normalize$isListItem = $elm$regex$Regex$contains($author$project$Normalize$listItem);
 var $author$project$Normalize$separate = F3(
 	function (org, line, lines) {
@@ -26612,10 +26628,11 @@ var $author$project$Normalize$step = F2(
 							});
 					} else {
 						var _new = $author$project$Normalize$fixLinks(
-							$author$project$Normalize$fixBullet(
-								$author$project$Normalize$fixInlineMath(
-									$author$project$Normalize$stripNumber(
-										$author$project$Normalize$unboldHeading(line)))));
+							$author$project$Normalize$fixNumberedItem(
+								$author$project$Normalize$fixBullet(
+									$author$project$Normalize$fixInlineMath(
+										$author$project$Normalize$stripNumber(
+											$author$project$Normalize$unboldHeading(line))))));
 						return _Utils_update(
 							st,
 							{
@@ -29080,14 +29097,26 @@ var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$descriptionList = F6(
 		}();
 		return A2(
 			$elm$html$Html$dl,
-			attrs,
+			A2(
+				$elm$core$List$cons,
+				A2($elm$html$Html$Attributes$style, 'margin', '0 0 18px 0'),
+				attrs),
 			_List_fromArray(
 				[
 					A2($elm$html$Html$dt, _List_Nil, content)
 				]));
 	});
-var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$makeItem = F3(
-	function (settings, depth, x) {
+var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$itemLevel = function (expr) {
+	if (expr.$ === 'ExprList') {
+		var k = expr.a;
+		return (k / 2) | 0;
+	} else {
+		return 0;
+	}
+};
+var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$listMargin = '0 0 17px 0';
+var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$makeMarkedItem = F4(
+	function (settings, depth, marker, x) {
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -29113,9 +29142,7 @@ var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$makeItem = F3(
 							A2($elm$html$Html$Attributes$style, 'height', '1.4em')
 						]),
 					_List_fromArray(
-						[
-							A2($jxxcarlson$xmarkdown_compiler$Render$List$bulletSymbol, settings.theme, depth)
-						])),
+						[marker])),
 					A2(
 					$elm$html$Html$div,
 					_List_fromArray(
@@ -29126,6 +29153,14 @@ var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$makeItem = F3(
 					_List_fromArray(
 						[x]))
 				]));
+	});
+var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$makeItem = F2(
+	function (settings, depth) {
+		return A3(
+			$jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$makeMarkedItem,
+			settings,
+			depth,
+			A2($jxxcarlson$xmarkdown_compiler$Render$List$bulletSymbol, settings.theme, depth));
 	});
 var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$itemList = F6(
 	function (_v0, _v1, depth, settings, attrs, block) {
@@ -29140,15 +29175,7 @@ var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$itemList = F6(
 							A3($jxxcarlson$xmarkdown_compiler$Render$Expression$render, settings.theme, depth, attrs),
 							A2($jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$makeItem, settings, lev_))(expr_);
 					});
-				var lev = function (expr) {
-					if (expr.$ === 'ExprList') {
-						var k = expr.a;
-						return (k / 2) | 0;
-					} else {
-						return 0;
-					}
-				};
-				var levels = A2($elm$core$List$map, lev, exprs);
+				var levels = A2($elm$core$List$map, $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$itemLevel, exprs);
 				return A2(
 					$elm$html$Html$div,
 					_List_Nil,
@@ -29161,25 +29188,80 @@ var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$itemList = F6(
 			$elm$html$Html$div,
 			_List_fromArray(
 				[
-					A2($elm$html$Html$Attributes$style, 'flex-grow', '1')
+					A2($elm$html$Html$Attributes$style, 'flex-grow', '1'),
+					A2($elm$html$Html$Attributes$style, 'margin', $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$listMargin)
 				]),
 			_List_fromArray(
 				[content]));
 	});
+var $elm$core$Dict$filter = F2(
+	function (isGood, dict) {
+		return A3(
+			$elm$core$Dict$foldl,
+			F3(
+				function (k, v, d) {
+					return A2(isGood, k, v) ? A3($elm$core$Dict$insert, k, v, d) : d;
+				}),
+			$elm$core$Dict$empty,
+			dict);
+	});
 var $elm$html$Html$ol = _VirtualDom_node('ol');
 var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$numberedList = F6(
 	function (_v0, _v1, depth, settings, attrs, block) {
+		var renderItem = function (_v5) {
+			var level = _v5.a;
+			var number = _v5.b;
+			var expr = _v5.c;
+			return A4(
+				$jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$makeMarkedItem,
+				settings,
+				level,
+				$elm$html$Html$text(
+					A2($jxxcarlson$xmarkdown_compiler$Render$List$formatListNumber, level, number) + '.'),
+				A4($jxxcarlson$xmarkdown_compiler$Render$Expression$render, settings.theme, depth, attrs, expr));
+		};
+		var numberItems = function (exprs) {
+			return $elm$core$List$reverse(
+				A3(
+					$elm$core$List$foldl,
+					F2(
+						function (expr, _v3) {
+							var counts = _v3.a;
+							var acc = _v3.b;
+							var level = $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$itemLevel(expr);
+							var number = 1 + A2(
+								$elm$core$Maybe$withDefault,
+								0,
+								A2($elm$core$Dict$get, level, counts));
+							var newCounts = A3(
+								$elm$core$Dict$insert,
+								level,
+								number,
+								A2(
+									$elm$core$Dict$filter,
+									F2(
+										function (l, _v4) {
+											return _Utils_cmp(l, level) < 1;
+										}),
+									counts));
+							return _Utils_Tuple2(
+								newCounts,
+								A2(
+									$elm$core$List$cons,
+									_Utils_Tuple3(level, number, expr),
+									acc));
+						}),
+					_Utils_Tuple2($elm$core$Dict$empty, _List_Nil),
+					exprs).b);
+		};
 		var content = function () {
 			var _v2 = block.body;
 			if (_v2.$ === 'Right') {
 				var exprs = _v2.a;
 				return A2(
 					$elm$core$List$map,
-					A2(
-						$elm$core$Basics$composeR,
-						A3($jxxcarlson$xmarkdown_compiler$Render$Expression$render, settings.theme, depth, attrs),
-						A2($jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$makeItem, settings, depth)),
-					exprs);
+					renderItem,
+					numberItems(exprs));
 			} else {
 				return _List_fromArray(
 					[
@@ -29187,7 +29269,13 @@ var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$numberedList = F6(
 					]);
 			}
 		}();
-		return A2($elm$html$Html$ol, attrs, content);
+		return A2(
+			$elm$html$Html$ol,
+			A2(
+				$elm$core$List$cons,
+				A2($elm$html$Html$Attributes$style, 'margin', $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$listMargin),
+				attrs),
+			content);
 	});
 var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Container$registerRenderers = function (registry) {
 	return A2(
@@ -29206,6 +29294,18 @@ var $elm$html$Html$h3 = _VirtualDom_node('h3');
 var $elm$html$Html$h4 = _VirtualDom_node('h4');
 var $elm$html$Html$h5 = _VirtualDom_node('h5');
 var $elm$html$Html$h6 = _VirtualDom_node('h6');
+var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Document$headingSize = function (level) {
+	switch (level) {
+		case 1:
+			return '1.625em';
+		case 2:
+			return '1.375em';
+		case 3:
+			return '1.1875em';
+		default:
+			return '1.0625em';
+	}
+};
 var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Document$section = F6(
 	function (count, _v0, depth, settings, attr, block) {
 		var level = A2(
@@ -29281,7 +29381,11 @@ var $jxxcarlson$xmarkdown_compiler$Render$Blocks$Document$section = F6(
 						$elm$core$String$fromInt(block.meta.lineNumber)),
 						A2($elm$html$Html$Attributes$style, 'margin-top', '16px'),
 						A2($elm$html$Html$Attributes$style, 'margin-bottom', '12px'),
-						A2($elm$html$Html$Attributes$style, 'font-weight', '400')
+						A2($elm$html$Html$Attributes$style, 'font-weight', '400'),
+						A2(
+						$elm$html$Html$Attributes$style,
+						'font-size',
+						$jxxcarlson$xmarkdown_compiler$Render$Blocks$Document$headingSize(level))
 					])),
 			content);
 	});

@@ -38,6 +38,11 @@ pub fn export(tex: String, images: Vec<(String, String)>, output: String) -> Res
 
     fs::write(build.path().join("document.tex"), &tex).map_err(|e| format!("Could not write the LaTeX file: {e}"))?;
     run_lualatex(&lualatex, build.path())?;
+    // A table of contents is filled in from the headings the first run wrote
+    // to document.toc.
+    if tex.contains("\\tableofcontents") {
+        run_lualatex(&lualatex, build.path())?;
+    }
 
     fs::copy(build.path().join("document.pdf"), &output).map_err(|e| format!("Could not write {output}: {e}"))?;
     Ok(image_errors)

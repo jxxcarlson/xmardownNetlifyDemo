@@ -22681,6 +22681,37 @@ var $jxxcarlson$xmarkdown_compiler$LaTeX$Export$exportBody = function (source) {
 			$jxxcarlson$xmarkdown_compiler$LaTeX$Block$normalizeSectionLevels(
 				$jxxcarlson$xmarkdown_compiler$XMarkdown$Compiler$parseFromString(source))));
 };
+var $jxxcarlson$xmarkdown_compiler$AST$Language$getName = function (block) {
+	return $jxxcarlson$xmarkdown_compiler$AST$Language$getNameFromHeading(block.heading);
+};
+var $jxxcarlson$xmarkdown_compiler$AST$ASTTools$matchBlockName2 = F3(
+	function (key, key2, block) {
+		return _Utils_eq(
+			$elm$core$Maybe$Just(key),
+			$jxxcarlson$xmarkdown_compiler$AST$Language$getName(block)) || _Utils_eq(
+			$elm$core$Maybe$Just(key2),
+			$jxxcarlson$xmarkdown_compiler$AST$Language$getName(block));
+	});
+var $jxxcarlson$xmarkdown_compiler$AST$ASTTools$filterBlocksOnName2 = F3(
+	function (name, name2, blocks) {
+		return A2(
+			$elm$core$List$filter,
+			A2($jxxcarlson$xmarkdown_compiler$AST$ASTTools$matchBlockName2, name, name2),
+			blocks);
+	});
+var $jxxcarlson$xmarkdown_compiler$AST$ASTTools$tableOfContents = function (ast) {
+	return A3(
+		$jxxcarlson$xmarkdown_compiler$AST$ASTTools$filterBlocksOnName2,
+		'section',
+		'chapter',
+		$elm$core$List$concat(
+			A2($elm$core$List$map, $jxxcarlson$xmarkdown_compiler$Library$Tree$flatten, ast)));
+};
+var $jxxcarlson$xmarkdown_compiler$LaTeX$Export$hasContents = function (source) {
+	return $elm$core$List$length(
+		$jxxcarlson$xmarkdown_compiler$AST$ASTTools$tableOfContents(
+			$jxxcarlson$xmarkdown_compiler$XMarkdown$Compiler$parseFromString(source))) >= 2;
+};
 var $jxxcarlson$xmarkdown_compiler$LaTeX$Preamble$fallbackFonts = _List_fromArray(
 	['FreeSerif.otf', 'DejaVuSans.ttf', 'Hiragino Sans', 'FandolSong-Regular.otf', 'Apple Symbols']);
 var $jxxcarlson$xmarkdown_compiler$LaTeX$Preamble$luaotfloadName = function (font) {
@@ -23075,6 +23106,8 @@ var $jxxcarlson$xmarkdown_compiler$LaTeX$Export$exportDocument = F2(
 				A2($elm$core$List$map, $jxxcarlson$xmarkdown_compiler$LaTeX$Escape$text, info.authors)) + '}'),
 				'\u005Cdate{' + ($jxxcarlson$xmarkdown_compiler$LaTeX$Escape$text(info.date) + '}')
 			]) : _List_Nil;
+		var contents = $jxxcarlson$xmarkdown_compiler$LaTeX$Export$hasContents(source) ? _List_fromArray(
+			['\u005Ctableofcontents', '']) : _List_Nil;
 		var body = $jxxcarlson$xmarkdown_compiler$LaTeX$Export$exportBody(source);
 		return A2(
 			$elm$core$String$join,
@@ -23089,8 +23122,10 @@ var $jxxcarlson$xmarkdown_compiler$LaTeX$Export$exportDocument = F2(
 							['', '\u005Cbegin{document}', '']),
 						_Utils_ap(
 							maketitle,
-							_List_fromArray(
-								[body, '', '\u005Cend{document}', '']))))));
+							_Utils_ap(
+								contents,
+								_List_fromArray(
+									[body, '', '\u005Cend{document}', ''])))))));
 	});
 var $elm$json$Json$Encode$list = F2(
 	function (func, entries) {
@@ -23938,32 +23973,6 @@ var $jxxcarlson$xmarkdown_compiler$HTML$Export$level = function (block) {
 			$elm$core$String$toInt,
 			A2($elm$core$Dict$get, 'level', block.properties)));
 };
-var $jxxcarlson$xmarkdown_compiler$AST$Language$getName = function (block) {
-	return $jxxcarlson$xmarkdown_compiler$AST$Language$getNameFromHeading(block.heading);
-};
-var $jxxcarlson$xmarkdown_compiler$AST$ASTTools$matchBlockName2 = F3(
-	function (key, key2, block) {
-		return _Utils_eq(
-			$elm$core$Maybe$Just(key),
-			$jxxcarlson$xmarkdown_compiler$AST$Language$getName(block)) || _Utils_eq(
-			$elm$core$Maybe$Just(key2),
-			$jxxcarlson$xmarkdown_compiler$AST$Language$getName(block));
-	});
-var $jxxcarlson$xmarkdown_compiler$AST$ASTTools$filterBlocksOnName2 = F3(
-	function (name, name2, blocks) {
-		return A2(
-			$elm$core$List$filter,
-			A2($jxxcarlson$xmarkdown_compiler$AST$ASTTools$matchBlockName2, name, name2),
-			blocks);
-	});
-var $jxxcarlson$xmarkdown_compiler$AST$ASTTools$tableOfContents = function (ast) {
-	return A3(
-		$jxxcarlson$xmarkdown_compiler$AST$ASTTools$filterBlocksOnName2,
-		'section',
-		'chapter',
-		$elm$core$List$concat(
-			A2($elm$core$List$map, $jxxcarlson$xmarkdown_compiler$Library$Tree$flatten, ast)));
-};
 var $jxxcarlson$xmarkdown_compiler$HTML$Export$takeWhile = F2(
 	function (pred, list) {
 		if (list.b) {
@@ -24029,13 +24038,14 @@ var $jxxcarlson$xmarkdown_compiler$HTML$Export$tableOfContents = F2(
 						$jxxcarlson$xmarkdown_compiler$HTML$Export$entry(b));
 				},
 				$jxxcarlson$xmarkdown_compiler$AST$ASTTools$tableOfContents(forest));
-			if (!_v1.b) {
-				return '';
-			} else {
+			if (_v1.b && _v1.b.b) {
 				var entries = _v1;
 				var _v2 = entries.a;
 				var base = _v2.a;
+				var _v3 = entries.b;
 				return '<nav class=\u0022xm-toc\u0022>' + (A2($jxxcarlson$xmarkdown_compiler$HTML$Export$tocList, base, entries) + '</nav>');
+			} else {
+				return '';
 			}
 		}
 	});

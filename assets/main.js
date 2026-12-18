@@ -22977,9 +22977,14 @@ var $jxxcarlson$xmarkdown_compiler$LaTeX$Preamble$make = function (body) {
 					A2($elm$core$List$cons, '\u005Cusepackage{xcolor}', $jxxcarlson$xmarkdown_compiler$LaTeX$Preamble$highlightColors)),
 					A2(
 					optional,
-					uses('\u005Chref'),
+					uses('\u005Ctableofcontents'),
 					_List_fromArray(
-						['\u005Cusepackage{hyperref}'])),
+						['\u005Cusepackage{tocloft}', '\u005Csetlength{\u005Ccftbeforesecskip}{0.4em}'])),
+					A2(
+					optional,
+					uses('\u005Chref') || uses('\u005Ctableofcontents'),
+					_List_fromArray(
+						['\u005Cusepackage{hyperref}', '\u005Chypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}'])),
 					_List_fromArray(
 					['\u005Csetlength{\u005Cparindent}{0pt}', '\u005Csetlength{\u005Cparskip}{1em}'])
 				])));
@@ -23114,7 +23119,14 @@ var $jxxcarlson$xmarkdown_compiler$LaTeX$Export$exportDocument = F2(
 			'\u000A',
 			A2(
 				$elm$core$List$cons,
-				$jxxcarlson$xmarkdown_compiler$LaTeX$Preamble$make(body),
+				$jxxcarlson$xmarkdown_compiler$LaTeX$Preamble$make(
+					A2(
+						$elm$core$String$join,
+						'\u000A',
+						_Utils_ap(
+							contents,
+							_List_fromArray(
+								[body])))),
 				_Utils_ap(
 					titleBlock,
 					_Utils_ap(
